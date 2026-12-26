@@ -137,3 +137,22 @@ test('DST changes do not move wall-clock slots', () => {
   const list = schedule({ ...p, days: [0, 1, 2, 3, 4, 5, 6] }, t);
   assert.ok(list.every((x) => [10, 11, 13, 14, 15, 16, 17].includes(new Date(x).getHours())));
 });
+import { swapMove, clearHistory } from '../src/core.ts';
+test('swap move keeps the area and returns on a second swap', () => {
+  moves.forEach((m, i) => {
+    const s = swapMove(i);
+    assert.notEqual(s, i);
+    assert.equal(moves[s].area, m.area);
+    assert.equal(swapMove(s), i);
+  });
+  assert.equal(swapMove(99), 0);
+});
+test('clear history keeps what Undo needs', () => {
+  const h = [1, 2, 3];
+  const r = clearHistory(h, 3);
+  assert.deepEqual(r.history, []);
+  assert.equal(r.lastBreak, 0);
+  assert.deepEqual(r.undo, { history: [1, 2, 3], lastBreak: 3 });
+  h.push(4);
+  assert.deepEqual(r.undo.history, [1, 2, 3]);
+});
