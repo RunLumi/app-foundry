@@ -1,6 +1,6 @@
 // Translated App Store and Google Play listings for DeskBreak, loaded by store.config.js. Written natively (not word
-// for word) on 2026-12-18 and checked against the English listing. Native-speaker review is still pending. The app
-// screens are in English, and every non-English listing says so. Same limits as English: DeskBreak offers general,
+// for word) on 2026-12-18 and checked against the English listing. Native-speaker review is still pending. Since
+// 2026-12-27 the app screens follow the phone's language (34 languages), and every listing ends by saying so. Same limits as English: DeskBreak offers general,
 // gentle seated movement cues. It makes no medical, therapeutic, posture, pain-relief, injury-prevention or health
 // claims, and every listing keeps the safety line (stable chair that does not roll, easy range, skip anything
 // uncomfortable, stop for pain or dizziness, not medical advice). Play uses the same title and full description as the
@@ -40,8 +40,10 @@ const base = {
         'Optional sanfte Vibrationen zwischen den Übungen',
         'Funktioniert offline. Kein Konto, keine Werbung, kein Tracking, keine In-App-Käufe. Einstellungen und Pausenzeiten bleiben auf Ihrem Gerät',
       ],
-      'Nutzen Sie einen stabilen Stuhl ohne Rollen. Bewegen Sie sich nur in bequemem Rahmen, atmen Sie normal und lassen Sie alles aus, was sich unangenehm anfühlt. Hören Sie bei Schmerzen oder Schwindel auf. DeskBreak bietet allgemeine Bewegungsanregungen und ist weder medizinischer Rat noch eine Behandlung. Die Bildschirme der App sind auf Englisch.',
+      'Nutzen Sie einen stabilen Stuhl ohne Rollen. Bewegen Sie sich nur in bequemem Rahmen, atmen Sie normal und lassen Sie alles aus, was sich unangenehm anfühlt. Hören Sie bei Schmerzen oder Schwindel auf. DeskBreak bietet allgemeine Bewegungsanregungen und ist weder medizinischer Rat noch eine Behandlung. Die Bildschirme der App folgen der Sprache Ihres Telefons (34 Sprachen).',
     ),
+    releaseNotes:
+      '• Die App spricht jetzt Ihre Sprache: Bildschirme, Übungen, Hinweise und Erinnerungen folgen der Sprache Ihres Telefons (34 Sprachen)\n• „Übung tauschen“ wählt jetzt die andere Übung für denselben Körperbereich\n• Vor dem Löschen des Verlaufs wird nachgefragt, und Sie können es rückgängig machen\n• VoiceOver und TalkBack sagen jede neue Übung an',
   },
   'fr-FR': {
     title: 'DeskBreak : étirements assis',
@@ -70,8 +72,10 @@ const base = {
         'Petits retours haptiques doux entre les mouvements, en option',
         'Fonctionne hors ligne. Sans compte, publicité, suivi ni achat intégré. Vos réglages et horaires de pause restent sur votre appareil',
       ],
-      'Utilisez une chaise stable, sans roulettes. Restez dans une amplitude confortable, respirez normalement et passez tout geste inconfortable. Arrêtez en cas de douleur ou de vertige. DeskBreak propose des consignes de mouvement générales et ne constitue ni un avis médical ni un traitement. Les écrans de l’app sont en anglais.',
+      'Utilisez une chaise stable, sans roulettes. Restez dans une amplitude confortable, respirez normalement et passez tout geste inconfortable. Arrêtez en cas de douleur ou de vertige. DeskBreak propose des consignes de mouvement générales et ne constitue ni un avis médical ni un traitement. Les écrans de l’app suivent la langue de votre téléphone (34 langues).',
     ),
+    releaseNotes:
+      '• L’app parle désormais votre langue : écrans, mouvements, consignes et rappels suivent la langue de votre téléphone (34 langues)\n• Changer de mouvement propose désormais l’autre mouvement pour la même zone du corps\n• L’effacement de l’historique demande confirmation, et vous pouvez l’annuler\n• VoiceOver et TalkBack annoncent chaque nouveau mouvement',
   },
   'fr-CA': {
     title: 'DeskBreak : pauses étirement',
@@ -92,8 +96,10 @@ const base = {
         'Petites vibrations douces entre les mouvements, en option',
         'Fonctionne hors ligne. Sans compte, publicité, suivi ni achat intégré. Vos réglages et vos heures de pause restent sur votre appareil',
       ],
-      'Utilisez une chaise stable, sans roulettes. Restez dans une amplitude confortable, respirez normalement et évitez tout mouvement inconfortable. Arrêtez en cas de douleur ou d’étourdissement. DeskBreak propose des consignes de mouvement générales et ne constitue ni un avis médical ni un traitement. Les écrans de l’application sont en anglais.',
+      'Utilisez une chaise stable, sans roulettes. Restez dans une amplitude confortable, respirez normalement et évitez tout mouvement inconfortable. Arrêtez en cas de douleur ou d’étourdissement. DeskBreak propose des consignes de mouvement générales et ne constitue ni un avis médical ni un traitement. Les écrans de l’application suivent la langue de votre téléphone (34 langues).',
     ),
+    releaseNotes:
+      '• L’application parle maintenant votre langue : écrans, mouvements, consignes et rappels suivent la langue de votre téléphone (34 langues)\n• Changer de mouvement choisit maintenant l’autre mouvement pour la même région du corps\n• L’effacement de l’historique demande d’abord une confirmation, et vous pouvez l’annuler\n• VoiceOver et TalkBack annoncent chaque nouveau mouvement',
   },
   'es-ES': {
     title: 'DeskBreak: estirar sentado',
@@ -122,8 +128,10 @@ const base = {
         'Vibraciones suaves opcionales entre movimientos',
         'Funciona sin conexión. Sin cuenta, anuncios, seguimiento ni compras integradas. Tus ajustes y las horas de tus pausas se quedan en tu dispositivo',
       ],
-      'Usa una silla estable, sin ruedas. Muévete en un rango cómodo, respira con normalidad y omite todo lo que resulte incómodo. Para si sientes dolor o mareo. DeskBreak ofrece indicaciones generales de movimiento y no es consejo médico ni un tratamiento. Las pantallas de la app están en inglés.',
+      'Usa una silla estable, sin ruedas. Muévete en un rango cómodo, respira con normalidad y omite todo lo que resulte incómodo. Para si sientes dolor o mareo. DeskBreak ofrece indicaciones generales de movimiento y no es consejo médico ni un tratamiento. Las pantallas de la app siguen el idioma de tu teléfono (34 idiomas).',
     ),
+    releaseNotes:
+      '• La app ya habla tu idioma: pantallas, movimientos, indicaciones y avisos siguen el idioma de tu teléfono (34 idiomas)\n• Cambiar de movimiento ahora elige el otro movimiento para la misma zona del cuerpo\n• Borrar el historial pide confirmación antes, y puedes deshacerlo\n• VoiceOver y TalkBack anuncian cada movimiento nuevo',
   },
   'es-MX': {
     title: 'DeskBreak: estira sentado',
@@ -153,8 +161,10 @@ const base = {
         'Vibraciones suaves opcionales entre movimientos',
         'Funciona sin internet. Sin cuenta, anuncios, rastreo ni compras dentro de la app. Tus ajustes y los horarios de tus pausas se quedan en tu dispositivo',
       ],
-      'Usa una silla estable, sin ruedas. Muévete dentro de un rango cómodo, respira con normalidad y omite lo que te resulte incómodo. Detente si sientes dolor o mareo. DeskBreak ofrece indicaciones generales de movimiento y no es consejo médico ni un tratamiento. Las pantallas de la app están en inglés.',
+      'Usa una silla estable, sin ruedas. Muévete dentro de un rango cómodo, respira con normalidad y omite lo que te resulte incómodo. Detente si sientes dolor o mareo. DeskBreak ofrece indicaciones generales de movimiento y no es consejo médico ni un tratamiento. Las pantallas de la app siguen el idioma de tu teléfono (34 idiomas).',
     ),
+    releaseNotes:
+      '• La app ya habla tu idioma: pantallas, movimientos, indicaciones y recordatorios siguen el idioma de tu teléfono (34 idiomas)\n• Cambiar de movimiento ahora elige el otro movimiento para la misma zona del cuerpo\n• Borrar el historial pide confirmación primero, y puedes deshacerlo\n• VoiceOver y TalkBack anuncian cada movimiento nuevo',
   },
   'pt-BR': {
     title: 'DeskBreak: alongue sentado',
@@ -183,8 +193,10 @@ const base = {
         'Vibrações suaves opcionais entre os movimentos',
         'Funciona offline. Sem conta, anúncios, rastreamento ou compras no app. Suas configurações e os horários das pausas ficam no seu aparelho',
       ],
-      'Use uma cadeira estável, sem rodinhas. Mova-se dentro de uma amplitude confortável, respire normalmente e pule o que causar desconforto. Pare se sentir dor ou tontura. O DeskBreak oferece orientações gerais de movimento e não é aconselhamento médico nem tratamento. As telas do app estão em inglês.',
+      'Use uma cadeira estável, sem rodinhas. Mova-se dentro de uma amplitude confortável, respire normalmente e pule o que causar desconforto. Pare se sentir dor ou tontura. O DeskBreak oferece orientações gerais de movimento e não é aconselhamento médico nem tratamento. As telas do app seguem o idioma do seu celular (34 idiomas).',
     ),
+    releaseNotes:
+      '• O app agora fala o seu idioma: telas, movimentos, orientações e lembretes seguem o idioma do seu celular (34 idiomas)\n• Trocar movimento agora escolhe o outro movimento para a mesma área do corpo\n• Apagar o histórico pede confirmação antes, e você pode desfazer\n• O VoiceOver e o TalkBack anunciam cada novo movimento',
   },
   'pt-PT': {
     title: 'DeskBreak: alongar sentado',
@@ -213,8 +225,10 @@ const base = {
         'Vibrações suaves opcionais entre os movimentos',
         'Funciona sem rede. Sem conta, anúncios, rastreio ou compras na app. As definições e as horas das pausas ficam no seu dispositivo',
       ],
-      'Utilize uma cadeira estável, sem rodas. Mova-se dentro de uma amplitude confortável, respire normalmente e salte o que causar desconforto. Pare se sentir dor ou tonturas. O DeskBreak oferece indicações gerais de movimento e não é aconselhamento médico nem tratamento. Os ecrãs da app estão em inglês.',
+      'Utilize uma cadeira estável, sem rodas. Mova-se dentro de uma amplitude confortável, respire normalmente e salte o que causar desconforto. Pare se sentir dor ou tonturas. O DeskBreak oferece indicações gerais de movimento e não é aconselhamento médico nem tratamento. Os ecrãs da app seguem o idioma do seu telemóvel (34 idiomas).',
     ),
+    releaseNotes:
+      '• A app agora fala a sua língua: ecrãs, movimentos, indicações e avisos seguem o idioma do seu telemóvel (34 idiomas)\n• Trocar movimento passa a escolher o outro movimento para a mesma zona do corpo\n• Apagar o histórico pede confirmação primeiro, e pode anular\n• O VoiceOver e o TalkBack anunciam cada novo movimento',
   },
   it: {
     title: 'DeskBreak: stretching seduti',
@@ -244,8 +258,10 @@ const base = {
         'Lievi vibrazioni facoltative tra un movimento e l’altro',
         'Funziona offline. Nessun account, pubblicità, tracciamento o acquisto in-app. Impostazioni e orari delle pause restano sul tuo dispositivo',
       ],
-      'Usa una sedia stabile, senza rotelle. Muoviti entro un raggio comodo, respira con naturalezza e salta tutto ciò che crea fastidio. Fermati in caso di dolore o capogiro. DeskBreak offre indicazioni generali di movimento e non è un parere medico né un trattamento. Le schermate dell’app sono in inglese.',
+      'Usa una sedia stabile, senza rotelle. Muoviti entro un raggio comodo, respira con naturalezza e salta tutto ciò che crea fastidio. Fermati in caso di dolore o capogiro. DeskBreak offre indicazioni generali di movimento e non è un parere medico né un trattamento. Le schermate dell’app seguono la lingua del tuo telefono (34 lingue).',
     ),
+    releaseNotes:
+      '• L’app ora parla la tua lingua: schermate, movimenti, indicazioni e promemoria seguono la lingua del tuo telefono (34 lingue)\n• Cambia movimento ora sceglie l’altro movimento per la stessa zona del corpo\n• Cancellare la cronologia richiede conferma, e puoi annullare\n• VoiceOver e TalkBack annunciano ogni nuovo movimento',
   },
   'nl-NL': {
     title: 'DeskBreak: zittend stretchen',
@@ -275,8 +291,10 @@ const base = {
         'Optionele zachte trillingen tussen de bewegingen',
         'Werkt offline. Geen account, advertenties, tracking of in-app-aankopen. Je instellingen en pauzetijden blijven op je toestel',
       ],
-      'Gebruik een stabiele stoel zonder wieltjes. Beweeg binnen een comfortabel bereik, adem rustig door en sla alles over wat niet prettig voelt. Stop bij pijn of duizeligheid. DeskBreak biedt algemene bewegingstips en is geen medisch advies of behandeling. De schermen van de app zijn in het Engels.',
+      'Gebruik een stabiele stoel zonder wieltjes. Beweeg binnen een comfortabel bereik, adem rustig door en sla alles over wat niet prettig voelt. Stop bij pijn of duizeligheid. DeskBreak biedt algemene bewegingstips en is geen medisch advies of behandeling. De schermen van de app volgen de taal van je telefoon (34 talen).',
     ),
+    releaseNotes:
+      '• De app spreekt nu jouw taal: schermen, bewegingen, aanwijzingen en herinneringen volgen de taal van je telefoon (34 talen)\n• ‘Andere beweging’ kiest nu de andere beweging voor hetzelfde lichaamsdeel\n• Geschiedenis wissen vraagt eerst om bevestiging, en je kunt het ongedaan maken\n• VoiceOver en TalkBack kondigen elke nieuwe beweging aan',
   },
   sv: {
     title: 'DeskBreak: stretch på stolen',
@@ -306,8 +324,10 @@ const base = {
         'Valfria milda vibrationer mellan rörelserna',
         'Fungerar offline. Inget konto, inga annonser, ingen spårning och inga köp i appen. Dina inställningar och paustider stannar på enheten',
       ],
-      'Använd en stabil stol utan hjul. Rör dig inom ett bekvämt omfång, andas normalt och hoppa över allt som känns obekvämt. Sluta vid smärta eller yrsel. DeskBreak ger allmänna rörelsetips och är varken medicinsk rådgivning eller behandling. Appens skärmar är på engelska.',
+      'Använd en stabil stol utan hjul. Rör dig inom ett bekvämt omfång, andas normalt och hoppa över allt som känns obekvämt. Sluta vid smärta eller yrsel. DeskBreak ger allmänna rörelsetips och är varken medicinsk rådgivning eller behandling. Appens skärmar följer telefonens språk (34 språk).',
     ),
+    releaseNotes:
+      '• Appen talar nu ditt språk: skärmar, rörelser, instruktioner och påminnelser följer telefonens språk (34 språk)\n• Byt rörelse väljer nu den andra rörelsen för samma del av kroppen\n• Rensning av historiken frågar först, och du kan ångra den\n• VoiceOver och TalkBack läser upp varje ny rörelse',
   },
   da: {
     title: 'DeskBreak: stræk på stolen',
@@ -337,8 +357,10 @@ const base = {
         'Valgfrie bløde vibrationer mellem bevægelserne',
         'Virker offline. Ingen konto, reklamer, sporing eller køb i appen. Dine indstillinger og pausetider bliver på din enhed',
       ],
-      'Brug en stabil stol uden hjul. Bevæg dig inden for et behageligt område, træk vejret normalt, og spring over alt, der føles ubehageligt. Stop ved smerte eller svimmelhed. DeskBreak giver generelle bevægelsestips og er hverken medicinsk rådgivning eller behandling. Appens skærme er på engelsk.',
+      'Brug en stabil stol uden hjul. Bevæg dig inden for et behageligt område, træk vejret normalt, og spring over alt, der føles ubehageligt. Stop ved smerte eller svimmelhed. DeskBreak giver generelle bevægelsestips og er hverken medicinsk rådgivning eller behandling. Appens skærme følger telefonens sprog (34 sprog).',
     ),
+    releaseNotes:
+      '• Appen taler nu dit sprog: skærme, bevægelser, vejledninger og påmindelser følger telefonens sprog (34 sprog)\n• Skift øvelse vælger nu den anden bevægelse til samme del af kroppen\n• Ryd historik spørger først, og du kan fortryde\n• VoiceOver og TalkBack oplæser hver ny bevægelse',
   },
   no: {
     title: 'DeskBreak: tøying på stolen',
@@ -368,8 +390,10 @@ const base = {
         'Valgfrie myke vibrasjoner mellom bevegelsene',
         'Fungerer uten nett. Ingen konto, reklame, sporing eller kjøp i appen. Innstillingene og pausetidene dine blir på enheten',
       ],
-      'Bruk en stabil stol uten hjul. Beveg deg innenfor et behagelig område, pust normalt og hopp over alt som føles ubehagelig. Stopp ved smerte eller svimmelhet. DeskBreak gir generelle bevegelsestips og er verken medisinsk råd eller behandling. Skjermene i appen er på engelsk.',
+      'Bruk en stabil stol uten hjul. Beveg deg innenfor et behagelig område, pust normalt og hopp over alt som føles ubehagelig. Stopp ved smerte eller svimmelhet. DeskBreak gir generelle bevegelsestips og er verken medisinsk råd eller behandling. Skjermene i appen følger språket på telefonen din (34 språk).',
     ),
+    releaseNotes:
+      '• Appen snakker nå språket ditt: skjermer, bevegelser, veiledninger og påminnelser følger språket på telefonen (34 språk)\n• Bytt øvelse velger nå den andre bevegelsen for samme del av kroppen\n• Sletting av historikken spør først, og du kan angre\n• VoiceOver og TalkBack leser opp hver nye bevegelse',
   },
   fi: {
     title: 'DeskBreak: venyttelyä istuen',
@@ -399,8 +423,10 @@ const base = {
         'Valinnaiset hellävaraiset värinät liikkeiden välillä',
         'Toimii offline-tilassa. Ei tiliä, mainoksia, seurantaa eikä sovelluksensisäisiä ostoksia. Asetuksesi ja taukoaikasi pysyvät laitteellasi',
       ],
-      'Käytä vakaata tuolia, jossa ei ole pyöriä. Liiku mukavalla liikealueella, hengitä normaalisti ja jätä väliin kaikki, mikä tuntuu epämukavalta. Lopeta kivun tai huimauksen ilmetessä. DeskBreak antaa yleisiä liikeohjeita, eikä se ole lääketieteellistä neuvontaa tai hoitoa. Sovelluksen näytöt ovat englanniksi.',
+      'Käytä vakaata tuolia, jossa ei ole pyöriä. Liiku mukavalla liikealueella, hengitä normaalisti ja jätä väliin kaikki, mikä tuntuu epämukavalta. Lopeta kivun tai huimauksen ilmetessä. DeskBreak antaa yleisiä liikeohjeita, eikä se ole lääketieteellistä neuvontaa tai hoitoa. Sovelluksen näytöt näkyvät puhelimesi kielellä (34 kieltä).',
     ),
+    releaseNotes:
+      '• Sovellus puhuu nyt kieltäsi: näytöt, liikkeet, ohjeet ja muistutukset näkyvät puhelimesi kielellä (34 kieltä)\n• Liikkeen vaihto valitsee nyt saman kehonalueen toisen liikkeen\n• Historian tyhjennys kysyy ensin vahvistuksen, ja voit kumota sen\n• VoiceOver ja TalkBack ilmoittavat jokaisen uuden liikkeen',
   },
   pl: {
     title: 'DeskBreak: ruch na siedząco',
@@ -430,8 +456,10 @@ const base = {
         'Opcjonalne delikatne wibracje między ruchami',
         'Działa offline. Bez konta, reklam, śledzenia i zakupów w aplikacji. Ustawienia i godziny przerw zostają na twoim urządzeniu',
       ],
-      'Używaj stabilnego krzesła bez kółek. Poruszaj się w wygodnym zakresie, oddychaj normalnie i pomiń wszystko, co sprawia dyskomfort. Przerwij przy bólu lub zawrotach głowy. DeskBreak podaje ogólne wskazówki dotyczące ruchu i nie jest poradą medyczną ani leczeniem. Ekrany aplikacji są po angielsku.',
+      'Używaj stabilnego krzesła bez kółek. Poruszaj się w wygodnym zakresie, oddychaj normalnie i pomiń wszystko, co sprawia dyskomfort. Przerwij przy bólu lub zawrotach głowy. DeskBreak podaje ogólne wskazówki dotyczące ruchu i nie jest poradą medyczną ani leczeniem. Ekrany aplikacji wyświetlają się w języku Twojego telefonu (34 języki).',
     ),
+    releaseNotes:
+      '• Aplikacja mówi teraz w Twoim języku: ekrany, ruchy, wskazówki i przypomnienia są w języku Twojego telefonu (34 języki)\n• Zmiana ruchu wybiera teraz drugi ruch dla tej samej partii ciała\n• Czyszczenie historii najpierw prosi o potwierdzenie i można je cofnąć\n• VoiceOver i TalkBack ogłaszają każdy nowy ruch',
   },
   'en-GB': {
     title: 'DeskBreak: Seated Stretches',
@@ -464,8 +492,10 @@ const base = {
         'Optional gentle haptic taps between moves',
         'Works offline. No account, adverts, tracking or in-app purchases. Your settings and break times stay on your device',
       ],
-      'Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.',
+      "Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app's screens follow your phone's language (34 languages).",
     ),
+    releaseNotes:
+      "• The app now speaks your language: screens, moves, cues and reminders follow your phone's language (34 languages)\n• Swap move now picks the other move for the same body area\n• Clear history asks first, and you can undo it\n• VoiceOver and TalkBack announce each new move",
   },
   'en-AU': {
     title: 'DeskBreak: Seated Stretches',
@@ -498,8 +528,10 @@ const base = {
         'Optional gentle haptic taps between moves',
         'Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your phone',
       ],
-      'Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.',
+      "Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app's screens follow your phone's language (34 languages).",
     ),
+    releaseNotes:
+      "• The app now speaks your language: screens, moves, cues and reminders follow your phone's language (34 languages)\n• Swap move now picks the other move for the same body area\n• Clear history asks first, and you can undo it\n• VoiceOver and TalkBack announce each new move",
   },
   'en-CA': {
     title: 'DeskBreak: Seated Stretches',
@@ -532,8 +564,10 @@ const base = {
         'Optional gentle haptic taps between moves',
         'Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device',
       ],
-      'Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.',
+      "Use a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app's screens follow your phone's language (34 languages).",
     ),
+    releaseNotes:
+      "• The app now speaks your language: screens, moves, cues and reminders follow your phone's language (34 languages)\n• Swap move now picks the other move for the same body area\n• Clear history asks first, and you can undo it\n• VoiceOver and TalkBack announce each new move",
   },
   ja: {
     title: 'DeskBreak: 座ったままストレッチ',
@@ -554,8 +588,10 @@ const base = {
         '動きの切り替わりにやさしい触覚フィードバック（オプション）',
         'オフラインで動作します。アカウント登録、広告、トラッキング、アプリ内課金はありません。設定と休憩の時刻は端末内にだけ保存されます',
       ],
-      '回転しない安定したイスをお使いください。無理のない範囲で動かし、呼吸は普段どおりに、違和感のある動きは行わないでください。痛みやめまいを感じたらやめてください。DeskBreakは一般的な動きのヒントを提供するもので、医学的なアドバイスや治療ではありません。アプリの画面は英語です。',
+      '回転しない安定したイスをお使いください。無理のない範囲で動かし、呼吸は普段どおりに、違和感のある動きは行わないでください。痛みやめまいを感じたらやめてください。DeskBreakは一般的な動きのヒントを提供するもので、医学的なアドバイスや治療ではありません。アプリの画面は、お使いのスマートフォンの言語に合わせて表示されます（34言語対応）。',
     ),
+    releaseNotes:
+      '• アプリがお使いの言語に対応しました。画面、動き、説明、通知がスマートフォンの言語に合わせて表示されます（34言語対応）\n• 動きの入れ替えで、同じ部位のもう一方の動きが選ばれるようになりました\n• 履歴の消去は事前に確認し、元に戻すこともできます\n• VoiceOverとTalkBackが新しい動きを読み上げます',
   },
   ko: {
     title: 'DeskBreak: 앉아서 스트레칭',
@@ -576,8 +612,10 @@ const base = {
         '동작 사이에 부드러운 햅틱 진동 (선택 사항)',
         '오프라인에서 작동합니다. 계정, 광고, 추적, 인앱 구매가 없어요. 설정과 휴식 시간은 기기에만 저장됩니다',
       ],
-      '바퀴가 없는 안정적인 의자를 사용하세요. 편안한 범위 안에서 움직이고, 평소처럼 호흡하며, 불편한 동작은 건너뛰세요. 통증이나 어지러움이 느껴지면 멈추세요. DeskBreak는 일반적인 움직임 안내를 제공하며 의학적 조언이나 치료가 아닙니다. 앱 화면은 영어로 표시됩니다.',
+      '바퀴가 없는 안정적인 의자를 사용하세요. 편안한 범위 안에서 움직이고, 평소처럼 호흡하며, 불편한 동작은 건너뛰세요. 통증이나 어지러움이 느껴지면 멈추세요. DeskBreak는 일반적인 움직임 안내를 제공하며 의학적 조언이나 치료가 아닙니다. 앱 화면은 휴대폰 언어 설정에 따라 표시됩니다(34개 언어 지원).',
     ),
+    releaseNotes:
+      '• 이제 앱이 사용자의 언어로 표시돼요. 화면, 동작, 안내, 알림이 휴대폰 언어를 따라요(34개 언어)\n• 동작 바꾸기를 하면 이제 같은 부위의 다른 동작이 선택돼요\n• 기록을 지우기 전에 먼저 확인하며, 실행 취소도 할 수 있어요\n• VoiceOver와 TalkBack이 새 동작을 읽어 줘요',
   },
   'zh-Hans': {
     title: 'DeskBreak：坐着也能拉伸',
@@ -598,8 +636,10 @@ const base = {
         '可选的轻柔触感反馈，在动作之间提示切换',
         '离线可用。无需账号，没有广告、跟踪和应用内购买。设置和休息时间只保存在你的设备上',
       ],
-      '请使用不带滚轮、稳固的椅子。在轻松舒适的范围内活动，保持正常呼吸，遇到不舒服的动作请跳过。如感到疼痛或头晕，请立即停止。DeskBreak 提供的是一般性的动作提示，不构成医疗建议或治疗。应用界面为英文。',
+      '请使用不带滚轮、稳固的椅子。在轻松舒适的范围内活动，保持正常呼吸，遇到不舒服的动作请跳过。如感到疼痛或头晕，请立即停止。DeskBreak 提供的是一般性的动作提示，不构成医疗建议或治疗。应用界面会跟随手机语言显示（支持 34 种语言）。',
     ),
+    releaseNotes:
+      '• 应用现在支持你的语言：界面、动作、提示和提醒会跟随手机语言显示（支持 34 种语言）\n• “换个动作”现在会选择同一部位的另一个动作\n• 清除记录前会先确认，并且可以撤销\n• VoiceOver 和 TalkBack 会播报每个新动作',
   },
   'zh-Hant': {
     title: 'DeskBreak：坐著也能伸展',
@@ -620,8 +660,10 @@ const base = {
         '可選的輕柔觸覺回饋，在動作之間提示切換',
         '離線可用。免註冊帳號，沒有廣告、追蹤與App內購買。設定與休息時間只儲存在你的裝置上',
       ],
-      '請使用沒有滾輪、穩固的椅子。在輕鬆舒適的範圍內活動，保持正常呼吸，遇到不舒服的動作請跳過。若感到疼痛或頭暈，請立即停止。DeskBreak 提供的是一般性的動作提示，並非醫療建議或治療。App 畫面為英文。',
+      '請使用沒有滾輪、穩固的椅子。在輕鬆舒適的範圍內活動，保持正常呼吸，遇到不舒服的動作請跳過。若感到疼痛或頭暈，請立即停止。DeskBreak 提供的是一般性的動作提示，並非醫療建議或治療。App 畫面會跟隨手機語言顯示（支援 34 種語言）。',
     ),
+    releaseNotes:
+      '• App 現在支援你的語言：畫面、動作、提示與提醒會跟隨手機語言顯示（支援 34 種語言）\n• 「換個動作」現在會選擇同一部位的另一個動作\n• 清除紀錄前會先確認，而且可以復原\n• VoiceOver 與 TalkBack 會播報每個新動作',
   },
   tr: {
     title: 'DeskBreak: Oturarak Esneme',
@@ -651,8 +693,10 @@ const base = {
         'Hareketler arasında isteğe bağlı hafif titreşimler',
         'Çevrimdışı çalışır. Hesap, reklam, takip veya uygulama içi satın alma yok. Ayarlarınız ve mola saatleriniz cihazınızda kalır',
       ],
-      'Tekerleksiz, sağlam bir sandalye kullanın. Rahat bir aralıkta hareket edin, normal nefes alın ve rahatsız eden her şeyi atlayın. Ağrı veya baş dönmesi hissederseniz durun. DeskBreak genel hareket önerileri sunar; tıbbi tavsiye ya da tedavi değildir. Uygulama ekranları İngilizcedir.',
+      'Tekerleksiz, sağlam bir sandalye kullanın. Rahat bir aralıkta hareket edin, normal nefes alın ve rahatsız eden her şeyi atlayın. Ağrı veya baş dönmesi hissederseniz durun. DeskBreak genel hareket önerileri sunar; tıbbi tavsiye ya da tedavi değildir. Uygulama ekranları telefonunuzun dilinde görünür (34 dil).',
     ),
+    releaseNotes:
+      '• Uygulama artık dilinizi konuşuyor: ekranlar, hareketler, yönergeler ve hatırlatmalar telefonunuzun dilinde (34 dil)\n• Hareketi değiştir artık aynı vücut bölgesinin diğer hareketini seçiyor\n• Geçmişi temizlemeden önce onay istenir ve işlemi geri alabilirsiniz\n• VoiceOver ve TalkBack her yeni hareketi seslendirir',
   },
   id: {
     title: 'DeskBreak: Peregangan Duduk',
@@ -682,8 +726,10 @@ const base = {
         'Getaran haptik lembut di antara gerakan (opsional)',
         'Berfungsi tanpa internet. Tanpa akun, iklan, pelacakan, atau pembelian dalam aplikasi. Pengaturan dan waktu jeda tetap di perangkat Anda',
       ],
-      'Gunakan kursi yang kokoh dan tidak beroda. Bergeraklah dalam rentang yang nyaman, bernapaslah seperti biasa, dan lewati gerakan yang terasa tidak nyaman. Berhentilah jika merasa nyeri atau pusing. DeskBreak memberikan petunjuk gerakan umum dan bukan saran medis maupun pengobatan. Layar aplikasi berbahasa Inggris.',
+      'Gunakan kursi yang kokoh dan tidak beroda. Bergeraklah dalam rentang yang nyaman, bernapaslah seperti biasa, dan lewati gerakan yang terasa tidak nyaman. Berhentilah jika merasa nyeri atau pusing. DeskBreak memberikan petunjuk gerakan umum dan bukan saran medis maupun pengobatan. Layar aplikasi mengikuti bahasa ponsel Anda (34 bahasa).',
     ),
+    releaseNotes:
+      '• Aplikasi kini berbicara dalam bahasa Anda: layar, gerakan, petunjuk, dan pengingat mengikuti bahasa ponsel Anda (34 bahasa)\n• Ganti gerakan kini memilih gerakan lain untuk area tubuh yang sama\n• Hapus riwayat meminta konfirmasi dulu, dan Anda bisa mengurungkannya\n• VoiceOver dan TalkBack mengumumkan setiap gerakan baru',
   },
   vi: {
     title: 'DeskBreak: Giãn cơ khi ngồi',
@@ -713,8 +759,10 @@ const base = {
         'Rung nhẹ tùy chọn giữa các động tác',
         'Hoạt động offline. Không tài khoản, quảng cáo, theo dõi hay mua hàng trong ứng dụng. Cài đặt và giờ nghỉ chỉ lưu trên thiết bị của bạn',
       ],
-      'Hãy dùng ghế vững, không có bánh xe. Vận động trong phạm vi thoải mái, thở bình thường và bỏ qua mọi động tác gây khó chịu. Dừng lại nếu bạn thấy đau hoặc chóng mặt. DeskBreak đưa ra gợi ý vận động chung, không phải lời khuyên y tế hay phương pháp điều trị. Màn hình ứng dụng bằng tiếng Anh.',
+      'Hãy dùng ghế vững, không có bánh xe. Vận động trong phạm vi thoải mái, thở bình thường và bỏ qua mọi động tác gây khó chịu. Dừng lại nếu bạn thấy đau hoặc chóng mặt. DeskBreak đưa ra gợi ý vận động chung, không phải lời khuyên y tế hay phương pháp điều trị. Màn hình ứng dụng hiển thị theo ngôn ngữ điện thoại của bạn (34 ngôn ngữ).',
     ),
+    releaseNotes:
+      '• Ứng dụng nay đã nói ngôn ngữ của bạn: màn hình, động tác, hướng dẫn và lời nhắc theo ngôn ngữ điện thoại (34 ngôn ngữ)\n• Đổi động tác nay chọn động tác còn lại cho cùng vùng cơ thể\n• Xóa lịch sử sẽ hỏi lại trước, và bạn có thể hoàn tác\n• VoiceOver và TalkBack đọc từng động tác mới',
   },
   th: {
     title: 'DeskBreak: ยืดเส้นขณะนั่ง',
@@ -735,8 +783,10 @@ const base = {
         'การสั่นเบา ๆ ระหว่างท่า (ตัวเลือก)',
         'ใช้งานได้แบบออฟไลน์ ไม่ต้องมีบัญชี ไม่มีโฆษณา ไม่มีการติดตาม และไม่มีการซื้อในแอป การตั้งค่าและเวลาพักเก็บไว้ในอุปกรณ์ของคุณ',
       ],
-      'ใช้เก้าอี้ที่มั่นคงและไม่มีล้อ ขยับในระยะที่สบาย หายใจตามปกติ และข้ามท่าที่รู้สึกไม่สบาย หยุดหากรู้สึกเจ็บหรือเวียนศีรษะ DeskBreak ให้คำแนะนำการเคลื่อนไหวทั่วไป ไม่ใช่คำแนะนำทางการแพทย์หรือการรักษา หน้าจอของแอปเป็นภาษาอังกฤษ',
+      'ใช้เก้าอี้ที่มั่นคงและไม่มีล้อ ขยับในระยะที่สบาย หายใจตามปกติ และข้ามท่าที่รู้สึกไม่สบาย หยุดหากรู้สึกเจ็บหรือเวียนศีรษะ DeskBreak ให้คำแนะนำการเคลื่อนไหวทั่วไป ไม่ใช่คำแนะนำทางการแพทย์หรือการรักษา หน้าจอของแอปแสดงตามภาษาของโทรศัพท์ของคุณ (34 ภาษา)',
     ),
+    releaseNotes:
+      '• แอปพูดภาษาของคุณได้แล้ว: หน้าจอ ท่า คำแนะนำ และการแจ้งเตือนแสดงตามภาษาของโทรศัพท์ (34 ภาษา)\n• การสลับท่าจะเลือกอีกท่าหนึ่งสำหรับร่างกายส่วนเดียวกัน\n• การล้างประวัติจะถามยืนยันก่อน และเลิกทำได้\n• VoiceOver และ TalkBack จะอ่านแจ้งทุกท่าใหม่',
   },
   ms: {
     title: 'DeskBreak: Regangan Duduk',
@@ -766,8 +816,10 @@ const base = {
         'Getaran haptik lembut antara pergerakan (pilihan)',
         'Berfungsi tanpa talian. Tiada akaun, iklan, penjejakan atau pembelian dalam apl. Tetapan dan waktu rehat anda kekal pada peranti anda',
       ],
-      'Gunakan kerusi yang stabil dan tidak bergolek. Bergerak dalam julat yang selesa, bernafas seperti biasa dan langkau apa-apa yang terasa tidak selesa. Berhenti jika anda rasa sakit atau pening. DeskBreak menawarkan petunjuk pergerakan umum dan bukan nasihat perubatan atau rawatan. Skrin apl adalah dalam bahasa Inggeris.',
+      'Gunakan kerusi yang stabil dan tidak bergolek. Bergerak dalam julat yang selesa, bernafas seperti biasa dan langkau apa-apa yang terasa tidak selesa. Berhenti jika anda rasa sakit atau pening. DeskBreak menawarkan petunjuk pergerakan umum dan bukan nasihat perubatan atau rawatan. Skrin apl mengikut bahasa telefon anda (34 bahasa).',
     ),
+    releaseNotes:
+      '• Apl kini bertutur dalam bahasa anda: skrin, pergerakan, arahan dan peringatan mengikut bahasa telefon anda (34 bahasa)\n• Tukar gerakan kini memilih pergerakan lain untuk bahagian badan yang sama\n• Padam sejarah akan bertanya dahulu, dan anda boleh membuat asal\n• VoiceOver dan TalkBack mengumumkan setiap pergerakan baharu',
   },
   cs: {
     title: 'DeskBreak: Protažení vsedě',
@@ -797,8 +849,10 @@ const base = {
         'Volitelné jemné vibrace mezi pohyby',
         'Funguje offline. Bez účtu, reklam, sledování a nákupů v aplikaci. Nastavení a časy pauz zůstávají ve vašem zařízení',
       ],
-      'Používejte stabilní židli bez koleček. Pohybujte se v pohodlném rozsahu, dýchejte normálně a vynechte vše, co je nepříjemné. Při bolesti nebo závrati přestaňte. DeskBreak nabízí obecné pokyny k pohybu a není lékařskou radou ani léčbou. Obrazovky aplikace jsou v angličtině.',
+      'Používejte stabilní židli bez koleček. Pohybujte se v pohodlném rozsahu, dýchejte normálně a vynechte vše, co je nepříjemné. Při bolesti nebo závrati přestaňte. DeskBreak nabízí obecné pokyny k pohybu a není lékařskou radou ani léčbou. Obrazovky aplikace se řídí jazykem vašeho telefonu (34 jazyků).',
     ),
+    releaseNotes:
+      '• Aplikace teď mluví vaším jazykem: obrazovky, pohyby, pokyny i připomínky se řídí jazykem telefonu (34 jazyků)\n• Výměna cviku teď vybere druhý pohyb pro stejnou část těla\n• Vymazání historie se nejdřív zeptá a lze ho vrátit zpět\n• VoiceOver a TalkBack ohlásí každý nový pohyb',
   },
   ro: {
     title: 'DeskBreak: Întinderi pe scaun',
@@ -828,8 +882,10 @@ const base = {
         'Vibrații blânde opționale între mișcări',
         'Funcționează offline. Fără cont, reclame, urmărire sau achiziții în aplicație. Setările și orele pauzelor rămân pe dispozitivul tău',
       ],
-      'Folosește un scaun stabil, fără rotile. Mișcă-te într-un interval comod, respiră normal și sari peste orice te deranjează. Oprește-te dacă simți durere sau amețeală. DeskBreak oferă indicații generale de mișcare și nu reprezintă sfat medical sau tratament. Ecranele aplicației sunt în engleză.',
+      'Folosește un scaun stabil, fără rotile. Mișcă-te într-un interval comod, respiră normal și sari peste orice te deranjează. Oprește-te dacă simți durere sau amețeală. DeskBreak oferă indicații generale de mișcare și nu reprezintă sfat medical sau tratament. Ecranele aplicației urmează limba telefonului tău (34 de limbi).',
     ),
+    releaseNotes:
+      '• Aplicația vorbește acum limba ta: ecranele, mișcările, indicațiile și mementourile urmează limba telefonului (34 de limbi)\n• Schimbarea mișcării alege acum cealaltă mișcare pentru aceeași zonă a corpului\n• Ștergerea istoricului cere mai întâi confirmare și o poți anula\n• VoiceOver și TalkBack anunță fiecare mișcare nouă',
   },
   hu: {
     title: 'DeskBreak: Nyújtás ülve',
@@ -859,8 +915,10 @@ const base = {
         'Opcionális finom rezgések a mozdulatok között',
         'Offline működik. Nincs fiók, hirdetés, követés vagy alkalmazáson belüli vásárlás. A beállítások és a szünetek időpontjai az eszközén maradnak',
       ],
-      'Használjon stabil, gurulás nélküli széket. Mozogjon kényelmes tartományban, lélegezzen természetesen, és hagyjon ki mindent, ami kellemetlen. Fájdalom vagy szédülés esetén hagyja abba. A DeskBreak általános mozgásötleteket ad, nem orvosi tanács és nem kezelés. Az alkalmazás képernyői angol nyelvűek.',
+      'Használjon stabil, gurulás nélküli széket. Mozogjon kényelmes tartományban, lélegezzen természetesen, és hagyjon ki mindent, ami kellemetlen. Fájdalom vagy szédülés esetén hagyja abba. A DeskBreak általános mozgásötleteket ad, nem orvosi tanács és nem kezelés. Az alkalmazás képernyői a telefonja nyelvét követik (34 nyelv).',
     ),
+    releaseNotes:
+      '• Az alkalmazás mostantól az Ön nyelvén szól: a képernyők, mozdulatok, útmutatók és emlékeztetők a telefon nyelvét követik (34 nyelv)\n• A mozdulatcsere mostantól ugyanannak a testrésznek a másik mozdulatát választja\n• Az előzmények törlése előbb rákérdez, és visszavonható\n• A VoiceOver és a TalkBack bemondja minden új mozdulatot',
   },
   uk: {
     title: 'DeskBreak: Розминка сидячи',
@@ -890,8 +948,10 @@ const base = {
         'Необов’язкові м’які вібрації між рухами',
         'Працює офлайн. Без облікового запису, реклами, стеження та покупок у застосунку. Налаштування й час пауз лишаються на вашому пристрої',
       ],
-      'Користуйтеся стійким стільцем без коліс. Рухайтеся в комфортному діапазоні, дихайте нормально й пропускайте все, що викликає дискомфорт. Зупиніться, якщо відчуєте біль або запаморочення. DeskBreak пропонує загальні підказки щодо рухів і не є медичною порадою чи лікуванням. Екрани застосунку англійською мовою.',
+      'Користуйтеся стійким стільцем без коліс. Рухайтеся в комфортному діапазоні, дихайте нормально й пропускайте все, що викликає дискомфорт. Зупиніться, якщо відчуєте біль або запаморочення. DeskBreak пропонує загальні підказки щодо рухів і не є медичною порадою чи лікуванням. Екрани застосунку відображаються мовою вашого телефону (34 мови).',
     ),
+    releaseNotes:
+      '• Застосунок тепер говорить вашою мовою: екрани, рухи, підказки й нагадування відображаються мовою телефону (34 мови)\n• «Інша вправа» тепер обирає інший рух для тієї самої частини тіла\n• Перед очищенням історії є запит на підтвердження, і дію можна скасувати\n• VoiceOver і TalkBack озвучують кожен новий рух',
   },
   el: {
     title: 'DeskBreak: Διατάσεις καθιστά',
@@ -921,8 +981,10 @@ const base = {
         'Προαιρετικές απαλές δονήσεις ανάμεσα στις κινήσεις',
         'Λειτουργεί χωρίς σύνδεση. Χωρίς λογαριασμό, διαφημίσεις, παρακολούθηση ή αγορές εντός εφαρμογής. Οι ρυθμίσεις και οι ώρες των διαλειμμάτων μένουν στη συσκευή σας',
       ],
-      'Χρησιμοποιήστε σταθερή καρέκλα χωρίς ρόδες. Κινηθείτε σε άνετο εύρος, αναπνεύστε φυσιολογικά και παραλείψτε ό,τι σας ενοχλεί. Σταματήστε αν νιώσετε πόνο ή ζάλη. Το DeskBreak προσφέρει γενικές οδηγίες κίνησης και δεν αποτελεί ιατρική συμβουλή ή θεραπεία. Οι οθόνες της εφαρμογής είναι στα αγγλικά.',
+      'Χρησιμοποιήστε σταθερή καρέκλα χωρίς ρόδες. Κινηθείτε σε άνετο εύρος, αναπνεύστε φυσιολογικά και παραλείψτε ό,τι σας ενοχλεί. Σταματήστε αν νιώσετε πόνο ή ζάλη. Το DeskBreak προσφέρει γενικές οδηγίες κίνησης και δεν αποτελεί ιατρική συμβουλή ή θεραπεία. Οι οθόνες της εφαρμογής ακολουθούν τη γλώσσα του τηλεφώνου σας (34 γλώσσες).',
     ),
+    releaseNotes:
+      '• Η εφαρμογή μιλά πλέον τη γλώσσα σας: οθόνες, κινήσεις, οδηγίες και υπενθυμίσεις ακολουθούν τη γλώσσα του τηλεφώνου σας (34 γλώσσες)\n• Η αλλαγή κίνησης επιλέγει πλέον την άλλη κίνηση για την ίδια περιοχή του σώματος\n• Η διαγραφή ιστορικού ζητά πρώτα επιβεβαίωση και μπορείτε να την αναιρέσετε\n• Το VoiceOver και το TalkBack ανακοινώνουν κάθε νέα κίνηση',
   },
   he: {
     title: 'DeskBreak: מתיחות בישיבה',
@@ -943,8 +1005,10 @@ const base = {
         'רטט עדין אופציונלי בין התנועות',
         'עובד גם ללא חיבור לרשת. בלי חשבון, בלי פרסומות, בלי מעקב ובלי רכישות בתוך האפליקציה. ההגדרות וזמני ההפסקות נשארים במכשיר שלך',
       ],
-      'השתמשו בכיסא יציב בלי גלגלים. זוזו בטווח נוח, נשמו כרגיל ודלגו על כל מה שמרגיש לא נעים. עצרו אם מופיעים כאב או סחרחורת. DeskBreak מציעה הנחיות תנועה כלליות ואינה ייעוץ רפואי או טיפול. מסכי האפליקציה באנגלית.',
+      'השתמשו בכיסא יציב בלי גלגלים. זוזו בטווח נוח, נשמו כרגיל ודלגו על כל מה שמרגיש לא נעים. עצרו אם מופיעים כאב או סחרחורת. DeskBreak מציעה הנחיות תנועה כלליות ואינה ייעוץ רפואי או טיפול. מסכי האפליקציה מוצגים בשפת הטלפון שלכם (34 שפות).',
     ),
+    releaseNotes:
+      '• האפליקציה מדברת עכשיו בשפה שלכם: המסכים, התנועות, ההנחיות והתזכורות מוצגים בשפת הטלפון (34 שפות)\n• החלפת תנועה בוחרת עכשיו בתנועה האחרת לאותו אזור בגוף\n• לפני ניקוי ההיסטוריה מוצגת בקשת אישור, ואפשר לבטל את הפעולה\n• VoiceOver ו-TalkBack מקריאים כל תנועה חדשה',
   },
   'ar-SA': {
     title: 'DeskBreak: تمارين وأنت جالس',
@@ -965,8 +1029,10 @@ const base = {
         'اهتزازات خفيفة اختيارية بين الحركات',
         'يعمل بدون إنترنت. بلا حساب ولا إعلانات ولا تتبّع ولا مشتريات داخل التطبيق. تبقى إعداداتك وأوقات استراحاتك على جهازك',
       ],
-      'استخدم كرسيًا ثابتًا بلا عجلات. تحرّك ضمن مدى مريح، وتنفّس بشكل طبيعي، وتجاوز أي حركة تشعر معها بعدم الارتياح. توقف إذا شعرت بألم أو دوار. يقدّم DeskBreak إرشادات حركة عامة وليس نصيحة طبية أو علاجًا. شاشات التطبيق باللغة الإنجليزية.',
+      'استخدم كرسيًا ثابتًا بلا عجلات. تحرّك ضمن مدى مريح، وتنفّس بشكل طبيعي، وتجاوز أي حركة تشعر معها بعدم الارتياح. توقف إذا شعرت بألم أو دوار. يقدّم DeskBreak إرشادات حركة عامة وليس نصيحة طبية أو علاجًا. تظهر شاشات التطبيق بلغة هاتفك (34 لغة).',
     ),
+    releaseNotes:
+      '• التطبيق الآن يتحدث لغتك: تظهر الشاشات والحركات والإرشادات والتذكيرات بلغة هاتفك (34 لغة)\n• تبديل الحركة يختار الآن الحركة الأخرى لمنطقة الجسم نفسها\n• مسح السجل يطلب التأكيد أولًا، ويمكنك التراجع عنه\n• يعلن VoiceOver وTalkBack عن كل حركة جديدة',
   },
   hi: {
     title: 'DeskBreak: बैठे-बैठे स्ट्रेच',
@@ -987,8 +1053,10 @@ const base = {
         'गतिविधियों के बीच वैकल्पिक हल्का हैप्टिक कंपन',
         'ऑफ़लाइन चलता है। न अकाउंट, न विज्ञापन, न ट्रैकिंग, न इन-ऐप खरीदारी। आपकी सेटिंग और ब्रेक का समय आपके डिवाइस पर ही रहता है',
       ],
-      'बिना पहियों वाली स्थिर कुर्सी का उपयोग करें। आरामदायक दायरे में हिलें, सामान्य रूप से साँस लें और जो असहज लगे उसे छोड़ दें। दर्द या चक्कर महसूस हो तो रुक जाएँ। DeskBreak सामान्य गतिविधि संकेत देता है; यह चिकित्सकीय सलाह या उपचार नहीं है। ऐप की स्क्रीन अंग्रेज़ी में हैं।',
+      'बिना पहियों वाली स्थिर कुर्सी का उपयोग करें। आरामदायक दायरे में हिलें, सामान्य रूप से साँस लें और जो असहज लगे उसे छोड़ दें। दर्द या चक्कर महसूस हो तो रुक जाएँ। DeskBreak सामान्य गतिविधि संकेत देता है; यह चिकित्सकीय सलाह या उपचार नहीं है। ऐप की स्क्रीन आपके फ़ोन की भाषा में दिखती हैं (34 भाषाएँ)।',
     ),
+    releaseNotes:
+      '• ऐप अब आपकी भाषा बोलता है: स्क्रीन, गतिविधियाँ, निर्देश और रिमाइंडर आपके फ़ोन की भाषा में दिखते हैं (34 भाषाएँ)\n• गतिविधि बदलने पर अब उसी हिस्से की दूसरी गतिविधि चुनी जाती है\n• इतिहास मिटाने से पहले पूछा जाता है, और आप इसे पूर्ववत कर सकते हैं\n• VoiceOver और TalkBack हर नई गतिविधि बोलकर बताते हैं',
   },
   ca: {
     title: 'DeskBreak: Estira’t assegut',
@@ -1018,8 +1086,10 @@ const base = {
         'Vibracions suaus opcionals entre moviments',
         'Funciona sense xarxa. Sense compte, anuncis, seguiment ni compres a l’aplicació. La configuració i les hores de les pauses es queden al teu dispositiu',
       ],
-      'Fes servir una cadira estable, sense rodes. Mou-te dins d’un abast còmode, respira amb normalitat i omet tot allò que sigui incòmode. Atura’t si sents dolor o mareig. DeskBreak ofereix indicacions generals de moviment i no és consell mèdic ni un tractament. Les pantalles de l’aplicació estan en anglès.',
+      'Fes servir una cadira estable, sense rodes. Mou-te dins d’un abast còmode, respira amb normalitat i omet tot allò que sigui incòmode. Atura’t si sents dolor o mareig. DeskBreak ofereix indicacions generals de moviment i no és consell mèdic ni un tractament. Les pantalles de l’aplicació segueixen l’idioma del teu telèfon (34 idiomes).',
     ),
+    releaseNotes:
+      '• L’aplicació ara parla el teu idioma: pantalles, moviments, indicacions i avisos segueixen l’idioma del teu telèfon (34 idiomes)\n• Canviar de moviment ara tria l’altre moviment per a la mateixa zona del cos\n• Esborrar l’historial demana confirmació abans, i ho pots desfer\n• VoiceOver i TalkBack anuncien cada moviment nou',
   },
   hr: {
     title: 'DeskBreak: Istezanje sjedeći',
@@ -1049,8 +1119,10 @@ const base = {
         'Izborne nježne vibracije između pokreta',
         'Radi offline. Bez računa, oglasa, praćenja i kupnji u aplikaciji. Postavke i vrijeme pauza ostaju na vašem uređaju',
       ],
-      'Koristite stabilnu stolicu bez kotačića. Krećite se u ugodnom rasponu, dišite normalno i preskočite sve što je neugodno. Prestanite ako osjetite bol ili vrtoglavicu. DeskBreak nudi opće upute za kretanje i nije liječnički savjet niti liječenje. Zasloni aplikacije su na engleskom.',
+      'Koristite stabilnu stolicu bez kotačića. Krećite se u ugodnom rasponu, dišite normalno i preskočite sve što je neugodno. Prestanite ako osjetite bol ili vrtoglavicu. DeskBreak nudi opće upute za kretanje i nije liječnički savjet niti liječenje. Zasloni aplikacije prate jezik vašeg telefona (34 jezika).',
     ),
+    releaseNotes:
+      '• Aplikacija sada govori vaš jezik: zasloni, pokreti, upute i podsjetnici prate jezik vašeg telefona (34 jezika)\n• Zamjena vježbe sada bira drugi pokret za isti dio tijela\n• Brisanje povijesti najprije traži potvrdu i možete ga poništiti\n• VoiceOver i TalkBack najavljuju svaki novi pokret',
   },
   sk: {
     title: 'DeskBreak: Cvičenie v sede',
@@ -1080,8 +1152,10 @@ const base = {
         'Voliteľné jemné vibrácie medzi pohybmi',
         'Funguje offline. Bez účtu, reklám, sledovania a nákupov v aplikácii. Nastavenia a časy prestávok zostávajú vo vašom zariadení',
       ],
-      'Používajte stabilnú stoličku bez koliesok. Pohybujte sa v pohodlnom rozsahu, dýchajte normálne a vynechajte všetko, čo je nepríjemné. Pri bolesti alebo závrate prestaňte. DeskBreak ponúka všeobecné pokyny na pohyb a nie je lekárskou radou ani liečbou. Obrazovky aplikácie sú v angličtine.',
+      'Používajte stabilnú stoličku bez koliesok. Pohybujte sa v pohodlnom rozsahu, dýchajte normálne a vynechajte všetko, čo je nepríjemné. Pri bolesti alebo závrate prestaňte. DeskBreak ponúka všeobecné pokyny na pohyb a nie je lekárskou radou ani liečbou. Obrazovky aplikácie sa riadia jazykom vášho telefónu (34 jazykov).',
     ),
+    releaseNotes:
+      '• Aplikácia teraz hovorí vaším jazykom: obrazovky, pohyby, pokyny aj pripomienky sa riadia jazykom telefónu (34 jazykov)\n• Výmena pohybu teraz vyberie druhý pohyb pre tú istú časť tela\n• Vymazanie histórie sa najprv opýta a dá sa vrátiť späť\n• VoiceOver a TalkBack ohlásia každý nový pohyb',
   },
 };
 
