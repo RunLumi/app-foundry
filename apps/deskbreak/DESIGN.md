@@ -75,6 +75,20 @@ Ambient motion (leaves, steam, sun glow, breathing) plays only on the resting pi
 - **Typography.** A serif title and cue, rather than all-sans fitness branding.
 - **Motion.** A slow, breath-paced loop with holds, not upbeat music or a coach voice.
 
+## Languages (2026-12-27)
+
+- The screens, the 12 moves, every live cue, the reminder text and spoken labels come from one typed table per language in `src/i18n/` (34 languages, the same set as Gridwell). A missing string is a type error; `tests/i18n.test.mjs` checks every language for empty strings, numbers in plural phrases and three-word button labels.
+- The language is the phone's, read once at launch. Times are 24-hour with Western digits; weekday names come from `Intl`.
+- Arabic and Hebrew mirror the layout through the platform. The desk picture keeps its mirror-view geometry ("turn left" still moves toward the viewer's left), and the ring and step dots read left to right.
+- Cue keys stay the English cue in `src/core.ts`, so move timing and the drawn poses do not depend on the language.
+- Native-speaker review of the translations: not run.
+
+## Break controls and history (2026-12-27)
+
+- **Swap move** offers the other move of the same area, so the area label above the title stays true; swapping twice returns the first move (`swapMove`).
+- **Clear history** asks with the native alert (Cancel, Clear) and then offers **Undo clear** until Settings closes (`clearHistory` keeps the removed times and last break).
+- **Screen readers** hear "Move 2 of 6: Open the chest" once at each new move, and only while VoiceOver or TalkBack is on; never per beat.
+
 ## Theme and icons
 
 Light: deep spruce ink on warm paper. Dark: pale mint ink on a near-black spruce ground, with the same coral accent lifted for contrast (body text at least 8:1, progress and chart marks at least 3:1). The desk illustration keeps its daylight palette in both themes as a framed picture. Every action carries a `@foundry/icons` symbol beside its short label; the hour steppers are icon-only with spoken labels.

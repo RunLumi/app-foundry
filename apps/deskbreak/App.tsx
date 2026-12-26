@@ -3,6 +3,8 @@ import {
   useColorScheme,
   useWindowDimensions,
   AppState,
+  AccessibilityInfo,
+  Alert,
   BackHandler,
   View,
   Text,
@@ -27,7 +29,11 @@ import {
   stage,
   cueAt,
   reviewDue,
+  swapMove,
+  clearHistory,
+  type Cleared,
 } from './src/core.ts';
+import { t, caps, clock, cueText, moveText, weekdayName } from './src/i18n/index.ts';
 import { Room } from './src/Room';
 import { Ring } from './src/Ring';
 import { Badge, Button, Enter, Steps, Week } from './src/ui';
@@ -48,12 +54,10 @@ import {
   useKeepAwake,
 } from './src/device';
 
-const clock = (t: number) =>
-  new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-const when = (t: number) =>
-  dayKey(new Date()) === dayKey(new Date(t))
-    ? clock(t)
-    : new Date(t).toLocaleDateString([], { weekday: 'short' }) + ' ' + clock(t);
+const when = (time: number) =>
+  dayKey(new Date()) === dayKey(new Date(time))
+    ? clock(time)
+    : weekdayName(new Date(time).getDay()) + ' ' + clock(time);
 type Data = {
   settings: Settings;
   history: number[];
@@ -118,7 +122,7 @@ function Desk() {
   const [draft, setDraft] = useState(data.settings);
   const [busy, setBusy] = useState(false);
   const [due, setDue] = useState(false);
-  const [reset, setReset] = useState(false);
+  const [undo, setUndo] = useState<Cleared | null>(null);
   const [ready, setReady] = useState(false);
   const ref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const ended = useRef(false),
@@ -160,12 +164,12 @@ function Desk() {
     try {
       write(JSON.stringify(d));
     } catch {
-      setError('Changes are temporary. Device storage is unavailable.');
+      setError(t.storageUnavailable);
     }
   }
   useEffect(() => {
     ref.current?.scrollTo({ y: 0, animated: false });
-    setReset(false);
+    setUndo(null);
     shown.current = true;
   }, [screen]);
   useEffect(() => {
@@ -196,7 +200,7 @@ function Desk() {
     setError('');
     sync(p)
       .catch((e) => {
-        if (rev === revision.current) setError(e.message || 'Check notification settings.');
+        if (rev === revision.current) setError(e.message || t.checkNotifications);
       })
       .finally(() => {
         if (rev === revision.current) setBusy(false);
@@ -213,6 +217,7 @@ function Desk() {
       lastStep.current = step;
       lastBeat.current = beat;
       if (p.taps) tap();
+      announce(step);
     } else if (beat !== lastBeat.current) {
       lastBeat.current = beat;
       if (p.taps && move.phases[beat]?.tap) tap();
@@ -256,13 +261,11 @@ function Desk() {
       setBusy(true);
       try {
         if (!(await permit())) {
-          setError(
-            'Reminders are blocked. Allow notifications in system settings or save with reminders off.',
-          );
+          setError(t.remindersBlocked);
           return;
         }
       } catch {
-        setError('Check system notification settings and try again.');
+        setError(t.checkSystemNotifications);
         return;
       } finally {
         setBusy(false);
@@ -289,6 +292,50 @@ function Desk() {
       });
     }, 1200);
   }
+  /** VoiceOver and TalkBack hear each new move once (never each beat), and only with a screen reader on. */
+  function announce(n: number) {
+    if (!session) return;
+    const count = session.steps.length;
+    const title = moveText(session.steps[n] ?? 0).title;
+    void AccessibilityInfo.isScreenReaderEnabled()
+      .then((on) => {
+        if (on) AccessibilityInfo.announceForAccessibility(t.moveAnnouncement(n + 1, count, title));
+      })
+      .catch(() => undefined);
+  }
+  function clearNow() {
+    const cleared = clearHistory(data.history, p.lastBreak);
+    persist({
+      ...data,
+      history: cleared.history,
+      settings: { ...p, lastBreak: cleared.lastBreak },
+    });
+    setDraft({ ...draft, lastBreak: cleared.lastBreak });
+    setUndo(cleared.undo);
+  }
+  function confirmClear() {
+    const message = t.clearMessage(data.history.length);
+    // React Native Web has no Alert; the browser trial uses the page's own confirm dialog.
+    if (webPreview) {
+      if (window.confirm(t.clearTitle + '\n' + message)) clearNow();
+      return;
+    }
+    Alert.alert(t.clearTitle, message, [
+      { text: t.cancel, style: 'cancel' },
+      { text: t.clearConfirm, style: 'destructive', onPress: clearNow },
+    ]);
+  }
+  function restore(saved: Cleared) {
+    const latestData = latest.current;
+    const lastBreak = Math.max(saved.lastBreak, latestData.settings.lastBreak);
+    persist({
+      ...latestData,
+      history: [...saved.history, ...latestData.history].slice(-500),
+      settings: { ...latestData.settings, lastBreak },
+    });
+    setDraft({ ...draft, lastBreak });
+    setUndo(null);
+  }
   function settings() {
     setDraft(p);
     setScreen('settings');
@@ -307,14 +354,14 @@ function Desk() {
   );
   const quiet = p.quietUntil > now;
   const nextText = busy
-    ? 'Updating schedule…'
+    ? t.updatingSchedule
     : error
-      ? 'Schedule unconfirmed'
+      ? t.scheduleUnconfirmed
       : !p.enabled
-        ? 'Reminders off'
+        ? t.remindersOff
         : next
-          ? 'Next break · ' + when(next)
-          : 'No breaks in this window';
+          ? t.nextBreak(when(next))
+          : t.noBreaksInWindow;
   return (
     <ScrollView
       ref={ref}
@@ -334,10 +381,10 @@ function Desk() {
           <Text style={{ fontFamily: serif, fontSize: 24, color: c.ink }}>DeskBreak</Text>
         </View>
         {screen === 'home' ? (
-          <Button label="Reminders" icon="bell" act={settings} />
+          <Button label={t.reminders} icon="bell" act={settings} />
         ) : screen !== 'session' ? (
           <Button
-            label={screen === 'settings' ? 'Cancel' : 'Home'}
+            label={screen === 'settings' ? t.cancel : t.home}
             icon={screen === 'settings' ? 'close' : 'home'}
             act={() => {
               setScreen('home');
@@ -345,9 +392,7 @@ function Desk() {
           />
         ) : null}
       </View>
-      {!stored && (
-        <Text style={styles.body}>Temporary mode. Saving and reminders are unavailable.</Text>
-      )}
+      {!stored && <Text style={styles.body}>{t.temporaryMode}</Text>}
       {!!error && (
         <View style={styles.panel}>
           <Text accessibilityRole="alert" style={styles.body}>
@@ -355,7 +400,7 @@ function Desk() {
           </Text>
           {!webPreview && (
             <Button
-              label="System settings"
+              label={t.systemSettings}
               icon="settings"
               act={() => void Linking.openSettings()}
             />
@@ -371,44 +416,34 @@ function Desk() {
           <>
             {due && (
               <Text accessibilityRole="alert" style={styles.strong}>
-                Your next break is ready.
+                {t.breakReady}
               </Text>
             )}
             <View style={{ gap: 6 }}>
-              <Text style={styles.micro}>
-                {today} {today === 1 ? 'BREAK' : 'BREAKS'} TODAY
-              </Text>
-              <Text style={styles.title}>Take a breather.</Text>
+              <Text style={styles.micro}>{caps(t.breaksTodayMicro(today))}</Text>
+              <Text style={styles.title}>{t.takeABreather}</Text>
             </View>
             <Room />
             <View style={styles.row}>
               <Text style={[styles.strong, { flex: 1 }]}>
-                {moves[routine(data.area, data.duration, data.history.length)[0]!]!.title}
+                {moveText(routine(data.area, data.duration, data.history.length)[0]!).title}
               </Text>
-              <Text style={styles.body}>{data.duration / 30} × 30 sec</Text>
+              <Text style={styles.body}>{t.movesCount(data.duration / 30)}</Text>
             </View>
             {buttons(
               [30, 60, 180],
               data.duration,
               (d) => persist({ ...data, duration: d }),
-              (d) => (d === 30 ? '30 sec' : d === 60 ? '1 min' : '3 min'),
+              (d) => (d === 30 ? t.sec30 : d === 60 ? t.min1 : t.min3),
             )}
-            <Button
-              label="Start break"
-              hint="Starts a guided seated break"
-              icon="play"
-              main
-              act={begin}
-            />
-            <Text style={styles.body}>
-              Use a stable, non-rolling chair. Move gently and stop if you feel pain or dizziness.
-            </Text>
-            <Text style={styles.micro}>START WITH</Text>
+            <Button label={t.startBreak} hint={t.startBreakSpoken} icon="play" main act={begin} />
+            <Text style={styles.body}>{t.safetyHome}</Text>
+            <Text style={styles.micro}>{caps(t.startWith)}</Text>
             <View style={styles.row}>
               {areas.map((a, i) => (
                 <Button
                   key={a}
-                  label={i ? a : 'Rotate'}
+                  label={i ? t.areas[i - 1]! : t.rotate}
                   active={data.area === i}
                   act={() => persist({ ...data, area: i })}
                 />
@@ -419,12 +454,12 @@ function Desk() {
               {p.enabled ? (
                 <>
                   <Text style={styles.body}>
-                    {quiet ? 'Quiet until ' + when(p.quietUntil) : 'Meeting coming up?'}
+                    {quiet ? t.quietUntil(when(p.quietUntil)) : t.meetingComingUp}
                   </Text>
                   <View style={styles.row}>
                     {quiet ? (
                       <Button
-                        label="Resume schedule"
+                        label={t.resumeSchedule}
                         icon="bell"
                         act={() => change({ ...p, quietUntil: 0 })}
                       />
@@ -433,13 +468,14 @@ function Desk() {
                         {[30, 60].map((m) => (
                           <Button
                             key={m}
-                            label={'Pause ' + m + 'm'}
+                            label={t.pauseMinutes(m)}
+                            hint={t.pauseMinutesSpoken(m)}
                             icon="pause"
                             act={() => change({ ...p, quietUntil: Date.now() + m * 60000 })}
                           />
                         ))}
                         <Button
-                          label="Done for today"
+                          label={t.doneForToday}
                           icon="moon"
                           act={() => change({ ...p, quietUntil: untilTomorrow(Date.now()) })}
                         />
@@ -448,44 +484,37 @@ function Desk() {
                   </View>
                 </>
               ) : (
-                <Button label="Set work hours" icon="clock" act={settings} />
+                <Button label={t.setWorkHours} icon="clock" act={settings} />
               )}
             </View>
             <Button
-              label="Browse guides"
-              hint="Shows all twelve seated moves"
+              label={t.browseGuides}
+              hint={t.browseGuidesSpoken}
               icon="list"
               act={() => setScreen('guide')}
             />
             <Week history={data.history} now={now} />
-            {webPreview && (
-              <Text style={styles.body}>
-                Browser trial · Reminders appear only while this page is open and visible.
-              </Text>
-            )}
+            {webPreview && <Text style={styles.body}>{t.browserTrial}</Text>}
           </>
         )}
         {screen === 'guide' && (
           <>
-            <Text style={styles.title}>Seated guides</Text>
-            <Text style={styles.body}>
-              Feet supported. Breathe normally and stay within an easy range. Only do movements that
-              feel comfortable. Check with your clinician if you have restrictions.
-            </Text>
-            {areas.slice(1).map((name, a) => (
-              <View key={name} style={styles.panel}>
-                <Text style={styles.micro}>{name.toUpperCase()}</Text>
-                {moves
-                  .filter((m) => m.area === a)
-                  .map((m) => (
-                    <View key={m.title} style={{ gap: 4 }}>
-                      <Text style={styles.strong}>{m.title}</Text>
-                      <Text style={styles.body}>{m.detail}</Text>
+            <Text style={styles.title}>{t.seatedGuides}</Text>
+            <Text style={styles.body}>{t.guidesIntro}</Text>
+            {t.areas.map((name, a) => (
+              <View key={a} style={styles.panel}>
+                <Text style={styles.micro}>{caps(name)}</Text>
+                {moves.map((m, i) =>
+                  m.area === a ? (
+                    <View key={i} style={{ gap: 4 }}>
+                      <Text style={styles.strong}>{moveText(i).title}</Text>
+                      <Text style={styles.body}>{moveText(i).detail}</Text>
                     </View>
-                  ))}
+                  ) : null,
+                )}
                 <Button
-                  label={'Choose ' + name.toLowerCase()}
-                  hint={'Start breaks with ' + name.toLowerCase()}
+                  label={t.chooseArea(name)}
+                  hint={t.chooseAreaSpoken(name)}
                   icon="chevronRight"
                   act={() => {
                     persist({ ...data, area: a + 1 });
@@ -500,14 +529,14 @@ function Desk() {
           <>
             {session.anchor !== null && <Awake />}
             <View style={[styles.row, { justifyContent: 'space-between' }]}>
-              <Text style={styles.micro}>{areas[move.area + 1]!.toUpperCase()}</Text>
+              <Text style={styles.micro}>{caps(t.areas[move.area]!)}</Text>
               <Steps count={session.steps.length} current={step} />
             </View>
             <Text
               accessibilityLiveRegion="polite"
               style={[styles.title, compact && { fontSize: 29 }]}
             >
-              {move.title}
+              {moveText(index).title}
             </Text>
             <Room move={index} startAt={stepStart} />
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
@@ -518,7 +547,7 @@ function Desk() {
                 size={compact ? 92 : 112}
                 color={c.accent}
                 track={c.sage}
-                label={Math.ceil((30000 - elapsed) / 1000) + ' seconds left in this move'}
+                label={t.secondsLeft(Math.max(0, Math.ceil((30000 - elapsed) / 1000)))}
               >
                 <Text
                   style={[
@@ -528,17 +557,17 @@ function Desk() {
                 >
                   {Math.max(0, Math.ceil((30000 - elapsed) / 1000))}
                 </Text>
-                <Text style={[styles.micro, { letterSpacing: 1 }]}>SEC</Text>
+                <Text style={[styles.micro, { letterSpacing: 1 }]}>{caps(t.sec)}</Text>
               </Ring>
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={styles.micro}>{session.anchor === null ? 'PAUSED' : 'NOW'}</Text>
+                <Text style={styles.micro}>{caps(session.anchor === null ? t.paused : t.now)}</Text>
                 <Text style={[styles.strong, { fontSize: 22, fontFamily: serif }]}>
-                  {session.anchor === null ? 'Rest when you like' : move.phases[beat]!.cue}
+                  {session.anchor === null ? t.restWhenYouLike : cueText(move.phases[beat]!.cue)}
                 </Text>
                 <Text style={styles.body}>
                   {session.steps[step + 1] !== undefined
-                    ? 'Next · ' + moves[session.steps[step + 1]!]!.title
-                    : 'Last movement'}
+                    ? t.nextMove(moveText(session.steps[step + 1]!).title)
+                    : t.lastMovement}
                 </Text>
               </View>
             </View>
@@ -548,13 +577,13 @@ function Desk() {
                 { fontSize: compact ? 16 : 18, lineHeight: compact ? 22 : 26, color: c.ink },
               ]}
             >
-              {move.detail}
+              {moveText(index).detail}
             </Text>
             <View style={styles.row}>
               <Button
                 main
                 wide
-                label={session.anchor === null ? 'Resume' : 'Pause'}
+                label={session.anchor === null ? t.resume : t.pause}
                 icon={session.anchor === null ? 'play' : 'pause'}
                 act={() => {
                   const t = Date.now();
@@ -565,29 +594,29 @@ function Desk() {
                 }}
               />
               <Button
-                label="Swap move"
+                label={t.swapMove}
                 icon="swap"
                 act={() => {
                   const steps = session.steps.slice();
-                  steps[step] = (index + 1) % moves.length;
+                  steps[step] = swapMove(index);
                   setSession({ ...session, steps });
                 }}
               />
             </View>
             <Button
-              label="End early"
+              label={t.endEarly}
               icon="stop"
               act={() => {
                 setSession(null);
                 setScreen('home');
               }}
             />
-            <Text style={styles.body}>Stop if uncomfortable. Rest whenever you like.</Text>
+            <Text style={styles.body}>{t.stopIfUncomfortable}</Text>
           </>
         )}
         {screen === 'done' && (
           <>
-            <Text style={styles.title}>Break complete.</Text>
+            <Text style={styles.title}>{t.breakComplete}</Text>
             <View>
               <Room />
               <Badge />
@@ -602,13 +631,13 @@ function Desk() {
                 {today}
               </Text>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={styles.strong}>{today === 1 ? 'break' : 'breaks'} today</Text>
+                <Text style={styles.strong}>{t.breaksTodayCount(today)}</Text>
                 <Text style={styles.body}>{nextText}</Text>
               </View>
             </View>
             <Button
-              label="Done"
-              hint="Returns to the home screen"
+              label={t.done}
+              hint={t.doneSpoken}
               icon="done"
               main
               act={() => {
@@ -621,18 +650,14 @@ function Desk() {
         )}
         {screen === 'settings' && (
           <>
-            <Text style={styles.title}>Your workday</Text>
-            <Text style={styles.body}>
-              {webPreview
-                ? 'Browser trial. Keep this tab visible for in-page reminders.'
-                : 'Quiet local reminders. No calendar access. We ask for notification permission only when you save with reminders on.'}
-            </Text>
+            <Text style={styles.title}>{t.yourWorkday}</Text>
+            <Text style={styles.body}>{webPreview ? t.settingsIntroWeb : t.settingsIntro}</Text>
             <View style={styles.row}>
               {[false, true].map((on) => (
                 <Button
                   key={String(on)}
                   wide
-                  label={on ? 'Reminders on' : 'Off'}
+                  label={on ? t.remindersOn : t.off}
                   active={draft.enabled === on}
                   act={() => setDraft({ ...draft, enabled: on })}
                 />
@@ -640,12 +665,13 @@ function Desk() {
             </View>
             {draft.enabled && (
               <>
-                <Text style={styles.micro}>WORK DAYS</Text>
+                <Text style={styles.micro}>{caps(t.workDays)}</Text>
                 <View style={styles.row}>
-                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label, i) => (
+                  {[0, 1, 2, 3, 4, 5, 6].map((i) => (
                     <Button
                       key={i}
-                      label={label}
+                      label={weekdayName(i)}
+                      hint={weekdayName(i, 'long')}
                       active={draft.days.includes(i)}
                       act={() =>
                         setDraft({
@@ -661,18 +687,25 @@ function Desk() {
                 {(['start', 'end'] as const).map((key) => (
                   <View style={[styles.row, { justifyContent: 'space-between' }]} key={key}>
                     <Text style={styles.strong}>
-                      {key === 'start' ? 'From' : 'Until'} {String(draft[key]).padStart(2, '0')}:00
+                      {(key === 'start' ? t.from : t.until)(
+                        String(draft[key]).padStart(2, '0') + ':00',
+                      )}
                     </Text>
                     <View style={styles.row}>
                       {[-1, 1].map((d) => (
                         <Button
                           key={d}
-                          label={d === 1 ? 'Later' : 'Earlier'}
+                          label={d === 1 ? t.later : t.earlier}
                           icon={d === 1 ? 'increment' : 'decrement'}
                           iconOnly
                           hint={
-                            (key === 'start' ? 'Start' : 'End') +
-                            (d === 1 ? ' one hour later' : ' one hour earlier')
+                            key === 'start'
+                              ? d === 1
+                                ? t.startLater
+                                : t.startEarlier
+                              : d === 1
+                                ? t.endLater
+                                : t.endEarlier
                           }
                           act={() => {
                             const n = draft[key] + d;
@@ -688,7 +721,7 @@ function Desk() {
                     </View>
                   </View>
                 ))}
-                <Text style={styles.micro}>REMIND EVERY · MINUTES</Text>
+                <Text style={styles.micro}>{caps(t.remindEvery)}</Text>
                 {buttons(
                   [30, 45, 60, 90, 120],
                   draft.interval,
@@ -696,48 +729,37 @@ function Desk() {
                   String,
                 )}
                 <Button
-                  label={draft.lunch ? 'Lunch muted · 12–13' : 'Mute lunch · 12–13'}
+                  label={draft.lunch ? t.lunchMuted : t.muteLunch}
                   icon="feed"
                   active={draft.lunch}
                   act={() => setDraft({ ...draft, lunch: !draft.lunch })}
                 />
-                <Text style={styles.body}>
-                  First reminder one interval after starting work. The end hour is quiet. Open
-                  weekly and after travel to refresh up to 48 upcoming alerts.
-                </Text>
+                <Text style={styles.body}>{t.scheduleNote}</Text>
                 <View style={styles.panel}>
-                  <Text style={styles.strong}>Coming up</Text>
+                  <Text style={styles.strong}>{t.comingUp}</Text>
                   <Text style={styles.body}>
-                    {schedule(draft, now).slice(0, 3).map(when).join('   ·   ') ||
-                      'Select a day and allow a longer work window.'}
+                    {schedule(draft, now).slice(0, 3).map(when).join('   ·   ') || t.noUpcoming}
                   </Text>
                 </View>
               </>
             )}
             {!webPreview && (
               <Button
-                label={draft.taps ? 'Gentle taps on' : 'Gentle taps off'}
-                hint={
-                  draft.taps
-                    ? 'Gentle haptic taps between moves are on'
-                    : 'Gentle haptic taps between moves are off'
-                }
+                label={draft.taps ? t.tapsOn : t.tapsOff}
+                hint={draft.taps ? t.tapsOnSpoken : t.tapsOffSpoken}
                 icon="haptics"
                 active={draft.taps}
                 act={() => setDraft({ ...draft, taps: !draft.taps })}
               />
             )}
             {stored && !busy && (!draft.enabled || schedule(draft, now).length > 0) && (
-              <Button main label="Save schedule" icon="save" act={() => void apply()} />
+              <Button main label={t.saveSchedule} icon="save" act={() => void apply()} />
             )}
-            {busy && <Text style={styles.body}>Updating reminders…</Text>}
-            <Text style={styles.micro}>ON THIS DEVICE</Text>
+            {busy && <Text style={styles.body}>{t.updatingReminders}</Text>}
+            <Text style={styles.micro}>{caps(t.onThisDevice)}</Text>
             <Text style={styles.body}>
-              Only your settings and the last 500 completion times are saved on this device. No
-              account.
-              {statsAvailable
-                ? ' Anonymous usage statistics (app opens, session length, feature counts) go to our own server and are on until you turn them off below.'
-                : ''}
+              {t.storedNote}
+              {statsAvailable ? t.statsNote : ''}
             </Text>
             <TelemetryConsentToggle
               p={{
@@ -749,19 +771,19 @@ function Desk() {
               }}
             />
             <Button
-              label="Privacy policy"
-              hint="Opens the DeskBreak privacy policy in your browser"
+              label={t.privacyPolicy}
+              hint={t.privacyPolicySpoken}
               icon="privacy"
               act={() =>
                 void Linking.openURL('https://runlumi.app/apps/deskbreak/privacy/').catch(() =>
-                  setError('Could not open the privacy policy.'),
+                  setError(t.couldNotOpenPrivacy),
                 )
               }
             />
             {!webPreview && (
               <Button
-                label="Share history"
-                hint="Shares completion times as CSV text"
+                label={t.shareHistory}
+                hint={t.shareHistorySpoken}
                 icon="share"
                 act={() =>
                   void Share.share({
@@ -769,21 +791,27 @@ function Desk() {
                       'completed_utc',
                       ...data.history.map((t) => new Date(t).toISOString()),
                     ].join('\n'),
-                  }).catch(() => setError('Could not share history.'))
+                  }).catch(() => setError(t.couldNotShare))
                 }
               />
             )}
-            <Button
-              label={reset ? 'Confirm clear' : 'Clear history'}
-              icon="delete"
-              act={() => {
-                if (reset) {
-                  persist({ ...data, history: [], settings: { ...p, lastBreak: 0 } });
-                  setDraft({ ...draft, lastBreak: 0 });
-                }
-                setReset(!reset);
-              }}
-            />
+            {undo ? (
+              <>
+                <Text accessibilityLiveRegion="polite" style={styles.body}>
+                  {t.historyCleared}
+                </Text>
+                <Button
+                  label={t.undoClear}
+                  hint={t.undoClearSpoken}
+                  icon="undo"
+                  act={() => restore(undo)}
+                />
+              </>
+            ) : (
+              data.history.length > 0 && (
+                <Button label={t.clearHistory} icon="delete" act={confirmClear} />
+              )
+            )}
           </>
         )}
       </Enter>
