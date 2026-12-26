@@ -48,11 +48,11 @@ export function FillTray({
   const last = trail.at(-1);
 
   const remember = (step: Step): void => setTrail((t) => [...t, step].slice(-KEPT_STEPS));
-  const land = (serial: string): boolean => {
+  const land = (serial: string, okay: boolean): boolean => {
     let step: Step | null = null;
     let after: Face | undefined;
     const saved = change(job.id, (j, now) => {
-      const done = landNext(j, face.id, serial, now);
+      const done = landNext(j, face.id, serial, now, okay);
       if (done.ok) {
         step = done.step;
         after = done.job.faces.find((f) => f.id === face.id);

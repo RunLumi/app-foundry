@@ -116,9 +116,11 @@ quiet hours and silence, one completion for each finished state of a map.
    repository; asking for older ones would put two copies into the app. All three are left out of the `doctor` check in
    `package.json`, next to six Expo packages as in sibling apps. A native build has to prove them.
 3. **ML Kit on Android.** The Play data safety form has to follow Google's ML Kit disclosure as well as `docs/TELEMETRY.md`.
-4. **One place off.** If a module was missed, every later serial is one place off, and the app has no way to shift them. Each
-   has to be corrected by hand. Field Link can clear a row and start again.
-5. "Use anyway" lands an odd serial, but it stays in the checks until It is right is tapped on its page.
+4. **One place off.** Answered 2026-12-27: **Shift on** on the module page moves that serial and the following ones one place on
+   along the fill order, up to the first empty place (`tests/shift.test.mjs`). It needs a fill run on the face; without one,
+   each serial is still corrected by hand. Not tried on a device.
+5. Answered 2026-12-27: "Use anyway" on an odd serial now counts as "It is right" (`tests/anyway.test.mjs`). A repeated serial
+   still stays in the checks.
 6. The app cannot repair a job that could not be read. It can hand out the raw text.
 7. A shared file counts as handed over when the share sheet closes, also when it was cancelled. The phone does not say.
 8. Serials that look like numbers get an apostrophe in the CSV. The support page explains it.
@@ -126,10 +128,12 @@ quiet hours and silence, one completion for each finished state of a map.
    time on the clock.
 10. Making a face smaller and larger again turns places that were switched off back into modules.
 11. If the phone's clock was ahead at a hand-over, the job says "still up to date" after later changes until the clock catches up.
-12. Some nudge lines fit loosely: "The labels may still be in the van" can come with only a string count to check, and "The office
-    has not seen it" when an older copy was sent.
-13. A backup does not say that jobs which could not be read are missing from it.
-14. English only. The words are in `src/model/words.ts`, `src/model/nudgeLines.ts` and the screens.
+12. Answered 2026-12-27: lines carry what they need ("empty" places, "never-sent"), and the planner only picks lines that fit
+    (`tests/nudge.test.mjs`).
+13. Answered 2026-12-27 in words only: the Backup section says how many jobs that could not be read are not in the file. Not
+    seen on a screen.
+14. The app screens are English only. Since 2026-12-27 the App Store listing is in 38 languages (`store-locales.cjs`), each
+    saying that the screens are in English; native-speaker review pending. The words are in `src/model/words.ts`, `src/model/nudgeLines.ts` and the screens.
 
 ## Likeness to Crateback and Skeinlot (Apple 4.3)
 

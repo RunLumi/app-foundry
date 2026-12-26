@@ -34,6 +34,8 @@ One stack, no tab bar.
 2. **Board**: one face at a time, switched by name. A tray at the thumb has three tools: **Fill**, **Strings**, **Shape**.
    With no tool in hand, a tap opens the module.
 3. **Module**: full serial, place, string and position, note, swap history. **Swap** replaces it and keeps the old one.
+   **Shift on** (added 2026-12-27) answers a missed label: this serial and the following ones move one place on along the
+   fill order, and this place is left empty for the missed one. It asks first, with the count.
 4. **Checks**: what does not add up, each line leading to its place on the board.
 5. **Hand over**: PDF, CSV or text. It says first what is still open.
 6. **Find**: the last digits of a serial, over all jobs, replaced modules included.

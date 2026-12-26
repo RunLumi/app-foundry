@@ -14,6 +14,7 @@ module.exports = appleMetadata({
   automaticRelease: true,
   title: 'Arraytag: Solar Serial Map',
   subtitle: 'Panel serials on a roof layout',
+  locales: require('./store-locales.cjs'),
   categories: ['BUSINESS', 'PRODUCTIVITY'],
   promoText:
     'Scan a module, and its serial lands on the roof drawing. The frame moves to the next place. Any brand, no account, no signal needed.',

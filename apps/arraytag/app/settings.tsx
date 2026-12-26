@@ -174,11 +174,15 @@ export default function Settings() {
           title={
             memory.copiedAt === null ? 'No backup yet' : sayDay(dayOf(new Date(memory.copiedAt)))
           }
-          detail={
+          detail={`${
             own < jobs.length
               ? 'One file with every job except the unchanged sample. It is not encrypted.'
               : 'One file with every job. It is not encrypted.'
-          }
+          }${
+            unread === 0
+              ? ''
+              : ` ${count(unread, 'job')} that could not be read ${unread === 1 ? 'is' : 'are'} not in it.`
+          }`}
         />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           <Button look="main" icon="backup" label="Back up" onPress={() => void backUp()} />
