@@ -1,7 +1,7 @@
 import { at, between, dayOf, plus } from './days.ts';
 import { countJob, isDone } from './checks.ts';
 import { usualHour, type Memory, type Waiting } from './memory.ts';
-import { LINES, type NudgeKind } from './nudgeLines.ts';
+import { LINES, type NeedFact, type NudgeKind } from './nudgeLines.ts';
 import type { Prefs } from './prefs.ts';
 import type { Day, Job } from './types.ts';
 import { count, open } from './words.ts';
@@ -34,6 +34,8 @@ type Reason = {
   readonly kind: NudgeKind;
   readonly subject: string;
   readonly from: Day;
+  /** What is true about this reason, so that only lines that fit it are chosen. */
+  readonly facts: readonly NeedFact[];
   readonly fill: (day: Day) => Readonly<Record<string, string>>;
 };
 
@@ -49,6 +51,7 @@ function reasons({ jobs, prefs, memory, now }: NudgeInput): Reason[] {
         kind: 'gaps',
         subject: `gaps:${job.id}`,
         from: plus(changed, LEFT_FOR),
+        facts: mapped < modules ? ['empty'] : [],
         fill: (day) => ({ open: open(job), days: count(between(changed, day), 'day') }),
       });
     else if (job.sentAt === null || job.sentAt < job.changedAt)
@@ -56,6 +59,7 @@ function reasons({ jobs, prefs, memory, now }: NudgeInput): Reason[] {
         kind: 'unsent',
         subject: `unsent:${job.id}`,
         from: plus(changed, UNSENT_FOR),
+        facts: job.sentAt === null ? ['never-sent'] : [],
         fill: () => ({ modules: count(modules, 'module') }),
       });
   }
@@ -67,6 +71,7 @@ function reasons({ jobs, prefs, memory, now }: NudgeInput): Reason[] {
       kind: 'copy',
       subject: 'copy',
       from: dayOf(new Date(now)),
+      facts: [],
       fill: () => ({ serials: count(serials, 'serial') }),
     });
   return list.filter((r) => prefs[r.kind]);
@@ -117,7 +122,14 @@ export function planNudges(input: NudgeInput): Waiting[] {
     const { reason, day } = choice;
     const { kind, subject } = reason;
     const lineBefore = all().findLast((p) => p.kind === kind)?.line ?? -1;
-    const line = (lineBefore + 1) % LINES[kind].length;
+    const fitting = LINES[kind].flatMap((l, i) =>
+      l.needs === undefined || reason.facts.includes(l.needs) ? [i] : [],
+    );
+    const line = fitting.find((i) => i > lineBefore) ?? fitting[0];
+    if (line === undefined) {
+      left.splice(left.indexOf(reason), 1);
+      continue;
+    }
     const words = reason.fill(day);
     const say = (text: string): string => {
       const full = text.replace(/\{(\w+)\}/g, (_, name: string) => words[name] ?? '');

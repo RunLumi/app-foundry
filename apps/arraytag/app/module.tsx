@@ -9,10 +9,11 @@ import { change, keepNote } from '../src/keep/change.ts';
 import { useJob } from '../src/keep/roofs.ts';
 import { moduleAt, whereIn } from '../src/model/board.ts';
 import { checkJob } from '../src/model/checks.ts';
+import { shiftCount, shiftOn } from '../src/model/run.ts';
 import { sayDay } from '../src/model/days.ts';
 import { clearSerial, markOkay, placeSerial, takeSwapBack } from '../src/model/job.ts';
 import { MOST } from '../src/model/types.ts';
-import { checkLine, group, inRow, REASON } from '../src/model/words.ts';
+import { checkLine, count, group, inRow, REASON } from '../src/model/words.ts';
 import { sure } from '../src/ui/ask.ts';
 import { Button, Field, IconButton, Line } from '../src/ui/controls.tsx';
 import { landed } from '../src/ui/feel.ts';
@@ -39,6 +40,7 @@ export default function ModulePage() {
   const on = whereIn(job, at);
   const found = checkJob(job).filter((c) => 'key' in c && c.key === at && c.kind !== 'empty');
   const empty = spot.serial === '';
+  const shift = shiftCount(face, place);
   const note = draft ?? spot.note;
 
   return (
@@ -82,8 +84,8 @@ export default function ModulePage() {
           verb="Save"
           wrong={empty ? null : spot.serial}
           onShow={(key) => router.push({ pathname: '/module', params: { id: job.id, at: key } })}
-          onSerial={(serial) => {
-            if (!change(job.id, (j, now) => placeSerial(j, face.id, place, serial, now)))
+          onSerial={(serial, okay) => {
+            if (!change(job.id, (j, now) => placeSerial(j, face.id, place, serial, now, okay)))
               return false;
             landed();
             setCorrecting(false);
@@ -115,6 +117,21 @@ export default function ModulePage() {
               }
             />
           )}
+          {typeof shift === 'number' ? (
+            <Button
+              icon="moveRight"
+              label="Shift on"
+              spoken="Move this and the following serials one place on"
+              onPress={() =>
+                sure(
+                  `Shift ${count(shift, 'serial')} on?`,
+                  'This place is left empty for the missed label. Each serial keeps its note and history.',
+                  'Shift',
+                  () => change(job.id, (j, now) => shiftOn(j, face.id, place, now)),
+                )
+              }
+            />
+          ) : null}
         </View>
       )}
       <Field label="Note" value={note} onChangeText={setDraft} maxLength={MOST.note} multiline />

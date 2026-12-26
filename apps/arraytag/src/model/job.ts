@@ -221,8 +221,18 @@ export function switchSpot(job: Job, faceId: string, place: Place, now: number):
 
 // Serials
 
-/** Writes a serial, or corrects one. Correcting is not a swap: the module is the same one. */
-export const placeSerial = (job: Job, faceId: string, place: Place, serial: string, now: number) =>
+/**
+ * Writes a serial, or corrects one. Correcting is not a swap: the module is the same one. `okay` is the installer's
+ * answer that an odd serial is right, given when it was used anyway.
+ */
+export const placeSerial = (
+  job: Job,
+  faceId: string,
+  place: Place,
+  serial: string,
+  now: number,
+  okay = false,
+) =>
   withSpot(
     job,
     faceId,
@@ -232,7 +242,7 @@ export const placeSerial = (job: Job, faceId: string, place: Place, serial: stri
       const last = s.swaps.at(-1);
       const swaps =
         last === undefined ? s.swaps : [...s.swaps.slice(0, -1), { ...last, fresh: serial }];
-      return { ...s, serial, swaps, okay: s.okay && s.serial === serial };
+      return { ...s, serial, swaps, okay: okay || (s.okay && s.serial === serial) };
     },
     now,
   );

@@ -5,7 +5,7 @@ import { planNudges } from '../src/model/nudge.ts';
 import { NO_MEMORY, readMemory, usualHour, visit } from '../src/model/memory.ts';
 import { FIRST_PREFS } from '../src/model/prefs.ts';
 import { between, plus } from '../src/model/days.ts';
-import { batch, mapped, NOW, put, roof, TODAY } from './kit.mjs';
+import { batch, mapped, NOW, put, roof, string, TODAY } from './kit.mjs';
 
 /** What a nudge never says. Every line is tested against these. */
 const BANNED = [
@@ -197,4 +197,46 @@ test('one of anything reads as English in every line', () => {
         text,
       );
     });
+});
+
+test('a line that needs empty places is only said while places are empty', () => {
+  const EMPTY = LINES.gaps.flatMap((l, i) => (l.needs === 'empty' ? [i] : []));
+  assert.equal(EMPTY.length, 2);
+  const full = (id) => ({ ...string(mapped('xxxx'), 's1', 9), id });
+  const gaps = plan([1, 2, 3, 4, 5, 6, 7].map(full)).filter((n) => n.kind === 'gaps');
+  assert.ok(gaps.length >= 3, 'a string count left open is still a reason to come back');
+  for (const n of gaps) assert.equal(EMPTY.includes(n.line), false, n.title);
+  const withEmpty = plan([1, 2, 3].map((n) => ({ ...half(), id: `j${n}` })));
+  assert.ok(
+    withEmpty.some((n) => EMPTY.includes(n.line)),
+    'empty places can still be said',
+  );
+});
+
+test('a line that needs a job never handed over is only said for one', () => {
+  const NEVER = LINES.unsent.findIndex((l) => l.needs === 'never-sent');
+  assert.notEqual(NEVER, -1);
+  const handed = [1, 2, 3].map((n) => ({
+    ...mapped('xx'),
+    id: `h${n}`,
+    sentAt: NOW - DAY,
+    changedAt: NOW,
+  }));
+  const sent = plan(handed).filter((n) => n.kind === 'unsent');
+  assert.ok(sent.length >= 2);
+  for (const n of sent) assert.notEqual(n.line, NEVER, n.title);
+  const unsent = [1, 2, 3].map((n) => ({ ...mapped('xx'), id: `u${n}` }));
+  assert.ok(
+    plan(unsent).some((n) => n.line === NEVER),
+    'never sent can still be said',
+  );
+});
+
+test('every kind has at least three lines in every state', () => {
+  const states = { gaps: [[], ['empty']], unsent: [[], ['never-sent']], copy: [[]] };
+  for (const [kind, list] of Object.entries(states))
+    for (const facts of list) {
+      const usable = LINES[kind].filter((l) => l.needs === undefined || facts.includes(l.needs));
+      assert.ok(usable.length >= 3, `${kind} ${facts.join(',') || 'none'}`);
+    }
 });

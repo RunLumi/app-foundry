@@ -6,7 +6,7 @@ place, and hand over a PDF or CSV. Years later a technician finds the module by 
 - **Status:** building. Not submitted. No screen has been seen on a simulator or device, and no native build was made. Demand
   is not validated. See `BRIEF.md`, `DESIGN.md` and `QA.md`.
 - **Identifier:** `app.runlumi.tiniapps.arraytag`. The name is a working name, not cleared.
-- **Language:** English only.
+- **Language:** the app screens are English only. The App Store listing is in 38 languages (`store-locales.cjs`).
 
 ## Where things are
 
