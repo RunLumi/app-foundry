@@ -7,7 +7,7 @@ import { caps, isRTL, locale, s as t } from '../../src/i18n';
 import { day, dueLine, money, spokenDay } from '../../src/i18n/format';
 import { useRecords } from '../../src/state/AppState';
 import { Body, Button, EmptyState, IconButton, ListScreen, Screen, SectionLabel, StatusStamp, SurveyHeader } from '../../src/ui/components';
-import { fonts, MIN_TARGET, space, statusColor, SYSTEM_ICON, useAcreTheme } from '../../src/ui/theme';
+import { fonts, tracking, MIN_TARGET, space, statusColor, SYSTEM_ICON, useAcreTheme } from '../../src/ui/theme';
 
 export default function SystemDetail() {
   const { p } = useAcreTheme();
@@ -110,7 +110,7 @@ export default function SystemDetail() {
 const styles = StyleSheet.create({
   dueBox: { borderWidth: 1.5, borderRadius: 4, padding: space.l },
   dueTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  dueLabel: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2 },
+  dueLabel: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: tracking(1.2) },
   dueDate: { fontFamily: fonts.mono, fontSize: 30, fontWeight: '700', marginTop: space.s },
   dueLine: { fontSize: 17, fontWeight: '600' },
   track: { height: 6, borderRadius: 3, marginTop: space.m, overflow: 'hidden' },

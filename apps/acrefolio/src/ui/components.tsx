@@ -8,7 +8,7 @@ import { dateKey, fromDateKey, type DateKey, type DueStatus } from '../domain/pr
 import { caps, isRTL, locale, s as t } from '../i18n';
 import { day, spokenDay } from '../i18n/format';
 import { hapticSelection } from './haptics';
-import { fonts, MIN_TARGET, STATUS_ICON, space, statusColor, useAcreTheme } from './theme';
+import { fonts, tracking, MIN_TARGET, STATUS_ICON, space, statusColor, useAcreTheme } from './theme';
 
 function ScreenFooter({ footer }: { footer: ReactNode }) {
   const { p } = useAcreTheme();
@@ -371,15 +371,15 @@ const styles = StyleSheet.create({
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: StyleSheet.hairlineWidth },
   header: { marginBottom: space.xl },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
-  plot: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.2, marginBottom: space.xs },
+  plot: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: tracking(1.2), marginBottom: space.xs },
   title: { fontFamily: fonts.serif, fontSize: 34, lineHeight: 40, fontWeight: '700' },
   note: { fontSize: 16, lineHeight: 22, marginTop: space.s },
   rule: { height: 2, marginTop: space.l },
   ruleThin: { height: StyleSheet.hairlineWidth, marginTop: 3 },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xl, marginBottom: space.s },
-  section: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.4 },
+  section: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: tracking(1.4) },
   stamp: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1.5, borderRadius: 3, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }] },
-  stampText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  stampText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', letterSpacing: tracking(1) },
   card: { flexDirection: 'row', borderWidth: 1, borderRadius: 4, marginBottom: space.m, overflow: 'hidden', minHeight: MIN_TARGET },
   rail: { width: 6 },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontFamily: fonts.serif, fontSize: 22, fontWeight: '700', textAlign: 'center' },
   cardBody: { flex: 1, padding: space.l },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s },
-  kicker: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2, flexShrink: 1 },
+  kicker: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: tracking(1.2), flexShrink: 1 },
   cardTitle: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, fontWeight: '700', marginTop: space.s },
   cardDue: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: space.s, marginTop: space.s },
   dueDate: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },

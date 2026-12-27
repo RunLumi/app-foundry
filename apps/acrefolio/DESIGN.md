@@ -79,7 +79,9 @@ dialog on Android), system share sheet, 44pt iOS / 48dp Android targets, Android
 screen follow the device language (34 languages, typed table in `src/i18n/`; English otherwise). System names,
 contractors and notes are never translated. Dates and costs are shown in the language's format with Western digits
 ("4. Dez. 2026", "1.250,00"); the cost field reads the language's decimal mark and grouping, and CSV and backups keep
-ISO dates and plain numbers. In Arabic and Hebrew the layout mirrors and chevrons point the other way; the timeline,
+ISO dates and plain numbers. Menlo covers Latin, Greek and Cyrillic only, so Arabic, Hebrew, Hindi, Thai, Japanese,
+Korean and Chinese use the system font for figures and drop the small-caps letter spacing, which would break joined
+scripts. In Arabic and Hebrew the layout mirrors and chevrons point the other way; the timeline,
 dates and costs keep their order. Layout uses row direction without fixed left/right offsets; card text wraps without
 truncation at the largest sizes. Currency is the owner's own, exact to the cent.
 

@@ -9,7 +9,7 @@ import { caps, locale, s as t } from '../src/i18n';
 import { day, dueLine, spokenDay } from '../src/i18n/format';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, IconButton, Screen, SectionLabel, ServiceCard, SurveyHeader } from '../src/ui/components';
-import { fonts, space, SYSTEM_ICON, useAcreTheme } from '../src/ui/theme';
+import { fonts, tracking, space, SYSTEM_ICON, useAcreTheme } from '../src/ui/theme';
 
 function lastLine(s: SystemSummary): string {
   if (!s.last) return t.noServiceYet;
@@ -96,5 +96,5 @@ const styles = StyleSheet.create({
   tallies: { flexDirection: 'row', borderWidth: 1, borderRadius: 4, paddingVertical: space.l },
   tally: { flex: 1, alignItems: 'center' },
   tallyValue: { fontFamily: fonts.mono, fontSize: 28, fontWeight: '700' },
-  tallyLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1, marginTop: 2, textAlign: 'center' },
+  tallyLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: tracking(1), marginTop: 2, textAlign: 'center' },
 });
