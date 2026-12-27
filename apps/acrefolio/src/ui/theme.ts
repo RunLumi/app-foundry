@@ -2,6 +2,19 @@ import { Platform, useColorScheme } from 'react-native';
 import { DARK, LIGHT, type AcrePalette } from './palette';
 import type { IconName } from '@foundry/icons';
 import type { DueStatus, SystemKind } from '../domain/property';
+import { locale } from '../i18n';
+
+/**
+ * Menlo and Android monospace cover Latin, Greek and Cyrillic only. Other scripts fall back to a font without the
+ * notebook look, and letter spacing breaks joined scripts such as Arabic, so those languages use the system font
+ * with no tracking.
+ */
+const MONO_SCRIPT = !['ar', 'he', 'hi', 'ja', 'ko', 'th', 'zh-Hans', 'zh-Hant'].includes(locale);
+
+/** Letter spacing for small-caps labels; none where the script joins or has no case. */
+export function tracking(value: number): number {
+  return MONO_SCRIPT ? value : 0;
+}
 
 export type { AcrePalette } from './palette';
 
@@ -9,7 +22,7 @@ export const fonts = {
   /** Field-guide serif for headings. */
   serif: Platform.select({ ios: 'Georgia', android: 'serif', default: 'serif' }),
   /** Survey-notebook monospace for dates and figures. */
-  mono: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
+  mono: MONO_SCRIPT ? Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }) : undefined,
 } as const;
 
 export const space = { xs: 4, s: 8, m: 12, l: 16, xl: 24, xxl: 32 } as const;
@@ -28,13 +41,6 @@ export function statusColor(p: AcrePalette, status: DueStatus): string {
     case 'unscheduled': return p.muted;
   }
 }
-
-export const STATUS_WORD: Readonly<Record<DueStatus, string>> = {
-  overdue: 'OVERDUE',
-  soon: 'DUE SOON',
-  scheduled: 'ON TRACK',
-  unscheduled: 'NO DATE',
-};
 
 export const STATUS_ICON: Readonly<Record<DueStatus, IconName>> = {
   overdue: 'overdue',

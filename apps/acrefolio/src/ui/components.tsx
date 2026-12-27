@@ -5,9 +5,10 @@ import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey, type DateKey, type DueStatus } from '../domain/property';
-import { spokenDate } from '../domain/display';
+import { caps, isRTL, locale, s as t } from '../i18n';
+import { day, spokenDay } from '../i18n/format';
 import { hapticSelection } from './haptics';
-import { fonts, MIN_TARGET, STATUS_ICON, space, STATUS_WORD, statusColor, useAcreTheme } from './theme';
+import { fonts, tracking, MIN_TARGET, STATUS_ICON, space, statusColor, useAcreTheme } from './theme';
 
 function ScreenFooter({ footer }: { footer: ReactNode }) {
   const { p } = useAcreTheme();
@@ -99,7 +100,7 @@ export function SectionLabel({ children, right }: { children: string; right?: Re
   const { p } = useAcreTheme();
   return (
     <View style={styles.sectionRow}>
-      <Text accessibilityRole="header" style={[styles.section, { color: p.muted }]}>{children.toUpperCase()}</Text>
+      <Text accessibilityRole="header" style={[styles.section, { color: p.muted }]}>{caps(children)}</Text>
       {right}
     </View>
   );
@@ -111,7 +112,7 @@ export function StatusStamp({ status }: { status: DueStatus }) {
   return (
     <View style={[styles.stamp, { borderColor: c }]}>
       <Icon name={STATUS_ICON[status]} size={13} color={c} weight="bold" />
-      <Text style={[styles.stampText, { color: c }]}>{STATUS_WORD[status]}</Text>
+      <Text style={[styles.stampText, { color: c }]}>{caps(t.status[status])}</Text>
     </View>
   );
 }
@@ -122,7 +123,10 @@ export interface ServiceCardProps {
   kindIcon?: IconName;
   status: DueStatus;
   dueLine: string;
-  dueDate: string | null;
+  /** Due date for display in the app language, or null when none is set. */
+  dueText: string | null;
+  /** The same date read in full by screen readers. */
+  dueSpoken: string | null;
   detail: string;
   /** Elapsed share (0–1) of the interval since the last service; drawn only when known. */
   progress?: number | null;
@@ -130,14 +134,14 @@ export interface ServiceCardProps {
 }
 
 /** A dated service card with a status rail; the whole card is one accessible button. */
-export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate, detail, progress = null, onPress }: ServiceCardProps) {
+export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueText, dueSpoken, detail, progress = null, onPress }: ServiceCardProps) {
   const { p } = useAcreTheme();
   const c = statusColor(p, status);
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${kicker}. ${dueLine}${dueDate ? `, ${spokenDate(dueDate)}` : ''}. ${detail}`}
-      accessibilityHint="Opens the service history"
+      accessibilityLabel={`${title}, ${kicker}. ${dueLine}${dueSpoken ? `, ${dueSpoken}` : ''}. ${detail}`}
+      accessibilityHint={t.cardHint}
       onPress={onPress}
       style={({ pressed }) => [styles.card, { backgroundColor: p.paper, borderColor: p.rule, transform: [{ scale: pressed ? 0.985 : 1 }] }]}
     >
@@ -146,13 +150,13 @@ export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate,
         <View style={styles.cardTop}>
           <View style={styles.kickerRow}>
             {kindIcon ? <Icon name={kindIcon} size={16} color={p.accent} weight="semibold" /> : null}
-            <Text style={[styles.kicker, { color: p.muted }]}>{kicker.toUpperCase()}</Text>
+            <Text style={[styles.kicker, { color: p.muted }]}>{caps(kicker)}</Text>
           </View>
           <StatusStamp status={status} />
         </View>
         <Text style={[styles.cardTitle, { color: p.ink }]}>{title}</Text>
         <View style={styles.cardDue}>
-          <Text style={[styles.dueDate, { color: c }]}>{dueDate ?? '—'}</Text>
+          <Text style={[styles.dueDate, { color: c }]}>{dueText ?? '—'}</Text>
           <Text style={[styles.dueLine, { color: c }]}>{dueLine}</Text>
         </View>
         {progress !== null ? (
@@ -163,7 +167,7 @@ export function ServiceCard({ title, kicker, kindIcon, status, dueLine, dueDate,
         <Text style={[styles.detail, { color: p.muted }]}>{detail}</Text>
       </View>
       <View style={styles.disclosure}>
-        <Icon name="chevronRight" size={18} color={p.muted} weight="semibold" />
+        <Icon name={isRTL ? 'chevronLeft' : 'chevronRight'} size={18} color={p.muted} weight="semibold" />
       </View>
     </Pressable>
   );
@@ -317,16 +321,16 @@ export function DateField({ label, value, onChange, optional = false, maximumDat
       <View style={styles.dateRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${value ? spokenDate(value) : 'not set'}`}
-          accessibilityHint="Opens a date picker"
+          accessibilityLabel={t.dateFieldSpoken(label, value ? spokenDay(value, locale) : null)}
+          accessibilityHint={t.datePickerHint}
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.paper, borderColor: p.rule }]}
         >
           <Icon name="calendar" size={20} color={p.accent} weight="semibold" />
-          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
+          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ? day(value, locale) : t.chooseDate}</Text>
         </Pressable>
         {optional && value ? (
-          <IconButton icon="close" label={`Clear ${label}`} tone="ink" onPress={() => onChange(null)} />
+          <IconButton icon="close" label={t.clearField(label)} tone="ink" onPress={() => onChange(null)} />
         ) : null}
       </View>
       {open ? (
@@ -351,7 +355,7 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
     <View accessibilityRole="alert" style={[styles.banner, { borderColor: c, backgroundColor: p.statusTint }]}>
       <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={c} weight="semibold" />
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? <IconButton icon="close" label="Dismiss message" tone={tone === 'error' ? 'danger' : 'ink'} onPress={onDismiss} /> : null}
+      {onDismiss ? <IconButton icon="close" label={t.dismissMessage} tone={tone === 'error' ? 'danger' : 'ink'} onPress={onDismiss} /> : null}
     </View>
   );
 }
@@ -367,15 +371,15 @@ const styles = StyleSheet.create({
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: space.m, borderTopWidth: StyleSheet.hairlineWidth },
   header: { marginBottom: space.xl },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: space.m },
-  plot: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.2, marginBottom: space.xs },
+  plot: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: tracking(1.2), marginBottom: space.xs },
   title: { fontFamily: fonts.serif, fontSize: 34, lineHeight: 40, fontWeight: '700' },
   note: { fontSize: 16, lineHeight: 22, marginTop: space.s },
   rule: { height: 2, marginTop: space.l },
   ruleThin: { height: StyleSheet.hairlineWidth, marginTop: 3 },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xl, marginBottom: space.s },
-  section: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: 1.4 },
+  section: { fontFamily: fonts.mono, fontSize: 13, letterSpacing: tracking(1.4) },
   stamp: { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1.5, borderRadius: 3, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }] },
-  stampText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', letterSpacing: 1 },
+  stampText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', letterSpacing: tracking(1) },
   card: { flexDirection: 'row', borderWidth: 1, borderRadius: 4, marginBottom: space.m, overflow: 'hidden', minHeight: MIN_TARGET },
   rail: { width: 6 },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
@@ -387,7 +391,7 @@ const styles = StyleSheet.create({
   emptyTitle: { fontFamily: fonts.serif, fontSize: 22, fontWeight: '700', textAlign: 'center' },
   cardBody: { flex: 1, padding: space.l },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.s },
-  kicker: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: 1.2, flexShrink: 1 },
+  kicker: { fontFamily: fonts.mono, fontSize: 12, letterSpacing: tracking(1.2), flexShrink: 1 },
   cardTitle: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, fontWeight: '700', marginTop: space.s },
   cardDue: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: space.s, marginTop: space.s },
   dueDate: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '700' },

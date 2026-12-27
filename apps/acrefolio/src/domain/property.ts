@@ -63,13 +63,49 @@ export const MAX_COST_MINOR = 100_000_000_00;
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
+/** Why a form value was refused. The English message stays for logs and tests; screens show `code` in the app language. */
+export type InputErrorCode =
+  | 'date-format'
+  | 'date-invalid'
+  | 'missing-id'
+  | 'kind'
+  | 'interval'
+  | 'name-required'
+  | 'too-long'
+  | 'work'
+  | 'cost-format'
+  | 'cost-large';
+
+export class InputError extends RangeError {
+  readonly code: InputErrorCode;
+  readonly limit: number | null;
+  constructor(code: InputErrorCode, message: string, limit: number | null = null) {
+    super(message);
+    this.name = 'InputError';
+    this.code = code;
+    this.limit = limit;
+  }
+}
+
+/** Why a backup file was refused. Shown in the app language; the English message stays for tests. */
+export type BackupErrorCode = 'not-backup' | 'newer' | 'incomplete' | 'too-large' | 'duplicate' | 'orphan' | 'invalid';
+
+export class BackupError extends RangeError {
+  readonly code: BackupErrorCode;
+  constructor(code: BackupErrorCode, message: string) {
+    super(message);
+    this.name = 'BackupError';
+    this.code = code;
+  }
+}
+
 export function assertDateKey(value: string): DateKey {
   const m = DATE_RE.exec(value);
-  if (!m) throw new RangeError('Dates must look like 2026-12-04');
+  if (!m) throw new InputError('date-format', 'Dates must look like 2026-12-04');
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const probe = new Date(Date.UTC(y, mo - 1, d));
   if (y < 1900 || y > 2200 || probe.getUTCFullYear() !== y || probe.getUTCMonth() !== mo - 1 || probe.getUTCDate() !== d) {
-    throw new RangeError('That date does not exist');
+    throw new InputError('date-invalid', 'That date does not exist');
   }
   return value;
 }
@@ -112,17 +148,17 @@ export function daysBetween(from: DateKey, to: DateKey): number {
 function cleanText(value: string, max: number, label: string, required = false): string {
   // eslint-disable-next-line no-control-regex -- strip invisible control characters from user text
   const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim();
-  if (required && !trimmed) throw new RangeError(`${label} is required`);
-  if (trimmed.length > max) throw new RangeError(`${label} must be ${max} characters or fewer`);
+  if (required && !trimmed) throw new InputError('name-required', `${label} is required`);
+  if (trimmed.length > max) throw new InputError('too-long', `${label} must be ${max} characters or fewer`, max);
   return trimmed;
 }
 
 export function makeSystem(input: PropertySystem): PropertySystem {
-  if (!input.id) throw new RangeError('Missing id');
-  if (!SYSTEM_KINDS.includes(input.kind)) throw new RangeError('Unknown system type');
+  if (!input.id) throw new InputError('missing-id', 'Missing id');
+  if (!SYSTEM_KINDS.includes(input.kind)) throw new InputError('kind', 'Unknown system type');
   const interval = input.intervalMonths;
   if (interval !== null && (!Number.isInteger(interval) || interval < 1 || interval > MAX_INTERVAL_MONTHS)) {
-    throw new RangeError(`Repeat interval must be 1–${MAX_INTERVAL_MONTHS} months`);
+    throw new InputError('interval', `Repeat interval must be 1–${MAX_INTERVAL_MONTHS} months`, MAX_INTERVAL_MONTHS);
   }
   return {
     id: input.id,
@@ -135,11 +171,11 @@ export function makeSystem(input: PropertySystem): PropertySystem {
 }
 
 export function makeEntry(input: ServiceEntry): ServiceEntry {
-  if (!input.id || !input.systemId) throw new RangeError('Missing id');
-  if (!WORK_KINDS.includes(input.work)) throw new RangeError('Unknown work type');
+  if (!input.id || !input.systemId) throw new InputError('missing-id', 'Missing id');
+  if (!WORK_KINDS.includes(input.work)) throw new InputError('work', 'Unknown work type');
   const cost = input.costMinor;
   if (cost !== null && (!Number.isSafeInteger(cost) || cost < 0 || cost > MAX_COST_MINOR)) {
-    throw new RangeError('Cost must be a positive amount');
+    throw new InputError('cost-large', 'Cost must be a positive amount');
   }
   return {
     id: input.id,
@@ -152,16 +188,41 @@ export function makeEntry(input: ServiceEntry): ServiceEntry {
   };
 }
 
-/** Strict money parsing into integer minor units. Accepts "120", "120.5", "1,250.00". */
-export function parseMoney(text: string): number | null {
-  const raw = text.trim();
+/** How the app language writes numbers: "1,250.00" (en) · "1.250,00" (de) · "1 250,00" (fr). */
+export interface MoneySeparators {
+  readonly decimal: '.' | ',';
+  /** Thousands separator. Any space character (including no-break spaces) counts as a space. */
+  readonly group: ',' | '.' | ' ' | "'" | '';
+}
+
+export const EN_SEPARATORS: MoneySeparators = { decimal: '.', group: ',' };
+
+function escapeRe(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Strict money parsing into integer minor units. English style by default: "120", "120.5", "1,250.00".
+ * With another language's separators it reads that style instead ("1.250,00", "425,5"); grouping must
+ * sit every three digits, and a separator of the other style is refused rather than guessed.
+ */
+export function parseMoney(text: string, sep: MoneySeparators = EN_SEPARATORS): number | null {
+  const spaced = sep.group === ' ';
+  const raw = (spaced ? text.replace(/[\u00A0\u202F\u2009]/g, ' ') : text).trim();
   if (!raw) return null;
-  if (!/^\d{1,3}(,\d{3})*(\.\d{1,2})?$|^\d+(\.\d{1,2})?$/.test(raw)) {
-    throw new RangeError('Enter a cost like 350 or 1,250.00');
+  const d = escapeRe(sep.decimal);
+  const frac = `(${d}\\d{1,2})?`;
+  const grouped = sep.group === '' || sep.group === sep.decimal
+    ? null
+    : new RegExp(`^\\d{1,3}(${escapeRe(sep.group)}\\d{3})+${frac}$`);
+  const plain = new RegExp(`^\\d+${frac}$`);
+  if (!plain.test(raw) && !(grouped?.test(raw) ?? false)) {
+    throw new InputError('cost-format', 'Enter a cost like 350 or 1,250.00');
   }
-  const [whole, frac = ''] = raw.replace(/,/g, '').split('.') as [string, string?];
-  const minor = Number(whole) * 100 + Number((frac + '00').slice(0, 2));
-  if (!Number.isSafeInteger(minor) || minor > MAX_COST_MINOR) throw new RangeError('That cost is too large');
+  const digits = sep.group === '' ? raw : raw.split(sep.group).join('');
+  const [whole, fraction = ''] = digits.split(sep.decimal) as [string, string?];
+  const minor = Number(whole) * 100 + Number((fraction + '00').slice(0, 2));
+  if (!Number.isSafeInteger(minor) || minor > MAX_COST_MINOR) throw new InputError('cost-large', 'That cost is too large');
   return minor;
 }
 
@@ -306,12 +367,12 @@ function nullableNumber(r: Record<string, unknown>, key: string): number | null 
 /** Validates the entire backup, including ids and links, before anything is written. */
 export function parseBackup(json: string): Backup {
   let raw: unknown;
-  try { raw = JSON.parse(json); } catch { throw new RangeError('This file is not an Acrefolio backup'); }
+  try { raw = JSON.parse(json); } catch { throw new BackupError('not-backup', 'This file is not an Acrefolio backup'); }
   const root = asRecord(raw, 'Backup');
-  if (root.format !== BACKUP_FORMAT) throw new RangeError('This file is not an Acrefolio backup');
-  if (root.version !== BACKUP_VERSION) throw new RangeError('This backup was made by a newer version of Acrefolio');
-  if (!Array.isArray(root.systems) || !Array.isArray(root.entries)) throw new RangeError('Backup is incomplete');
-  if (root.systems.length > MAX_BACKUP_SYSTEMS || root.entries.length > MAX_BACKUP_ENTRIES) throw new RangeError('Backup is too large');
+  if (root.format !== BACKUP_FORMAT) throw new BackupError('not-backup', 'This file is not an Acrefolio backup');
+  if (root.version !== BACKUP_VERSION) throw new BackupError('newer', 'This backup was made by a newer version of Acrefolio');
+  if (!Array.isArray(root.systems) || !Array.isArray(root.entries)) throw new BackupError('incomplete', 'Backup is incomplete');
+  if (root.systems.length > MAX_BACKUP_SYSTEMS || root.entries.length > MAX_BACKUP_ENTRIES) throw new BackupError('too-large', 'Backup is too large');
   const systems = root.systems.map((v) => {
     const r = asRecord(v, 'System');
     const dueOverride = r.dueOverride === null || r.dueOverride === undefined ? null : str(r, 'dueOverride');
@@ -321,7 +382,7 @@ export function parseBackup(json: string): Backup {
     });
   });
   const systemIds = new Set(systems.map((s) => s.id));
-  if (systemIds.size !== systems.length) throw new RangeError('Backup has duplicate systems');
+  if (systemIds.size !== systems.length) throw new BackupError('duplicate', 'Backup has duplicate systems');
   const entries = root.entries.map((v) => {
     const r = asRecord(v, 'Service entry');
     return makeEntry({
@@ -329,8 +390,8 @@ export function parseBackup(json: string): Backup {
       contractor: str(r, 'contractor'), costMinor: nullableNumber(r, 'costMinor'), note: str(r, 'note'),
     });
   });
-  if (new Set(entries.map((e) => e.id)).size !== entries.length) throw new RangeError('Backup has duplicate service entries');
-  if (entries.some((e) => !systemIds.has(e.systemId))) throw new RangeError('Backup has service entries for a missing system');
+  if (new Set(entries.map((e) => e.id)).size !== entries.length) throw new BackupError('duplicate', 'Backup has duplicate service entries');
+  if (entries.some((e) => !systemIds.has(e.systemId))) throw new BackupError('orphan', 'Backup has service entries for a missing system');
   const exportedAt = typeof root.exportedAt === 'string' ? root.exportedAt : '';
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt, systems, entries };
 }
