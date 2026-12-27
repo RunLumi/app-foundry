@@ -16,9 +16,6 @@ export const numeric = { fontFamily: display, fontVariant: ['lining-nums' as con
 export const SPOT_ICON: Record<Spot, IconName> = {
   living: 'sofa', bedroom: 'bed', kitchen: 'fridge', bath: 'bathtub', office: 'business', outdoor: 'tree',
 };
-export const SPOT_LABEL: Record<Spot, string> = {
-  living: 'Living room', bedroom: 'Bedroom', kitchen: 'Kitchen', bath: 'Bathroom', office: 'Office', outdoor: 'Outdoor',
-};
 
 export interface StatusLook { icon: IconName; fg: string; bg: string }
 /** Every status pairs a colour with its own symbol and a word, never colour alone. */

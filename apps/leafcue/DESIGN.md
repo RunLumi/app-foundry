@@ -9,6 +9,9 @@ Replaces the prototype `apps/plant-watering` (Canopy Plant Care) as the store pr
 Houseplant and balcony-garden owners of any age who forget to water, many with 5–30 plants. They look at the
 phone for a few seconds, often standing in the room. Large type and targets, every status in words, VoiceOver and
 TalkBack labels for each plant row and button, Dynamic Type everywhere, reduced-motion safe (no motion at all).
+Since 1.0.2 every screen, alert, spoken label and reminder follows the phone's language (34 languages, `src/i18n/`,
+English when the phone's language is not one of them). Arabic and Hebrew mirror the layout; the thirst bar fills
+from the reading start. Plant names are the user's own text and are never translated.
 
 ## Job and success
 
@@ -74,7 +77,9 @@ the reminders switch. None for errors or taps that change nothing.
 ## Platform differences
 
 iOS: Avenir Next, SF Symbols, modal sheet for the plant form, `Alert` confirmations. Android: sans-serif-medium,
-Material Symbols, POST_NOTIFICATIONS requested at the point of need, a "Watering reminders" channel.
+Material Symbols, POST_NOTIFICATIONS requested at the point of need, a "Watering reminders" channel (named in the
+app language). Reminders: one local notification per watering day; plants due the same day share it, named up to
+three ("Basil, Fern, Ivy and 2 more").
 iPad: the list is a single column up to its natural width; the hero scales with the layout.
 
 ## Anti-patterns
