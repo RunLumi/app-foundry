@@ -1,12 +1,12 @@
 import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { Icon, type IconName } from '@foundry/icons';
-import { TelemetryConsentToggle } from '@foundry/telemetry';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import { hourLabel, niceDay } from '../src/format';
 import { dayKey } from '../src/dates';
 import { BackupError } from '../src/backup';
 import { MAX_PLANTS } from '../src/domain';
-import { caps, isRTL, s, type Strings } from '../src/i18n';
+import { caps, isRTL, locale, s, type Strings } from '../src/i18n';
 import { hapticSelection, hapticSuccess } from '../src/haptics';
 import { pickBackup, shareBackup } from '../src/files';
 import { LINKS } from '../src/links';
@@ -39,6 +39,8 @@ function Row({ t, icon, label, onPress, tone }: { t: Tone; icon: IconName; label
 export default function SettingsScreen() {
   const t = useTone();
   const { plants, settings } = useStore();
+  // Builds without a statistics configuration collect nothing and show no switch (and no empty box).
+  const statistics = useTelemetryConsent().available;
   const version = Constants.expoConfig?.version ?? '';
   const box = { backgroundColor: t.card, borderRadius: 16, borderWidth: 1, borderColor: t.line, overflow: 'hidden' as const };
 
@@ -107,9 +109,11 @@ export default function SettingsScreen() {
           <View style={{ height: 1, backgroundColor: t.line }} />
           <Row t={t} icon="restore" label={s.restoreBackup} onPress={() => void restoreBackup()} />
         </View>
-        <View style={[box, { paddingHorizontal: 16 }]}>
-          <TelemetryConsentToggle p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} />
-        </View>
+        {statistics ? (
+          <View style={[box, { paddingHorizontal: 16 }]}>
+            <TelemetryConsentToggle locale={locale} p={{ ink: t.ink, muted: t.muted, accent: t.accent, border: t.line, surface: t.card }} />
+          </View>
+        ) : null}
       </Section>
 
       <Section t={t} title={s.about}>
