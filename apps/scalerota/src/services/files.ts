@@ -3,12 +3,14 @@ import * as Sharing from 'expo-sharing';
 import { listAnimals, listEvents, replaceAll } from '../data/repository';
 import { makeBackup, parseBackup, toCSV, type Backup } from '../domain/roster';
 import { shouldSnapshot } from '../domain/recovery';
+import { s as t } from '../i18n';
+import { backupMessage } from '../i18n/format';
 
 const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
 const RECOVERY_NAME = 'scalerota-recovery.json';
 
 async function shareFile(name: string, mimeType: string, content: string, title: string): Promise<void> {
-  if (!(await Sharing.isAvailableAsync())) throw new Error('File sharing is not available on this device.');
+  if (!(await Sharing.isAvailableAsync())) throw new Error(t.sharingUnavailable);
   const file = new File(Paths.cache, name);
   file.create({ overwrite: true });
   file.write(content);
@@ -18,14 +20,14 @@ async function shareFile(name: string, mimeType: string, content: string, title:
 /** User-initiated only: nothing leaves the device unless the keeper picks a destination. */
 export async function shareCareCSV(): Promise<number> {
   const [animals, events] = await Promise.all([listAnimals(), listEvents()]);
-  await shareFile('scalerota-care-log.csv', 'text/csv', toCSV(animals, events), 'Export care log');
+  await shareFile('scalerota-care-log.csv', 'text/csv', toCSV(animals, events), t.exportTitle);
   return events.length;
 }
 
 export async function shareBackup(): Promise<void> {
   const [animals, events] = await Promise.all([listAnimals(), listEvents()]);
   const stamp = new Date().toISOString().slice(0, 10);
-  await shareFile(`scalerota-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(animals, events, new Date()), null, 2), 'Save ScaleRota backup');
+  await shareFile(`scalerota-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(animals, events, new Date()), null, 2), t.backupTitle);
 }
 
 /** Opens the system picker and validates the whole file. Returns null if the keeper cancels. */
@@ -33,8 +35,13 @@ export async function pickBackup(): Promise<Backup | null> {
   const picked = await File.pickFileAsync({ mimeTypes: ['application/json', 'text/plain', '*/*'] });
   if (picked.canceled) return null;
   const file = picked.result;
-  if ((file.size ?? 0) > MAX_BACKUP_BYTES) throw new RangeError('That file is too large to be a ScaleRota backup.');
-  return parseBackup(await file.text());
+  if ((file.size ?? 0) > MAX_BACKUP_BYTES) throw new RangeError(t.fileTooLarge);
+  const text = await file.text();
+  try {
+    return parseBackup(text);
+  } catch (e: unknown) {
+    throw new RangeError(backupMessage(e, t));
+  }
 }
 
 /** Call only after the keeper has confirmed that current records will be replaced. */
@@ -71,7 +78,7 @@ export async function discardRecoveryCopy(): Promise<void> {
 
 /** Puts the recovery copy back and removes it. Nothing changes if the copy is missing or invalid. */
 export async function undoFromRecoveryCopy(): Promise<void> {
-  const unreadable = 'The recovery copy could not be read. Nothing was changed.';
+  const unreadable = t.recoveryUnreadableNothing;
   let backup: Backup | null;
   try {
     backup = await readRecoveryCopy();

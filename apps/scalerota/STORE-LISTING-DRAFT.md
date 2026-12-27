@@ -51,8 +51,9 @@ Play Console: create two subscription products with these IDs, each with one aut
 - Apple: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
 - Google Play: App activity (App interactions) and Device or other IDs. Collected, not shared, encrypted in transit,
   purpose Analytics. Can be turned off in Settings.
-- The app sends anonymous usage statistics (app opens, session length, feature counts) to our own server. Not linked to
-  you, not used for tracking. Turn it off in Settings. Records stay on the device.
+- Live label (read 2026-12-27): **Data Not Collected**. Builds up to 1.0.2 are made with `FOUNDRY_TELEMETRY=off` and
+  send nothing, so that label stays true. The usage-statistics answers above apply only once the founder publishes
+  them (release queue) and a build carries the statistics configuration. Records stay on the device.
 - Purchases are handled by Apple/Google; the app reads entitlement on-device only.
 
 ## Outstanding before submission (owner)

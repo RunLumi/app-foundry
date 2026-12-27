@@ -3,10 +3,11 @@ import { Alert } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { deleteEvent, saveEvent } from '../src/data/repository';
 import {
-  CARE_KINDS, CARE_LABELS, dateKey, describeEvent, EVENT_KINDS, EVENT_LABELS, FEED_OUTCOMES, formatLengthCm, makeEvent, MAX_NAME,
-  MAX_TEXT, newId, OUTCOME_LABELS, parseCount, parseGrams, parseLengthMm, SHED_KINDS, SHED_LABELS, type CareKind,
-  type CareLogEvent, type EventKind, type FeedOutcome, type ShedKind,
+  CARE_KINDS, dateKey, EVENT_KINDS, FEED_OUTCOMES, makeEvent, MAX_NAME, MAX_TEXT, newId, parseCount, parseGrams,
+  parseLengthMm, SHED_KINDS, type CareKind, type CareLogEvent, type EventKind, type FeedOutcome, type ShedKind,
 } from '../src/domain/roster';
+import { locale, s as t } from '../src/i18n';
+import { decimalSeparator, eventText, fullDay, groupSeparator, inputMessage, lengthField } from '../src/i18n/format';
 import { review } from '../src/review';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
@@ -30,7 +31,7 @@ export default function EventForm() {
   const [outcome, setOutcome] = useState<FeedOutcome>(existing?.kind === 'feed' ? existing.outcome : 'eaten');
   const [shed, setShed] = useState<ShedKind>(existing?.kind === 'shed' ? existing.shed : 'complete');
   const [grams, setGrams] = useState(existing?.kind === 'weight' ? String(existing.grams) : '');
-  const [length, setLength] = useState(existing?.kind === 'weight' ? formatLengthCm(existing.lengthMm) : '');
+  const [length, setLength] = useState(existing?.kind === 'weight' ? lengthField(existing.lengthMm, locale) : '');
   const [care, setCare] = useState<CareKind>(existing?.kind === 'care' ? existing.care : 'spot-clean');
   const [note, setNote] = useState(existing?.note ?? '');
   const [error, setError] = useState<string | null>(null);
@@ -39,21 +40,21 @@ export default function EventForm() {
   if (!animal) {
     return (
       <Screen>
-        <Body>This animal is no longer in your records.</Body>
-        <Button kind="quiet" icon="close" label="Close" onPress={() => router.back()} />
+        <Body>{t.notInRecords}</Body>
+        <Button kind="quiet" icon="close" label={t.close} onPress={() => router.back()} />
       </Screen>
     );
   }
 
   const build = (): CareLogEvent => {
-    if (!date) throw new RangeError('Choose the date of this entry.');
+    if (!date) throw new RangeError(t.chooseEntryDate);
     const base = { id: existing?.id ?? newId('evt'), animalId: animal.id, date, loggedAt: existing?.loggedAt ?? Date.now(), note };
     switch (kind) {
       case 'feed': return makeEvent({ ...base, kind, item, count: parseCount(count), outcome });
       case 'shed': return makeEvent({ ...base, kind, shed });
       case 'weight': {
-        const g = parseGrams(grams);
-        if (g === null) throw new RangeError('Enter the weight in whole grams.');
+        const g = parseGrams(grams, groupSeparator(locale));
+        if (g === null) throw new RangeError(t.errGramsRequired);
         return makeEvent({ ...base, kind, grams: g, lengthMm: parseLengthMm(length) });
       }
       case 'care': return makeEvent({ ...base, kind, care });
@@ -73,7 +74,7 @@ export default function EventForm() {
       await refresh();
       router.back();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'This entry could not be saved.');
+      setError(inputMessage(e, t, locale) ?? (e instanceof RangeError ? e.message : t.entrySaveFailed));
     } finally {
       setSaving(false);
     }
@@ -81,16 +82,16 @@ export default function EventForm() {
 
   const remove = () => {
     if (!existing) return;
-    Alert.alert('Delete this entry?', `${EVENT_LABELS[existing.kind]} on ${existing.date} (${describeEvent(existing)}) will be removed. This cannot be undone.`, [
-      { text: 'Cancel', style: 'cancel' },
+    Alert.alert(t.deleteEntryTitle, t.deleteEntryBody(t.eventKind[existing.kind], fullDay(existing.date, locale), eventText(existing, t, locale)), [
+      { text: t.cancel, style: 'cancel' },
       {
-        text: 'Delete', style: 'destructive', onPress: async () => {
+        text: t.delete, style: 'destructive', onPress: async () => {
           try {
             await deleteEvent(existing.id);
             await refresh();
             router.back();
-          } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : 'This entry could not be deleted.');
+          } catch {
+            setError(t.entryDeleteFailed);
           }
         },
       },
@@ -98,36 +99,36 @@ export default function EventForm() {
   };
 
   return (
-    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? 'Save' : `Log ${EVENT_LABELS[kind].toLowerCase()}`} accessibilityLabel={existing ? 'Save changes' : `Log ${EVENT_LABELS[kind].toLowerCase()}`} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon={existing ? 'save' : 'add'} label={existing ? t.save : t.logKind[kind]} accessibilityLabel={existing ? t.saveChanges : t.logKind[kind]} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{animal.name}</Body>
-      <Choice label="Entry type" options={EVENT_KINDS} labels={EVENT_LABELS} value={kind} onChange={setKind} />
-      <DateField label="Date" value={date} onChange={setDate} />
+      <Choice label={t.entryType} options={EVENT_KINDS} labels={t.eventKind} value={kind} onChange={setKind} />
+      <DateField label={t.date} value={date} onChange={setDate} />
 
       {kind === 'feed' ? (
         <>
-          <Field label="Food item" value={item} onChangeText={setItem} placeholder="Optional, e.g. Small rat" maxLength={MAX_NAME} />
-          <Field label="How many" value={count} onChangeText={(t) => setCount(t.replace(/[^0-9]/g, ''))} keyboardType="number-pad" maxLength={2} />
-          <Choice label="Outcome" options={FEED_OUTCOMES} labels={OUTCOME_LABELS} value={outcome} onChange={setOutcome} />
+          <Field label={t.foodItem} value={item} onChangeText={setItem} placeholder={t.foodItemPh} maxLength={MAX_NAME} />
+          <Field label={t.howMany} value={count} onChangeText={(text) => setCount(text.replace(/[^0-9]/g, ''))} keyboardType="number-pad" maxLength={2} />
+          <Choice label={t.outcomeLabel} options={FEED_OUTCOMES} labels={t.outcome} value={outcome} onChange={setOutcome} />
         </>
       ) : null}
 
-      {kind === 'shed' ? <Choice label="Shed" options={SHED_KINDS} labels={SHED_LABELS} value={shed} onChange={setShed} /> : null}
+      {kind === 'shed' ? <Choice label={t.eventKind.shed} options={SHED_KINDS} labels={t.shedKind} value={shed} onChange={setShed} /> : null}
 
       {kind === 'weight' ? (
         <>
-          <Field label="Weight (grams)" value={grams} onChangeText={setGrams} keyboardType="number-pad" placeholder="e.g. 1250"
-            help="Whole grams only." maxLength={7} autoFocus={!existing} />
-          <Field label="Length (cm)" value={length} onChangeText={setLength} keyboardType="decimal-pad" placeholder="Optional, e.g. 92.5"
-            help="Up to one decimal place." maxLength={6} />
+          <Field label={t.weightGrams} value={grams} onChangeText={setGrams} keyboardType="number-pad" placeholder={t.weightPh('1250')}
+            help={t.weightHelp} maxLength={7} autoFocus={!existing} />
+          <Field label={t.lengthCm} value={length} onChangeText={setLength} keyboardType="decimal-pad" placeholder={t.lengthPh(`92${decimalSeparator(locale)}5`)}
+            help={t.lengthHelp} maxLength={6} />
         </>
       ) : null}
 
-      {kind === 'care' ? <Choice label="Enclosure care" options={CARE_KINDS} labels={CARE_LABELS} value={care} onChange={setCare} /> : null}
+      {kind === 'care' ? <Choice label={t.eventKind.care} options={CARE_KINDS} labels={t.careKind} value={care} onChange={setCare} /> : null}
 
-      <Field label={kind === 'note' ? 'Note (required)' : 'Note'} value={note} onChangeText={setNote}
-        placeholder={kind === 'note' ? 'What do you want to remember?' : 'Optional'} multiline maxLength={MAX_TEXT} />
-      {existing ? <Button kind="danger" icon="delete" label="Delete entry" accessibilityLabel="Delete this entry" onPress={remove} /> : null}
+      <Field label={kind === 'note' ? t.noteRequired : t.note} value={note} onChangeText={setNote}
+        placeholder={kind === 'note' ? t.notePh : t.optional} multiline maxLength={MAX_TEXT} />
+      {existing ? <Button kind="danger" icon="delete" label={t.deleteEntry} accessibilityLabel={t.deleteEntrySpoken} onPress={remove} /> : null}
     </Screen>
   );
 }

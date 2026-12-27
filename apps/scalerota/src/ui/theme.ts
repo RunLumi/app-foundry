@@ -33,14 +33,6 @@ export function feedColor(p: ScalePalette, status: FeedStatus): string {
   }
 }
 
-export const FEED_WORD: Readonly<Record<FeedStatus, string>> = {
-  overdue: 'PAST FEEDING DAY',
-  today: 'FEEDING DAY',
-  upcoming: 'ON ROTA',
-  unlogged: 'NO FEED LOGGED',
-  'no-interval': 'NO INTERVAL',
-};
-
 /** Tracks the system "Reduce Motion" setting so animations can be skipped. */
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);

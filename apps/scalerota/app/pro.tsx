@@ -4,16 +4,17 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
 import { useReviewHold } from '@foundry/review-request';
 import { usePro } from '../src/state/AppState';
+import { s as t } from '../src/i18n';
 import { LINKS } from '../src/links';
 import { review } from '../src/review';
 import { Banner, Body, Button, LampHeader, Screen } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useScaleTheme } from '../src/ui/theme';
 
 const PERKS: readonly (readonly [IconName, string, string])[] = [
-  ['animal', 'The whole collection', 'Every animal on the roster. Free covers one.'],
-  ['bell', 'Feeding-day reminders', 'A local notification each feeding day, from your own interval. No account.'],
-  ['exportTable', 'CSV export', 'Feeding, shed, weight and care history in any spreadsheet.'],
-  ['backup', 'Backup & restore', 'Save a file you control; restore it on a new phone.'],
+  ['animal', ...t.perks.animals],
+  ['bell', ...t.perks.reminders],
+  ['exportTable', ...t.perks.csv],
+  ['backup', ...t.perks.backup],
 ];
 
 export default function ProScreen() {
@@ -25,8 +26,8 @@ export default function ProScreen() {
 
   useEffect(() => {
     if (pro.isPro) {
-      const t = setTimeout(() => router.back(), 900);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => router.back(), 900);
+      return () => clearTimeout(timer);
     }
     return undefined;
   }, [pro.isPro]);
@@ -38,9 +39,9 @@ export default function ProScreen() {
     <Screen>
       <LampHeader
         icon="pro"
-        kicker="ScaleRota Pro"
-        title={pro.isPro ? 'Pro is active.' : 'Room for the whole rack.'}
-        note={reason === 'animals' ? 'Free keeps one animal. Pro adds more.' : undefined}
+        kicker={t.proKicker}
+        title={pro.isPro ? t.proActiveTitle : t.proTitle}
+        note={reason === 'animals' ? t.proReasonAnimals : undefined}
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
@@ -56,20 +57,18 @@ export default function ProScreen() {
         </View>
       ))}
 
-      {pro.isPro ? <Body>Thank you. Everything is unlocked on this device.</Body> : null}
+      {pro.isPro ? <Body>{t.proThanks}</Body> : null}
 
-      {!pro.isPro && pro.status === 'loading' ? <ActivityIndicator accessibilityLabel="Loading prices" color={p.accent} style={styles.loading} /> : null}
+      {!pro.isPro && pro.status === 'loading' ? <ActivityIndicator accessibilityLabel={t.loadingPrices} color={p.accent} style={styles.loading} /> : null}
       {!pro.isPro && pro.status !== 'loading' && pro.offers.length === 0 ? (
-        <Banner text={pro.status === 'store-unavailable'
-          ? "The store can't be reached right now. Check your connection and try again — your records are safe either way."
-          : 'Subscriptions are not available from the store right now. Please try again later — your records are safe either way.'} />
+        <Banner text={pro.status === 'store-unavailable' ? t.storeUnreachable : t.subsUnavailable} />
       ) : null}
 
       {!pro.isPro && annual ? (
         <Button
           icon="pro"
-          label={`${annual.displayPrice} per year`}
-          hint="Starts an annual subscription through your store account"
+          label={t.perYear(annual.displayPrice)}
+          hint={t.annualHint}
           disabled={pro.busy}
           onPress={() => void pro.purchase('annual')}
         />
@@ -78,25 +77,23 @@ export default function ProScreen() {
         <Button
           kind="quiet"
           icon="calendar"
-          label={`${monthly.displayPrice} per month`}
-          hint="Starts a monthly subscription through your store account"
+          label={t.perMonth(monthly.displayPrice)}
+          hint={t.monthlyHint}
           disabled={pro.busy}
           onPress={() => void pro.purchase('monthly')}
         />
       ) : null}
-      {pro.busy ? <ActivityIndicator accessibilityLabel="Waiting for the store" color={p.accent} style={styles.loading} /> : null}
+      {pro.busy ? <ActivityIndicator accessibilityLabel={t.waitingStore} color={p.accent} style={styles.loading} /> : null}
 
       <Text style={[styles.legal, { color: p.muted }]}>
-        Subscriptions renew automatically at the price shown until cancelled at least 24 hours before the end of the
-        current period. Payment is charged to your {Platform.OS === 'ios' ? 'Apple Account' : 'Google Play account'}.
-        Manage or cancel any time in your store settings. Your records stay on this device whether or not you subscribe.
+        {t.legal(Platform.OS === 'ios' ? t.appleAccount : t.googleAccount)}
       </Text>
 
       <View style={styles.links}>
-        <LinkText label="Restore purchases" onPress={() => void pro.restore()} />
-        <LinkText label="Manage subscription" onPress={() => void Linking.openURL(Platform.OS === 'ios' ? LINKS.manageIOS : LINKS.manageAndroid)} />
-        <LinkText label="Terms of use" onPress={() => void Linking.openURL(LINKS.terms)} />
-        <LinkText label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+        <LinkText label={t.restorePurchases} onPress={() => void pro.restore()} />
+        <LinkText label={t.manageSub} onPress={() => void Linking.openURL(Platform.OS === 'ios' ? LINKS.manageIOS : LINKS.manageAndroid)} />
+        <LinkText label={t.terms} onPress={() => void Linking.openURL(LINKS.terms)} />
+        <LinkText label={t.privacy} onPress={() => void Linking.openURL(LINKS.privacy)} />
       </View>
     </Screen>
   );

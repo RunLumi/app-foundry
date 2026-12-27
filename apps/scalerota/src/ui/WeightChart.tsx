@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { describeSeries, type WeightSeries } from '../domain/history';
-import { formatGrams } from '../domain/roster';
+import type { WeightSeries } from '../domain/history';
+import { locale, s as t } from '../i18n';
+import { grams, seriesSpoken } from '../i18n/format';
 import { fonts, useScaleTheme } from './theme';
 
 const CHART_HEIGHT = 64;
@@ -18,7 +19,7 @@ export function WeightChart({ series }: { series: WeightSeries }) {
   const { p } = useScaleTheme();
   const last = series.points.length - 1;
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={`Weight, ${describeSeries(series)}`}>
+    <View accessible accessibilityRole="image" accessibilityLabel={seriesSpoken(series, t, locale)}>
       <View importantForAccessibility="no-hide-descendants">
         <View style={[styles.bars, { borderBottomColor: p.rule }]}>
           {series.points.map((pt, i) => (
@@ -36,8 +37,8 @@ export function WeightChart({ series }: { series: WeightSeries }) {
           ))}
         </View>
         <View style={styles.labels}>
-          <Text style={[styles.label, { color: p.muted }]}>{`min ${formatGrams(series.min)}`}</Text>
-          <Text style={[styles.label, { color: p.muted }]}>{`max ${formatGrams(series.max)}`}</Text>
+          <Text style={[styles.label, { color: p.muted }]}>{t.chartMin(grams(series.min, t, locale))}</Text>
+          <Text style={[styles.label, { color: p.muted }]}>{t.chartMax(grams(series.max, t, locale))}</Text>
         </View>
       </View>
     </View>
@@ -51,8 +52,10 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     gap: 4,
     borderBottomWidth: StyleSheet.hairlineWidth,
+    // Time runs left to right in every language, like the weigh-ins on a paper card.
+    direction: 'ltr',
   },
   bar: { flex: 1, borderTopLeftRadius: 2, borderTopRightRadius: 2 },
-  labels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
+  labels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6, direction: 'ltr' },
   label: { fontFamily: fonts.body, fontSize: 13, fontVariant: ['tabular-nums'] },
 });
