@@ -29,13 +29,6 @@ export function statusColor(p: AcrePalette, status: DueStatus): string {
   }
 }
 
-export const STATUS_WORD: Readonly<Record<DueStatus, string>> = {
-  overdue: 'OVERDUE',
-  soon: 'DUE SOON',
-  scheduled: 'ON TRACK',
-  unscheduled: 'NO DATE',
-};
-
 export const STATUS_ICON: Readonly<Record<DueStatus, IconName>> = {
   overdue: 'overdue',
   soon: 'soon',

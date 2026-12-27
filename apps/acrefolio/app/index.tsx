@@ -4,23 +4,25 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { canAddAsset } from '@foundry/pro-access';
 import { review } from '../src/review';
 import { dueProgress } from '../src/domain/display';
-import { describeDue, SYSTEM_LABELS, WORK_LABELS, type SystemSummary } from '../src/domain/property';
+import type { SystemSummary } from '../src/domain/property';
+import { caps, locale, s as t } from '../src/i18n';
+import { day, dueLine, spokenDay } from '../src/i18n/format';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, EmptyState, IconButton, Screen, SectionLabel, ServiceCard, SurveyHeader } from '../src/ui/components';
 import { fonts, space, SYSTEM_ICON, useAcreTheme } from '../src/ui/theme';
 
 function lastLine(s: SystemSummary): string {
-  if (!s.last) return 'No service logged yet';
+  if (!s.last) return t.noServiceYet;
   const who = s.last.contractor ? ` · ${s.last.contractor}` : '';
-  return `Last: ${WORK_LABELS[s.last.work].toLowerCase()} ${s.last.date}${who}`;
+  return `${t.lastService(t.workKind[s.last.work], day(s.last.date, locale))}${who}`;
 }
 
-function Tally({ value, label, color, spoken }: { value: number; label: string; color: string; spoken?: string }) {
+function Tally({ value, label, color, spoken }: { value: number; label: string; color: string; spoken: string }) {
   const { p } = useAcreTheme();
   return (
-    <View style={styles.tally} accessible accessibilityLabel={spoken ?? `${value} ${label}`}>
+    <View style={styles.tally} accessible accessibilityLabel={spoken}>
       <Text style={[styles.tallyValue, { color }]}>{String(value).padStart(2, '0')}</Text>
-      <Text style={[styles.tallyLabel, { color: p.muted }]}>{label.toUpperCase()}</Text>
+      <Text style={[styles.tallyLabel, { color: p.muted }]}>{caps(label)}</Text>
     </View>
   );
 }
@@ -39,43 +41,44 @@ export default function Passport() {
   const overdue = summaries.filter((s) => s.status === 'overdue').length;
   const soon = summaries.filter((s) => s.status === 'soon').length;
 
-  const settings = <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />;
+  const settings = <IconButton icon="settings" label={t.settings} onPress={() => router.push('/settings')} />;
 
   return (
-    <Screen footer={<Button icon="add" label="Add system" onPress={addSystem} />}>
+    <Screen footer={<Button icon="add" label={t.addSystem} onPress={addSystem} />}>
       <SurveyHeader
-        plot={`PARCEL LOG · ${today}`}
-        title="Property systems"
+        plot={caps(t.parcelKicker(day(today, locale)))}
+        title={t.homeTitle}
         icon="home"
         right={settings}
       />
-      {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
-      {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : null}
+      {error ? <Banner tone="error" text={t.recordsOpenFailed(error)} /> : null}
+      {loading ? <ActivityIndicator accessibilityLabel={t.loadingRecords} color={p.accent} /> : null}
 
       {!loading && summaries.length === 0 ? (
-        <EmptyState icon="drop" title="Start with one system.">
-          <Body muted>Septic, well, propane or generator. Kept on this device, no account.</Body>
+        <EmptyState icon="drop" title={t.emptyTitle}>
+          <Body muted>{t.emptyBody}</Body>
         </EmptyState>
       ) : null}
 
       {summaries.length > 0 ? (
         <View style={[styles.tallies, { borderColor: p.rule, backgroundColor: p.paper }]}>
-          <Tally value={summaries.length} label="systems" color={p.ink} />
-          <Tally value={overdue} label="overdue" color={overdue ? p.overdue : p.muted} />
-          <Tally value={soon} label="due ≤30 days" color={soon ? p.soon : p.muted} spoken={`${soon} due within 30 days`} />
+          <Tally value={summaries.length} label={t.tallySystems(summaries.length)} color={p.ink} spoken={t.tallySystemsSpoken(summaries.length)} />
+          <Tally value={overdue} label={t.tallyOverdue(overdue)} color={overdue ? p.overdue : p.muted} spoken={t.tallyOverdueSpoken(overdue)} />
+          <Tally value={soon} label={t.tallySoon(soon)} color={soon ? p.soon : p.muted} spoken={t.tallySoonSpoken(soon)} />
         </View>
       ) : null}
 
-      {summaries.length > 0 ? <SectionLabel>By due date</SectionLabel> : null}
+      {summaries.length > 0 ? <SectionLabel>{t.byDueDate}</SectionLabel> : null}
       {summaries.map((s) => (
         <ServiceCard
           key={s.system.id}
           title={s.system.name}
-          kicker={SYSTEM_LABELS[s.system.kind]}
+          kicker={t.systemKind[s.system.kind]}
           kindIcon={SYSTEM_ICON[s.system.kind]}
           status={s.status}
-          dueDate={s.due}
-          dueLine={describeDue(s)}
+          dueText={s.due ? day(s.due, locale) : null}
+          dueSpoken={s.due ? spokenDay(s.due, locale) : null}
+          dueLine={dueLine(s, t)}
           detail={lastLine(s)}
           progress={dueProgress(s.last?.date ?? null, s.due, today)}
           onPress={() => router.push({ pathname: '/system/[id]', params: { id: s.system.id } })}
@@ -83,7 +86,7 @@ export default function Passport() {
       ))}
 
       {!pro.isPro && summaries.length >= PRO_PLAN.freeAssetLimit ? (
-        <Body muted>Free covers one system. Pro adds more systems, reminders, export and backup.</Body>
+        <Body muted>{t.freeLimitNote}</Body>
       ) : null}
     </Screen>
   );
