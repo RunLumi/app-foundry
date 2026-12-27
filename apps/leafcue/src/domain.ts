@@ -27,17 +27,28 @@ export type Status = 'late' | 'today' | 'soon' | 'ok';
 
 export interface PlantInput { name: string; spot: Spot; intervalDays: number; lastWatered: string }
 
-/** Validates a form and returns the cleaned values; throws a RangeError whose message is shown to the user. */
+export type InputProblem = 'name' | 'nameLong' | 'spot' | 'interval' | 'day' | 'future';
+
+/** A form problem. `code` picks the translated message; `message` stays English for logs and tests. */
+export class InputError extends RangeError {
+  readonly code: InputProblem;
+  constructor(code: InputProblem, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+/** Validates a form and returns the cleaned values; throws an InputError naming the problem. */
 export function cleanInput(input: PlantInput, today: string): PlantInput {
   const name = input.name.trim().replace(/\s+/g, ' ');
-  if (!name) throw new RangeError('Give the plant a name.');
-  if (name.length > MAX_NAME) throw new RangeError(`Keep the name under ${MAX_NAME + 1} characters.`);
-  if (!SPOTS.includes(input.spot)) throw new RangeError('Pick where the plant lives.');
+  if (!name) throw new InputError('name', 'Give the plant a name.');
+  if (name.length > MAX_NAME) throw new InputError('nameLong', `Keep the name under ${MAX_NAME + 1} characters.`);
+  if (!SPOTS.includes(input.spot)) throw new InputError('spot', 'Pick where the plant lives.');
   if (!Number.isInteger(input.intervalDays) || input.intervalDays < MIN_INTERVAL || input.intervalDays > MAX_INTERVAL) {
-    throw new RangeError(`Water every ${MIN_INTERVAL}–${MAX_INTERVAL} days.`);
+    throw new InputError('interval', `Water every ${MIN_INTERVAL}–${MAX_INTERVAL} days.`);
   }
-  if (!isDayKey(input.lastWatered)) throw new RangeError('Pick a valid last-watered day.');
-  if (daysBetween(input.lastWatered, today) < 0) throw new RangeError('Last watered cannot be in the future.');
+  if (!isDayKey(input.lastWatered)) throw new InputError('day', 'Pick a valid last-watered day.');
+  if (daysBetween(input.lastWatered, today) < 0) throw new InputError('future', 'Last watered cannot be in the future.');
   return { name, spot: input.spot, intervalDays: input.intervalDays, lastWatered: input.lastWatered };
 }
 
@@ -130,19 +141,52 @@ export function dueLabel(plant: Plant, today: string): string {
   return d === 1 ? 'Tomorrow' : `In ${d} days`;
 }
 
-export interface Reminder { plantId: string; title: string; body: string; on: string }
+export interface Reminder { plantIds: string[]; title: string; body: string; on: string }
+
+/** Words for reminder notifications, so they follow the app language. English by default. */
+export interface ReminderText {
+  oneTitle: (name: string) => string;
+  oneDue: (intervalDays: number) => string;
+  oneLate: string;
+  manyTitle: (n: number) => string;
+  manyBody: (names: string, more: number) => string;
+}
+
+export const ENGLISH_REMINDERS: ReminderText = {
+  oneTitle: (name) => `${name} needs water`,
+  oneDue: (n) => `Due today · every ${n} ${n === 1 ? 'day' : 'days'}`,
+  oneLate: 'Still waiting for a drink',
+  manyTitle: (n) => `${n} plants need water`,
+  manyBody: (names, more) => (more > 0 ? `${names} and ${more} more` : names),
+};
+
+/** Plant names listed in one grouped reminder before "and N more". */
+export const NAMES_PER_REMINDER = 3;
 
 /**
- * One reminder per plant on its due day. A plant already due gets a single nudge tomorrow, not a daily
- * nag: that nudge is the last until the plant is watered. `limit` keeps under the iOS 64-pending cap.
+ * One reminder per watering day, naming the plants due that day; a single plant keeps its own wording.
+ * A plant already due gets a single nudge tomorrow, not a daily nag: that nudge is the last until it is
+ * watered. `limit` keeps under the iOS 64-pending cap.
  */
-export function planReminders(plants: readonly Plant[], today: string, limit = 48): Reminder[] {
-  const out: Reminder[] = [];
+export function planReminders(plants: readonly Plant[], today: string, limit = 48, text: ReminderText = ENGLISH_REMINDERS): Reminder[] {
+  const byDay = new Map<string, Plant[]>();
   for (const p of bySchedule(plants, today)) {
-    if (out.length >= limit) break;
     const due = nextDue(p);
     const on = due > today ? due : addDays(today, 1);
-    out.push({ plantId: p.id, on, title: `${p.name} needs water`, body: due > today ? `Due today · every ${p.intervalDays} days` : 'Still waiting for a drink' });
+    byDay.set(on, [...(byDay.get(on) ?? []), p]);
+  }
+  const out: Reminder[] = [];
+  for (const on of [...byDay.keys()].sort()) {
+    if (out.length >= limit) break;
+    const group = byDay.get(on)!;
+    const plantIds = group.map((p) => p.id);
+    if (group.length === 1) {
+      const p = group[0]!;
+      out.push({ plantIds, on, title: text.oneTitle(p.name), body: nextDue(p) > today ? text.oneDue(p.intervalDays) : text.oneLate });
+    } else {
+      const shown = group.slice(0, NAMES_PER_REMINDER).map((p) => p.name).join(', ');
+      out.push({ plantIds, on, title: text.manyTitle(group.length), body: text.manyBody(shown, Math.max(0, group.length - NAMES_PER_REMINDER)) });
+    }
   }
   return out;
 }

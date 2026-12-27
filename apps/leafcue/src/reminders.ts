@@ -1,14 +1,16 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { addDays, dayKey } from './dates.ts';
-import { planReminders, type Plant } from './domain';
+import { planReminders, type Plant, type ReminderText } from './domain';
+import { s } from './i18n';
 
 const SOURCE = 'leafcue';
 const CHANNEL = 'watering';
+const TEXT: ReminderText = { oneTitle: s.remindOneTitle, oneDue: s.remindOneDue, oneLate: s.remindOneLate, manyTitle: s.remindManyTitle, manyBody: s.remindManyBody };
 
 async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(CHANNEL, { name: 'Watering reminders', importance: Notifications.AndroidImportance.DEFAULT });
+  await Notifications.setNotificationChannelAsync(CHANNEL, { name: s.wateringReminders, importance: Notifications.AndroidImportance.DEFAULT });
 }
 
 async function cancelOurs(): Promise<void> {
@@ -33,7 +35,7 @@ export async function syncReminders(plants: readonly Plant[], enabled: boolean, 
   await ensureChannel();
   await cancelOurs();
   let count = 0;
-  for (const r of planReminders(plants, dayKey(now))) {
+  for (const r of planReminders(plants, dayKey(now), 48, TEXT)) {
     const [y, m, d] = r.on.split('-').map(Number) as [number, number, number];
     const at = new Date(y, m - 1, d, hour, 0, 0, 0);
     if (at.getTime() <= now.getTime()) {
@@ -42,7 +44,7 @@ export async function syncReminders(plants: readonly Plant[], enabled: boolean, 
       at.setFullYear(next[0], next[1] - 1, next[2]);
     }
     await Notifications.scheduleNotificationAsync({
-      content: { title: r.title, body: r.body, data: { source: SOURCE, plantId: r.plantId } },
+      content: { title: r.title, body: r.body, data: { source: SOURCE, plantIds: r.plantIds } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, ...(Platform.OS === 'android' ? { channelId: CHANNEL } : {}) },
     });
     count++;

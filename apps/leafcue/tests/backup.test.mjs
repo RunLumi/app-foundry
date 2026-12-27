@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKUP_VERSION, MAX_BACKUP_BYTES, makeBackup, parseBackup } from '../src/backup.ts';
+import { BACKUP_VERSION, BackupError, MAX_BACKUP_BYTES, makeBackup, parseBackup, readBackup } from '../src/backup.ts';
 import { makePlant } from '../src/domain.ts';
 
 const TODAY = '2026-12-14';
@@ -66,4 +66,38 @@ test('text over the size limit is rejected before parsing', () => {
     () => parseBackup(huge),
     (e) => e instanceof RangeError && e.message === 'That file is too large to be a Leafcue backup.',
   );
+});
+
+test('readBackup returns when the backup was made', () => {
+  const when = new Date('2026-12-14T08:00:00.000Z');
+  const result = readBackup(JSON.stringify(makeBackup(valid, when)));
+  assert.ok(result.exportedAt instanceof Date);
+  assert.equal(result.exportedAt.getTime(), when.getTime());
+  assert.deepEqual(result.plants, valid);
+});
+
+test('a missing or unreadable exportedAt still restores the plants and gives null', () => {
+  const garbage = readBackup(wrap({ app: 'leafcue', version: 1, exportedAt: 'garbage', plants: valid }));
+  assert.deepEqual(garbage.plants, valid);
+  assert.equal(garbage.exportedAt, null);
+  const missing = readBackup(wrap({ app: 'leafcue', version: 1, plants: valid }));
+  assert.deepEqual(missing.plants, valid);
+  assert.equal(missing.exportedAt, null);
+});
+
+test('each failure carries a code the UI can translate', () => {
+  const cases = [
+    ['notBackup', 'nope'],
+    ['newer', wrap({ app: 'leafcue', version: 2, plants: [] })],
+    ['tooMany', wrap({ app: 'leafcue', version: 1, plants: Array.from({ length: 201 }, (_, i) => plant(`p${i}`)) })],
+    ['damaged', wrap({ app: 'leafcue', version: 1, plants: [{ ...valid[0], name: '' }] })],
+    ['tooLarge', ' '.repeat(MAX_BACKUP_BYTES + 1)],
+  ];
+  for (const [code, text] of cases) {
+    assert.throws(
+      () => readBackup(text),
+      (e) => e instanceof BackupError && e instanceof RangeError && e.code === code,
+      `expected code ${code}`,
+    );
+  }
 });

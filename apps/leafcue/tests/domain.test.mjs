@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, daysBetween, isDayKey } from '../src/dates.ts';
 import {
-  bySchedule, cleanInput, daysUntil, dueLabel, editPlant, makePlant, nextDue, parsePlants, planReminders,
+  InputError, bySchedule, cleanInput, daysUntil, dueLabel, editPlant, makePlant, nextDue, parsePlants, planReminders,
   rhythm, snoozePlant, statusOf, thirst, undoWater, waterPlant,
 } from '../src/domain.ts';
 
@@ -86,10 +86,46 @@ test('reminders: due day, one nudge for plants already due, capped', () => {
   const ok = fern();
   const late = { ...fern({ name: 'Aloe', lastWatered: '2026-12-01' }), id: 'b' };
   const r = planReminders([ok, late], TODAY);
-  assert.deepEqual(r.map((x) => [x.plantId, x.on]), [['b', '2026-12-15'], ['a', '2026-12-16']]);
-  const many = Array.from({ length: 100 }, (_, i) => ({ ...fern(), id: String(i) }));
-  assert.equal(planReminders(many, TODAY).length, 48);
-  assert.equal(planReminders(many, TODAY, 5).length, 5);
+  assert.deepEqual(r.map((x) => [x.plantIds, x.on]), [[['b'], '2026-12-15'], [['a'], '2026-12-16']]);
+  assert.deepEqual(r.map((x) => x.title), ['Aloe needs water', 'Fern needs water']);
+  assert.equal(r[0].body, 'Still waiting for a drink');
+  // 100 plants on 100 different days: one reminder per day, capped.
+  const spread = Array.from({ length: 100 }, (_, i) => ({ ...fern({ intervalDays: 90, lastWatered: addDays(TODAY, -i) }), id: String(i) }));
+  assert.equal(planReminders(spread, TODAY).length, 48);
+  assert.equal(planReminders(spread, TODAY, 5).length, 5);
+});
+
+test('plants due on the same day share one reminder that names them', () => {
+  const same = ['Basil', 'Fern', 'Ivy', 'Mint', 'Sage'].map((name, i) => ({ ...fern({ name }), id: String(i) }));
+  const r = planReminders(same, TODAY);
+  assert.equal(r.length, 1);
+  assert.deepEqual(r[0].plantIds, ['0', '1', '2', '3', '4']);
+  assert.equal(r[0].on, '2026-12-16');
+  assert.equal(r[0].title, '5 plants need water');
+  assert.equal(r[0].body, 'Basil, Fern, Ivy and 2 more');
+  assert.equal(planReminders(same.slice(0, 2), TODAY)[0].body, 'Basil, Fern');
+  // 100 plants on one day are one reminder, not 48.
+  assert.equal(planReminders(Array.from({ length: 100 }, (_, i) => ({ ...fern(), id: String(i) })), TODAY).length, 1);
+});
+
+test('reminder words come from the text the caller passes', () => {
+  const text = { oneTitle: (n) => `T:${n}`, oneDue: (d) => `D:${d}`, oneLate: 'L', manyTitle: (n) => `M:${n}`, manyBody: (s, m) => `${s}+${m}` };
+  const [one] = planReminders([fern()], TODAY, 48, text);
+  assert.deepEqual([one.title, one.body], ['T:Fern', 'D:4']);
+  const many = planReminders([fern(), { ...fern({ name: 'Ivy' }), id: 'z' }], TODAY, 48, text);
+  assert.deepEqual([many[0].title, many[0].body], ['M:2', 'Fern, Ivy+0']);
+});
+
+test('form problems carry a code for the translated message', () => {
+  const ok = { name: 'Fern', spot: 'living', intervalDays: 4, lastWatered: TODAY };
+  const code = (bad) => { try { cleanInput({ ...ok, ...bad }, TODAY); return null; } catch (e) { return e instanceof InputError ? e.code : 'other'; } };
+  assert.equal(code({ name: '  ' }), 'name');
+  assert.equal(code({ name: 'x'.repeat(41) }), 'nameLong');
+  assert.equal(code({ spot: 'roof' }), 'spot');
+  assert.equal(code({ intervalDays: 0 }), 'interval');
+  assert.equal(code({ lastWatered: '2026-02-30' }), 'day');
+  assert.equal(code({ lastWatered: '2026-12-15' }), 'future');
+  assert.equal(code({}), null);
 });
 
 test('snoozing a due plant moves its due day to tomorrow without a watering', () => {
