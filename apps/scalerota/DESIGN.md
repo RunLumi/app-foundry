@@ -13,7 +13,11 @@ Hobby keepers and small breeders with one to dozens of snakes, geckos, lizards o
 rack or enclosure, often with one hand (the other holds a feeder or the animal), sometimes in dim rooms. Needs:
 44pt/48dp targets (quick-log cells are taller), status in words and symbols, VoiceOver/TalkBack labels on every tile
 and action, custom screen-reader actions on each tile (Fed, Refused, Shed, Weigh) so a tile is one stop, Dynamic Type,
-reduced motion (the undo snackbar does not slide), both themes.
+reduced motion (the undo snackbar does not slide), both themes. Since 1.0.2 the app follows the phone's language
+(34 languages, typed table in `src/i18n/`; English when the language is not one of them); weights, lengths and dates
+use the language's own separators and month names with Western digits, and the length field reads a decimal comma.
+Arabic and Hebrew lay out right to left with mirrored chevrons; the weight chart, its min/max labels and the label
+strip stay left to right (time runs left to right on a weight card).
 
 ## Job and success
 
@@ -49,6 +53,8 @@ along the bottom of every tile. Records, not advice.
   overdue #A3341A, today #875000. Dark: canvas #0E1714, tile #16231E, band #24473C, ink #F2EBDC, muted #B7C1B9,
   accent #F2B85A, overdue #FF9479, today #F6C76E, upcoming #8FD1B4. Contrast pairs are unit-tested
   (`tests/palette.test.mjs`).
+- Labels in small caps use `toLocaleUpperCase` for the app language, a no-op in scripts without case. Tile buttons
+  stay one short word (≤ 12 characters, tested) so four fit across a phone tile in every language.
 - Shape: 14pt tile radius, 10pt fields, pill chips and buttons, round 48pt icon buttons; hairline rules.
 - Weight chart: square-topped bars in muted ink with the newest in accent, min/max grams in tabular figures, no
   target lines and no red/green — a record, not a verdict.

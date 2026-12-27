@@ -116,13 +116,55 @@ export const MAX_COUNT = 99;
 export const MAX_GRAMS = 200_000;
 export const MAX_LENGTH_MM = 10_000;
 
+// ── Errors ───────────────────────────────────────────────────────────────────
+
+/** Why a form value was refused. Screens map the code to the app language; the message stays English. */
+export type InputCode =
+  | 'name-required'
+  | 'note-required'
+  | 'too-long'
+  | 'grams-format'
+  | 'grams-min'
+  | 'too-large'
+  | 'length-format'
+  | 'length-min'
+  | 'count'
+  | 'interval'
+  | 'date';
+
+/** A refused form value. Still a RangeError with the same English message, so older callers hold. */
+export class InputError extends RangeError {
+  readonly code: InputCode;
+  /** For 'too-long', 'count' and 'interval': the limit in the message. */
+  readonly limit: number | null;
+  constructor(code: InputCode, message: string, limit: number | null = null) {
+    super(message);
+    this.name = 'InputError';
+    this.code = code;
+    this.limit = limit;
+  }
+}
+
+/** Why a backup file was refused. */
+export type BackupCode = 'not-backup' | 'newer' | 'unsupported' | 'too-large' | 'invalid';
+
+/** A refused backup. Still a RangeError with the same English message. */
+export class BackupError extends RangeError {
+  readonly code: BackupCode;
+  constructor(code: BackupCode, message: string) {
+    super(message);
+    this.name = 'BackupError';
+    this.code = code;
+  }
+}
+
 // ── Dates ────────────────────────────────────────────────────────────────────
 
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 export function assertDateKey(value: string): DateKey {
   const m = DATE_RE.exec(value);
-  if (!m) throw new RangeError('Dates must look like 2026-12-04');
+  if (!m) throw new InputError('date', 'Dates must look like 2026-12-04');
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const probe = new Date(Date.UTC(y, mo - 1, d));
   if (
@@ -132,7 +174,7 @@ export function assertDateKey(value: string): DateKey {
     probe.getUTCMonth() !== mo - 1 ||
     probe.getUTCDate() !== d
   ) {
-    throw new RangeError('That date does not exist');
+    throw new InputError('date', 'That date does not exist');
   }
   return value;
 }
@@ -171,8 +213,10 @@ export function addDays(key: DateKey, days: number): DateKey {
 function cleanText(value: string, max: number, label: string, required = false): string {
   // eslint-disable-next-line no-control-regex -- strip invisible control characters from user text
   const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
-  if (required && !trimmed) throw new RangeError(`${label} is required`);
-  if (trimmed.length > max) throw new RangeError(`${label} must be ${max} characters or fewer`);
+  if (required && !trimmed)
+    throw new InputError(label === 'Note' ? 'note-required' : 'name-required', `${label} is required`);
+  if (trimmed.length > max)
+    throw new InputError('too-long', `${label} must be ${max} characters or fewer`, max + 1);
   return trimmed;
 }
 
@@ -181,8 +225,16 @@ function oneOf<T extends string>(options: readonly T[], value: string, label: st
   return value as T;
 }
 
-function intIn(value: number, min: number, max: number, message: string): number {
-  if (!Number.isSafeInteger(value) || value < min || value > max) throw new RangeError(message);
+function intIn(
+  value: number,
+  min: number,
+  max: number,
+  message: string,
+  code: InputCode,
+  limit: number | null = null,
+): number {
+  if (!Number.isSafeInteger(value) || value < min || value > max)
+    throw new InputError(code, message, limit);
   return value;
 }
 
@@ -205,6 +257,8 @@ export function makeAnimal(input: Animal): Animal {
             1,
             MAX_INTERVAL_DAYS,
             `Feeding interval must be 1–${MAX_INTERVAL_DAYS} days`,
+            'interval',
+            MAX_INTERVAL_DAYS,
           ),
     notes: cleanText(input.notes, MAX_TEXT, 'Notes'),
   };
@@ -216,7 +270,7 @@ export function makeEvent(input: CareLogEvent): CareLogEvent {
     id: input.id,
     animalId: input.animalId,
     date: assertDateKey(input.date),
-    loggedAt: intIn(input.loggedAt, 0, 8_640_000_000_000, 'Entry time is not valid'),
+    loggedAt: intIn(input.loggedAt, 0, 8_640_000_000_000, 'Entry time is not valid', 'date'),
     note: cleanText(input.note, MAX_TEXT, 'Note', input.kind === 'note'),
   };
   switch (input.kind) {
@@ -225,7 +279,7 @@ export function makeEvent(input: CareLogEvent): CareLogEvent {
         ...base,
         kind: 'feed',
         item: cleanText(input.item, MAX_NAME, 'Food item'),
-        count: intIn(input.count, 1, MAX_COUNT, `Count must be 1–${MAX_COUNT}`),
+        count: intIn(input.count, 1, MAX_COUNT, `Count must be 1–${MAX_COUNT}`, 'count', MAX_COUNT),
         outcome: oneOf(FEED_OUTCOMES, input.outcome, 'feeding outcome'),
       };
     case 'shed':
@@ -234,11 +288,11 @@ export function makeEvent(input: CareLogEvent): CareLogEvent {
       return {
         ...base,
         kind: 'weight',
-        grams: intIn(input.grams, 1, MAX_GRAMS, 'Weight must be a whole number of grams'),
+        grams: intIn(input.grams, 1, MAX_GRAMS, 'Weight must be a whole number of grams', 'grams-format'),
         lengthMm:
           input.lengthMm === null
             ? null
-            : intIn(input.lengthMm, 1, MAX_LENGTH_MM, 'Length is out of range'),
+            : intIn(input.lengthMm, 1, MAX_LENGTH_MM, 'Length is out of range', 'too-large'),
       };
     case 'care':
       return { ...base, kind: 'care', care: oneOf(CARE_KINDS, input.care, 'care type') };
@@ -251,37 +305,57 @@ export function makeEvent(input: CareLogEvent): CareLogEvent {
 
 // ── Number parsing ───────────────────────────────────────────────────────────
 
-/** Strict whole grams: "85", "1250" or "1,250". No decimals, units or signs. */
-export function parseGrams(text: string): number | null {
+const SPACE_GROUPS = new Set([' ', '\u00A0', '\u202F']);
+
+/**
+ * Strict whole grams: "85", "1250" or "1,250". No decimals, units or signs. `group` is the app language's
+ * thousands separator (",", ".", "’" or a space); only that one is accepted, so "1.250" is refused in English
+ * and read as 1250 in German. Space separators accept any of the three space characters.
+ */
+export function parseGrams(text: string, group = ','): number | null {
   const raw = text.trim();
   if (!raw) return null;
-  if (!/^\d{1,3}(,\d{3})+$|^\d+$/.test(raw))
-    throw new RangeError('Enter weight in whole grams, like 85 or 1,250');
-  const grams = Number(raw.replace(/,/g, ''));
+  const seps = SPACE_GROUPS.has(group) ? [...SPACE_GROUPS] : [group];
+  const sep = `[${seps.map((c) => c.replace(/[\\^\]-]/g, '\\$&')).join('')}]`;
+  if (!new RegExp(`^\\d{1,3}(${sep}\\d{3})+$|^\\d+$`).test(raw))
+    throw new InputError('grams-format', 'Enter weight in whole grams, like 85 or 1,250');
+  const grams = Number(raw.replace(/\D/g, ''));
   if (!Number.isSafeInteger(grams) || grams < 1)
-    throw new RangeError('Weight must be at least 1 g');
-  if (grams > MAX_GRAMS) throw new RangeError('That weight is too large');
+    throw new InputError('grams-min', 'Weight must be at least 1 g');
+  if (grams > MAX_GRAMS) throw new InputError('too-large', 'That weight is too large');
   return grams;
 }
 
-/** Length in centimetres with at most one decimal, stored as integer millimetres. "92.5" → 925. */
+/**
+ * Length in centimetres with at most one decimal, stored as integer millimetres. "92.5" → 925. A decimal
+ * comma ("92,5") is accepted too: many languages' decimal keypads offer only the comma, and with one decimal
+ * digit it can never be a thousands separator.
+ */
 export function parseLengthMm(text: string): number | null {
   const raw = text.trim();
   if (!raw) return null;
-  if (!/^\d+(\.\d)?$/.test(raw))
-    throw new RangeError('Enter length in cm with up to one decimal, like 92.5');
-  const [whole, frac = '0'] = raw.split('.') as [string, string?];
+  if (!/^\d+([.,]\d)?$/.test(raw))
+    throw new InputError('length-format', 'Enter length in cm with up to one decimal, like 92.5');
+  const [whole, frac = '0'] = raw.split(/[.,]/) as [string, string?];
   const mm = Number(whole) * 10 + Number(frac);
-  if (!Number.isSafeInteger(mm) || mm < 1) throw new RangeError('Length must be more than 0 cm');
-  if (mm > MAX_LENGTH_MM) throw new RangeError('That length is too large');
+  if (!Number.isSafeInteger(mm) || mm < 1)
+    throw new InputError('length-min', 'Length must be more than 0 cm');
+  if (mm > MAX_LENGTH_MM) throw new InputError('too-large', 'That length is too large');
   return mm;
 }
 
 export function parseCount(text: string): number {
   const raw = text.trim();
   if (!/^\d+$/.test(raw))
-    throw new RangeError(`Count must be a whole number from 1 to ${MAX_COUNT}`);
-  return intIn(Number(raw), 1, MAX_COUNT, `Count must be a whole number from 1 to ${MAX_COUNT}`);
+    throw new InputError('count', `Count must be a whole number from 1 to ${MAX_COUNT}`, MAX_COUNT);
+  return intIn(
+    Number(raw),
+    1,
+    MAX_COUNT,
+    `Count must be a whole number from 1 to ${MAX_COUNT}`,
+    'count',
+    MAX_COUNT,
+  );
 }
 
 export function formatGrams(grams: number): string {
@@ -652,21 +726,20 @@ export function parseBackup(json: string): Backup {
   try {
     raw = JSON.parse(json);
   } catch {
-    throw new RangeError('This file is not a ScaleRota backup');
+    throw new BackupError('not-backup', 'This file is not a ScaleRota backup');
   }
   const root = asRecord(raw, 'Backup');
-  if (root.format !== BACKUP_FORMAT) throw new RangeError('This file is not a ScaleRota backup');
+  if (root.format !== BACKUP_FORMAT)
+    throw new BackupError('not-backup', 'This file is not a ScaleRota backup');
   if (root.version !== BACKUP_VERSION) {
-    throw new RangeError(
-      typeof root.version === 'number' && root.version > BACKUP_VERSION
-        ? 'This backup was made by a newer version of ScaleRota'
-        : 'This backup version is not supported',
-    );
+    throw typeof root.version === 'number' && root.version > BACKUP_VERSION
+      ? new BackupError('newer', 'This backup was made by a newer version of ScaleRota')
+      : new BackupError('unsupported', 'This backup version is not supported');
   }
   if (!Array.isArray(root.animals) || !Array.isArray(root.events))
     throw new RangeError('Backup is incomplete');
   if (root.animals.length > MAX_BACKUP_ANIMALS || root.events.length > MAX_BACKUP_EVENTS)
-    throw new RangeError('Backup is too large');
+    throw new BackupError('too-large', 'Backup is too large');
   const animals = root.animals.map(parseAnimal);
   const animalIds = new Set(animals.map((a) => a.id));
   if (animalIds.size !== animals.length) throw new RangeError('Backup has duplicate animals');

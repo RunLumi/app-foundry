@@ -2,11 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
-import {
-  describeEvent, describeNextFeed, describeSinceMeal, describeTrend, EVENT_KINDS, EVENT_LABELS, SEX_LABELS, sortEvents, type EventKind,
-} from '../../src/domain/roster';
+import { EVENT_KINDS, sortEvents, type EventKind } from '../../src/domain/roster';
 import { countByKind, filterByKind, weightSeries, type KindFilter } from '../../src/domain/history';
-import { formatDay, formatDayRelative } from '../../src/domain/dates';
+import { caps, isRTL, locale, s as t } from '../../src/i18n';
+import { day, dayRelative, eventText, fullDay, nextFeed, sinceMeal, trend } from '../../src/i18n/format';
 import { useRecords } from '../../src/state/AppState';
 import { Body, Button, EmptyState, FeedTag, IconButton, LabelStrip, LampHeader, ListScreen, Screen, SectionLabel } from '../../src/ui/components';
 import { WeightChart } from '../../src/ui/WeightChart';
@@ -51,7 +50,7 @@ function Stat({ title, icon, children }: { title: string; icon: IconName; childr
     <View style={[styles.stat, { backgroundColor: p.tile, borderColor: p.rule }]} accessible>
       <View style={styles.statHead}>
         <Icon name={icon} size={16} color={p.accent} weight="semibold" />
-        <Text style={[styles.statTitle, { color: p.muted }]}>{title.toUpperCase()}</Text>
+        <Text style={[styles.statTitle, { color: p.muted }]}>{caps(title)}</Text>
       </View>
       {children}
     </View>
@@ -69,8 +68,8 @@ export default function AnimalDetail() {
   if (!summary) {
     return (
       <Screen>
-        <Body>This animal is no longer in your records.</Body>
-        <Button kind="quiet" icon="chevronLeft" label="Back" accessibilityLabel="Back to the roster" onPress={() => router.back()} />
+        <Body>{t.notInRecords}</Body>
+        <Button kind="quiet" icon={isRTL ? 'chevronRight' : 'chevronLeft'} label={t.back} accessibilityLabel={t.backToRoster} onPress={() => router.back()} />
       </Screen>
     );
   }
@@ -84,83 +83,81 @@ export default function AnimalDetail() {
   const visible = filterByKind(history, activeFilter);
   const series = weightSeries(history);
   const c = feedColor(p, summary.feedStatus);
-  const facts = [animal.species, animal.morph, animal.sex === 'unknown' ? '' : SEX_LABELS[animal.sex], animal.sinceDate ? `since ${formatDay(animal.sinceDate, today)}` : '']
+  const facts = [animal.species, animal.morph, animal.sex === 'unknown' ? '' : t.sex[animal.sex], animal.sinceDate ? t.sinceDate(fullDay(animal.sinceDate, locale)) : '']
     .filter(Boolean).join(' · ');
-  const rota = animal.feedIntervalDays
-    ? `Every ${animal.feedIntervalDays} day${animal.feedIntervalDays === 1 ? '' : 's'} (your setting)`
-    : 'Set an interval to see feeding days';
+  const rota = animal.feedIntervalDays ? t.everyDays(animal.feedIntervalDays) : t.setIntervalHint;
 
   const header = (
     <>
       <Stack.Screen options={{
         title: animal.name,
         headerRight: () => (
-          <IconButton icon="edit" bare label={`Edit ${animal.name}`}
+          <IconButton icon="edit" bare label={t.editName(animal.name)}
             onPress={() => router.push({ pathname: '/animal-form', params: { id: animal.id } })} />
         ),
       }} />
       <View style={[styles.labelWrap, { borderColor: p.rule }]}>
-        <LabelStrip code={animal.enclosure || 'No enclosure label'} />
+        <LabelStrip code={animal.enclosure || t.noEnclosure} />
       </View>
-      <LampHeader icon="animal" kicker={facts || 'Care log'} title={animal.name} note={animal.notes || undefined} />
+      <LampHeader icon="animal" kicker={facts || t.careLog} title={animal.name} note={animal.notes || undefined} />
 
       <View style={styles.grid}>
-        <Stat title="Last meal" icon="leaf">
-          <Text style={[styles.statBig, { color: p.ink }]}>{describeSinceMeal(summary)}</Text>
+        <Stat title={t.statLastMeal} icon="leaf">
+          <Text style={[styles.statBig, { color: p.ink }]}>{sinceMeal(summary, t)}</Text>
           <Text style={[styles.statSmall, { color: p.muted }]}>
-            {summary.lastMeal ? `Eaten ${formatDayRelative(summary.lastMeal.date, today)}` : 'No eaten feeding logged'}
+            {summary.lastMeal ? t.eatenWhen(dayRelative(summary.lastMeal.date, today, t, locale)) : t.noEatenFeeding}
           </Text>
         </Stat>
-        <Stat title="Next feeding" icon="calendar">
+        <Stat title={t.statNextFeeding} icon="calendar">
           <FeedTag status={summary.feedStatus} />
-          <Text style={[styles.statBig, { color: c }]}>{describeNextFeed(summary)}</Text>
-          <Text style={[styles.statSmall, { color: p.muted }]}>{summary.nextFeed ? `${formatDay(summary.nextFeed, today)} · ${rota}` : rota}</Text>
+          <Text style={[styles.statBig, { color: c }]}>{nextFeed(summary, t)}</Text>
+          <Text style={[styles.statSmall, { color: p.muted }]}>{summary.nextFeed ? `${day(summary.nextFeed, today, locale)} · ${rota}` : rota}</Text>
         </Stat>
-        <Stat title="Refusals in a row" icon="close">
-          <Text style={[styles.statBig, { color: p.ink }]}>{summary.refusals === 0 ? 'None' : String(summary.refusals)}</Text>
-          <Text style={[styles.statSmall, { color: p.muted }]}>From the latest feeding entry</Text>
+        <Stat title={t.statRefusals} icon="close">
+          <Text style={[styles.statBig, { color: p.ink }]}>{summary.refusals === 0 ? t.none : String(summary.refusals)}</Text>
+          <Text style={[styles.statSmall, { color: p.muted }]}>{t.fromLatestFeeding}</Text>
         </Stat>
-        <Stat title="Sheds" icon="swap">
-          <Text style={[styles.statBig, { color: p.ink }]}>{summary.lastShed ? `Last ${formatDay(summary.lastShed.date, today)}` : 'No shed logged'}</Text>
+        <Stat title={t.statSheds} icon="swap">
+          <Text style={[styles.statBig, { color: p.ink }]}>{summary.lastShed ? t.lastShedOn(day(summary.lastShed.date, today, locale)) : t.noShed}</Text>
           <Text style={[styles.statSmall, { color: p.muted }]}>
-            {summary.shedGaps.length ? `Days between recent sheds: ${summary.shedGaps.join(' · ')}` : 'Gaps show after two sheds'}
+            {summary.shedGaps.length ? t.shedGaps(summary.shedGaps.join(' · ')) : t.shedGapsHint}
           </Text>
         </Stat>
-        <Stat title="Weight" icon="weight">
-          <Text style={[styles.statBig, { color: p.ink }]}>{describeTrend(summary.trend)}</Text>
+        <Stat title={t.statWeight} icon="weight">
+          <Text style={[styles.statBig, { color: p.ink }]}>{trend(summary.trend, today, t, locale)}</Text>
           {series ? <View style={styles.chartWrap}><WeightChart series={series} /></View> : null}
           <Text style={[styles.statSmall, { color: p.muted }]}>
-            {series ? `Last ${series.points.length} weigh-ins` : 'Latest vs the one before'}
+            {series ? t.lastWeighIns(series.points.length) : t.latestVsPrevious}
           </Text>
         </Stat>
       </View>
-      <Body muted>Describes what you logged, not health. If you&apos;re worried, contact a reptile vet.</Body>
+      <Body muted>{t.notHealth}</Body>
 
-      <SectionLabel icon="history">{`Care log · ${visible.length}`}</SectionLabel>
+      <SectionLabel icon="history">{t.careLogCount(visible.length)}</SectionLabel>
       {kindsWithEntries.length >= 2 ? (
-        <View accessibilityRole="radiogroup" accessibilityLabel="Filter care log" style={styles.filterWrap}>
+        <View accessibilityRole="radiogroup" accessibilityLabel={t.filterCareLog} style={styles.filterWrap}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.filterRow}>
             <FilterChip
-              label="All"
+              label={t.all}
               icon="list"
               checked={activeFilter === 'all'}
-              accessibilityLabel={`Show all entries, ${history.length}`}
+              accessibilityLabel={t.showAll(history.length)}
               onPress={() => setFilter('all')}
             />
             {kindsWithEntries.map((k) => (
               <FilterChip
                 key={k}
-                label={`${EVENT_LABELS[k]} · ${counts[k]}`}
+                label={`${t.eventKind[k]} · ${counts[k]}`}
                 icon={EVENT_ICON[k]}
                 checked={activeFilter === k}
-                accessibilityLabel={`Show ${EVENT_LABELS[k].toLowerCase()} entries, ${counts[k]}`}
+                accessibilityLabel={t.showKind(t.eventKind[k], counts[k])}
                 onPress={() => setFilter(k)}
               />
             ))}
           </ScrollView>
         </View>
       ) : null}
-      {visible.length === 0 ? <EmptyState icon="note" title="Nothing logged yet." /> : null}
+      {visible.length === 0 ? <EmptyState icon="note" title={t.nothingLogged} /> : null}
     </>
   );
 
@@ -169,26 +166,26 @@ export default function AnimalDetail() {
       header={header}
       data={visible}
       keyExtractor={(e) => e.id}
-      footer={<Button icon="add" label="Log entry" accessibilityLabel="Log an entry" onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}
+      footer={<Button icon="add" label={t.logEntry} accessibilityLabel={t.logEntrySpoken} onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id } })} />}
       renderItem={(e) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${EVENT_LABELS[e.kind]} on ${formatDayRelative(e.date, today)}: ${describeEvent(e)}${e.note ? `. ${e.note}` : ''}`}
-          accessibilityHint="Edit this entry"
+          accessibilityLabel={`${t.entrySpoken(t.eventKind[e.kind], dayRelative(e.date, today, t, locale), eventText(e, t, locale))}${e.note ? `. ${e.note}` : ''}`}
+          accessibilityHint={t.editEntryHint}
           onPress={() => router.push({ pathname: '/event-form', params: { animalId: animal.id, id: e.id } })}
           style={({ pressed }) => [styles.entry, { borderBottomColor: p.rule, opacity: pressed ? 0.7 : 1 }]}
         >
           <View style={styles.entryHead}>
             <View style={styles.entryKindRow}>
               <Icon name={EVENT_ICON[e.kind]} size={15} color={p.accent} weight="semibold" />
-              <Text style={[styles.entryKind, { color: p.accent }]}>{EVENT_LABELS[e.kind].toUpperCase()}</Text>
+              <Text style={[styles.entryKind, { color: p.accent }]}>{caps(t.eventKind[e.kind])}</Text>
             </View>
             <View style={styles.entryKindRow}>
-              <Text style={[styles.entryDate, { color: p.muted }]}>{formatDay(e.date, today)}</Text>
-              <Icon name="chevronRight" size={14} color={p.muted} weight="semibold" />
+              <Text style={[styles.entryDate, { color: p.muted }]}>{day(e.date, today, locale)}</Text>
+              <Icon name={isRTL ? 'chevronLeft' : 'chevronRight'} size={14} color={p.muted} weight="semibold" />
             </View>
           </View>
-          {e.kind !== 'note' ? <Text style={[styles.entryText, { color: p.ink }]}>{describeEvent(e)}</Text> : null}
+          {e.kind !== 'note' ? <Text style={[styles.entryText, { color: p.ink }]}>{eventText(e, t, locale)}</Text> : null}
           {e.note ? <Text style={[styles.entryNote, { color: e.kind === 'note' ? p.ink : p.muted }]}>{e.note}</Text> : null}
         </Pressable>
       )}

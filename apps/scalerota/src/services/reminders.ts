@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { getPreference, listAnimals, listEvents, setPreference } from '../data/repository';
 import { dateKey, fromDateKey, summarize } from '../domain/roster';
+import { s as t } from '../i18n';
 
 const SOURCE = 'scalerota-feed';
 const CHANNEL = 'feeding-day';
@@ -16,7 +17,7 @@ export async function remindersEnabled(): Promise<boolean> {
 async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CHANNEL, {
-    name: 'Feeding days',
+    name: t.channelName,
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 }
@@ -55,8 +56,8 @@ export async function syncReminders(isPro: boolean, now = new Date()): Promise<n
     if (fireAt.getTime() <= now.getTime()) continue;
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: `Feeding day: ${s.animal.name}`,
-        body: `Your ${s.animal.feedIntervalDays}-day interval since the last feeding entry ends today.`,
+        title: t.remindTitle(s.animal.name),
+        body: t.remindBody(s.animal.feedIntervalDays ?? 0),
         data: { source: SOURCE, animalId: s.animal.id },
       },
       trigger: {
