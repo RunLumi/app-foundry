@@ -1,5 +1,4 @@
 ---
-import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -8,13 +7,13 @@ export const prerender = true;
 
 <SiteLayout
   title="Arraytag privacy"
-  description="What the camera does, where your roof maps are kept, what each shared file contains, and which usage statistics we receive."
+  description="What the camera does, where your roof maps are kept, and what each shared file contains."
   path="/arraytag/privacy/"
 >
   <article class="page-width document-page">
     <p class="eyebrow">Arraytag · Privacy</p>
     <h1>Where your roofs and serials go</h1>
-    <p class="updated-line">Effective 25 December 2026</p>
+    <p class="updated-line">Effective 30 December 2026</p>
 
     {!supportEmail && (
       <aside class="draft-notice" aria-label="Publication status">
@@ -32,8 +31,7 @@ export const prerender = true;
       <p>
         On Android the barcode is read by ML Kit, a part made by Google that is built into the app. According to Google, ML Kit
         sends it encrypted technical data for diagnostics and usage analytics: the device model and system version, this
-        app's name and version, how fast and with what settings it ran, error codes, and an identifier of the installation. The
-        switch for usage statistics in Settings does not control that. The iPhone and iPad app does not contain ML Kit. Google lists the data in its <a
+        app's name and version, how fast and with what settings it ran, error codes, and an identifier of the installation. The iPhone and iPad app does not contain ML Kit. Google lists the data in its <a
           href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.
       </p>
 
@@ -68,7 +66,11 @@ export const prerender = true;
         no serial. They never show the name of a job.
       </p>
 
-      <UsageStatistics appName="Arraytag" />
+      <h2>Usage statistics</h2>
+      <p>
+        None. Arraytag sends us nothing: no usage statistics, no crash reports, no advertising identifiers. We do not learn that
+        you use it. If a later version ever counts usage, this page and the store's privacy label will say so first.
+      </p>
 
       <h2>Deleting</h2>
       <p>

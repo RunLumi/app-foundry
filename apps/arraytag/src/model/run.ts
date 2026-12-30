@@ -117,6 +117,57 @@ export function shiftOn(job: Job, faceId: string, place: Place, now: number): Ou
   );
 }
 
+/** Shift back: the walk from `place` to the first empty place after it, or to the end of the walk. `end` is exclusive. */
+function backSpan(face: Face, place: Place): { path: Place[]; i: number; end: number } | Refusal {
+  if (face.run === null) return 'no-start';
+  const path = walk(face);
+  const i = path.findIndex((p) => samePlace(p, place));
+  if (i < 0) return 'gone';
+  if (spotAt(face, place)?.serial === '') return 'no-serial';
+  const j = path.findIndex((p, k) => k > i && spotAt(face, p)?.serial === '');
+  const end = j < 0 ? path.length : j;
+  return end - i < 2 ? 'nothing-left' : { path, i, end };
+}
+
+/** How many serials Shift back would move from this place, or why it cannot. */
+export function shiftBackCount(face: Face, place: Place): number | Refusal {
+  const span = backSpan(face, place);
+  return typeof span === 'string' ? span : span.end - span.i - 1;
+}
+
+/** Removes the serial at `place` and moves every following one along the walk one place back, up to the first empty place. The last place of that span is left empty. Strings are not touched. */
+export function shiftBack(job: Job, faceId: string, place: Place, now: number): Outcome {
+  const face = faceOf(job, faceId);
+  if (face === undefined) return { ok: false, why: 'gone' };
+  const span = backSpan(face, place);
+  if (typeof span === 'string') return { ok: false, why: span };
+  const { path, i, end } = span;
+  const last = path[end - 1] ?? place;
+  const index = ({ row, col }: Place): number => row * face.cols + col;
+  // Destination index -> the index its spot comes from. The removed spot at `place` is overwritten.
+  const from = new Map<number, number>(
+    path.slice(i, end - 1).map((p, k) => [index(p), index(path[i + k + 1] ?? p)] as const),
+  );
+  const spots: Spot[] = face.spots.map((s, n) => {
+    const source = from.get(n);
+    if (source !== undefined) return face.spots[source] ?? s;
+    return n === index(last) ? BARE : s;
+  });
+  return withFace(
+    job,
+    faceId,
+    (f) => ({
+      ...f,
+      spots,
+      run:
+        f.run === null
+          ? null
+          : { ...f.run, skipped: f.run.skipped.filter((p) => !samePlace(p, last)) },
+    }),
+    now,
+  );
+}
+
 /** Undo. A serial is only taken off if it is still the one that landed. */
 export function takeBack(job: Job, { did, faceId, place, serial }: Step, now: number) {
   const face = faceOf(job, faceId);
