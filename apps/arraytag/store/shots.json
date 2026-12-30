@@ -1,0 +1,37 @@
+[
+  {
+    "name": "01-roof",
+    "path": "/roof?id=sample",
+    "appearance": "light",
+    "waitMs": 3500,
+    "caption": { "en": "Every serial on its place on the roof" }
+  },
+  {
+    "name": "02-module",
+    "path": "/module?id=sample&at=sample-south/0/0",
+    "appearance": "light",
+    "waitMs": 3500,
+    "caption": { "en": "One module: serial, string, history" }
+  },
+  {
+    "name": "03-checks",
+    "path": "/checks?id=sample",
+    "appearance": "dark",
+    "waitMs": 3500,
+    "caption": { "en": "Repeats and gaps, pointed out" }
+  },
+  {
+    "name": "04-give",
+    "path": "/give?id=sample",
+    "appearance": "light",
+    "waitMs": 3500,
+    "caption": { "en": "Hand over a PDF or a CSV" }
+  },
+  {
+    "name": "05-jobs",
+    "path": "/",
+    "appearance": "dark",
+    "waitMs": 3500,
+    "caption": { "en": "Your roofs, offline on the phone" }
+  }
+]

@@ -9,7 +9,7 @@ import { change, keepNote } from '../src/keep/change.ts';
 import { useJob } from '../src/keep/roofs.ts';
 import { moduleAt, whereIn } from '../src/model/board.ts';
 import { checkJob } from '../src/model/checks.ts';
-import { shiftCount, shiftOn } from '../src/model/run.ts';
+import { shiftBack, shiftBackCount, shiftCount, shiftOn } from '../src/model/run.ts';
 import { sayDay } from '../src/model/days.ts';
 import { clearSerial, markOkay, placeSerial, takeSwapBack } from '../src/model/job.ts';
 import { MOST } from '../src/model/types.ts';
@@ -41,6 +41,7 @@ export default function ModulePage() {
   const found = checkJob(job).filter((c) => 'key' in c && c.key === at && c.kind !== 'empty');
   const empty = spot.serial === '';
   const shift = shiftCount(face, place);
+  const back = shiftBackCount(face, place);
   const note = draft ?? spot.note;
 
   return (
@@ -128,6 +129,21 @@ export default function ModulePage() {
                   'This place is left empty for the missed label. Each serial keeps its note and history.',
                   'Shift',
                   () => change(job.id, (j, now) => shiftOn(j, face.id, place, now)),
+                )
+              }
+            />
+          ) : null}
+          {typeof back === 'number' && back > 0 ? (
+            <Button
+              icon="moveLeft"
+              label="Shift back"
+              spoken="Remove this serial and move the following ones one place back"
+              onPress={() =>
+                sure(
+                  `Shift ${count(back, 'serial')} back?`,
+                  'This serial is removed and the last place is left empty. Each serial keeps its note and history.',
+                  'Shift',
+                  () => change(job.id, (j, now) => shiftBack(j, face.id, place, now)),
                 )
               }
             />

@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { shiftCount, shiftOn, skipNext, startRun, walk } from '../src/model/run.ts';
-import { noteSpot, wire } from '../src/model/job.ts';
+import {
+  shiftBack,
+  shiftBackCount,
+  shiftCount,
+  shiftOn,
+  skipNext,
+  startRun,
+  walk,
+} from '../src/model/run.ts';
+import { markOkay, noteSpot, wire } from '../src/model/job.ts';
 import { at, batch, must, NOW, put, roof, spot, string } from './kit.mjs';
 
 const way = { pattern: 'rows', right: true, down: true };
@@ -112,4 +120,84 @@ test('Shift on marks the job changed, so an earlier hand-over is out of date', (
   const job = filled();
   const after = must(shiftOn(job, 'S', at(0, 2), NOW + 5000));
   assert.equal(after.changedAt, NOW + 5000);
+});
+
+test('Shift back removes the serial and moves the following ones one place back, leaving the last one empty', () => {
+  const job = filled();
+  assert.equal(shiftBackCount(face(job), at(0, 1)), 3);
+  const after = must(shiftBack(job, 'S', at(0, 1), NOW));
+  assert.deepEqual(serials(after), [batch(1), batch(3), batch(4), batch(5), '', '']);
+});
+
+test('Shift back stops at the first empty place after the serial', () => {
+  let job = must(startRun(roof('xxxxxx'), 'S', at(0, 0), way, NOW));
+  job = put(job, 0, 0, batch(1));
+  job = put(job, 0, 1, batch(2));
+  job = put(job, 0, 3, batch(4));
+  job = put(job, 0, 4, batch(5));
+  job = put(job, 0, 5, batch(6));
+  assert.equal(shiftBackCount(face(job), at(0, 0)), 1);
+  const after = must(shiftBack(job, 'S', at(0, 0), NOW));
+  assert.deepEqual(serials(after), [batch(2), '', '', batch(4), batch(5), batch(6)]);
+});
+
+test('Shift back follows a snake walk, not the row order', () => {
+  const snake = { pattern: 'snake', right: true, down: true };
+  let job = must(startRun(roof('xxx xxx'), 'S', at(0, 0), snake, NOW));
+  const order = walk(face(job));
+  order.forEach((p, k) => {
+    job = put(job, p.row, p.col, batch(k + 1));
+  });
+  assert.equal(shiftBackCount(face(job), order[1]), 4);
+  const after = must(shiftBack(job, 'S', order[1], NOW));
+  assert.deepEqual(
+    walk(face(after)).map(({ row, col }) => spot(after, row, col).serial),
+    [batch(1), batch(3), batch(4), batch(5), batch(6), ''],
+  );
+});
+
+test('Shift back refuses an empty spot, a run not started, and a serial with nothing after it', () => {
+  const full = filled();
+  assert.equal(shiftBackCount(face(full), at(0, 5)), 'no-serial');
+  assert.equal(shiftBack(full, 'S', at(0, 5), NOW).why, 'no-serial');
+  const none = put(roof('xxxxxx'), 0, 0, batch(1));
+  assert.equal(shiftBackCount(face(none), at(0, 0)), 'no-start');
+  assert.equal(shiftBack(none, 'S', at(0, 0), NOW).why, 'no-start');
+  assert.equal(shiftBackCount(face(full), at(0, 4)), 'nothing-left');
+  assert.equal(shiftBack(full, 'S', at(0, 4), NOW).why, 'nothing-left');
+  let off = must(startRun(roof('x.xxxx'), 'S', at(0, 0), way, NOW));
+  off = put(off, 0, 0, batch(1));
+  assert.equal(shiftBackCount(face(off), at(0, 1)), 'gone');
+  assert.equal(shiftBack(off, 'S', at(0, 1), NOW).why, 'gone');
+});
+
+test('notes, swaps and okay flags travel with their serial on a shift back', () => {
+  let job = must(startRun(roof('xxxxxx'), 'S', at(0, 0), way, NOW));
+  for (let c = 0; c < 6; c += 1) job = put(job, 0, c, batch(c + 1));
+  job = must(noteSpot(job, 'S', at(0, 1), 'removed one', NOW));
+  job = must(noteSpot(job, 'S', at(0, 3), 'loose clip', NOW));
+  job = must(markOkay(job, 'S', at(0, 3), NOW));
+  const swap = { day: '2026-12-20', old: 'OLD1', fresh: batch(4), reason: 'fault', note: '' };
+  job = {
+    ...job,
+    faces: job.faces.map((f) => ({
+      ...f,
+      spots: f.spots.map((s, i) => (i === 3 ? { ...s, swaps: [swap] } : s)),
+    })),
+  };
+  const before = spot(job, 0, 3);
+  const after = must(shiftBack(job, 'S', at(0, 1), NOW));
+  assert.equal(spot(after, 0, 2).note, 'loose clip');
+  assert.equal(spot(after, 0, 2).okay, true);
+  assert.deepEqual(spot(after, 0, 2).swaps, before.swaps);
+  assert.equal(spot(after, 0, 1).note, '');
+  assert.equal(spot(after, 0, 1).okay, false);
+});
+
+test('shift on then shift back at the serial it moved restores every later place', () => {
+  const moved = must(shiftOn(filled(), 'S', at(0, 2), NOW));
+  assert.deepEqual(serials(moved), [batch(1), batch(2), '', batch(3), batch(4), batch(5)]);
+  const back = must(shiftBack(moved, 'S', at(0, 3), NOW));
+  // Only the serial that shift on moved away from place 2 is gone; the rest are where they were.
+  assert.deepEqual(serials(back), [batch(1), batch(2), '', batch(4), batch(5), '']);
 });

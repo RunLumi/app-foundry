@@ -80,7 +80,12 @@ function handedOver(job: Job): void {
   const first = job.sentAt === null || job.sentAt < job.changedAt;
   const latest = store().jobs.find((j) => j.id === job.id);
   if (latest === undefined || latest.changedAt !== job.changedAt) return;
-  if (saveJob({ ...latest, sentAt: Date.now() }) && first && !job.sample && isDone(job))
+  if (
+    saveJob({ ...latest, sentAt: Math.max(Date.now(), latest.changedAt) }) &&
+    first &&
+    !job.sample &&
+    isDone(job)
+  )
     review.completed();
 }
 

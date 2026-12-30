@@ -118,7 +118,8 @@ quiet hours and silence, one completion for each finished state of a map.
 3. **ML Kit on Android.** The Play data safety form has to follow Google's ML Kit disclosure as well as `docs/TELEMETRY.md`.
 4. **One place off.** Answered 2026-12-27: **Shift on** on the module page moves that serial and the following ones one place on
    along the fill order, up to the first empty place (`tests/shift.test.mjs`). It needs a fill run on the face; without one,
-   each serial is still corrected by hand. Not tried on a device.
+   each serial is still corrected by hand. Since 2026-12-30 **Shift back** does the mirror job for a serial scanned twice:
+   it removes that serial and moves the following ones one place back (`tests/shift.test.mjs`). Not tried on a device.
 5. Answered 2026-12-27: "Use anyway" on an odd serial now counts as "It is right" (`tests/anyway.test.mjs`). A repeated serial
    still stays in the checks.
 6. The app cannot repair a job that could not be read. It can hand out the raw text.
@@ -127,7 +128,9 @@ quiet hours and silence, one completion for each finished state of a map.
 9. After travel, a nudge on Android can come outside its hours until the app is opened: Android waits for a moment, not for a
    time on the clock.
 10. Making a face smaller and larger again turns places that were switched off back into modules.
-11. If the phone's clock was ahead at a hand-over, the job says "still up to date" after later changes until the clock catches up.
+11. Answered 2026-12-30: a change after a hand-over is always stamped later than it, and a hand-over never earlier than the
+    change it covers, whatever the clock did (`stamp` in `src/model/job.ts`, `tests/clock.test.mjs`). The shown day can still be
+    wrong if the clock was wrong.
 12. Answered 2026-12-27: lines carry what they need ("empty" places, "never-sent"), and the planner only picks lines that fit
     (`tests/nudge.test.mjs`).
 13. Answered 2026-12-27 in words only: the Backup section says how many jobs that could not be read are not in the file. Not
@@ -160,6 +163,8 @@ Closest files: `src/keep/review.ts` (67% to both, three lines around the shared 
 
 ## For the release
 
-- App Privacy, by hand: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), for Analytics. No
+- 1.0.0 is built with `FOUNDRY_TELEMETRY=off` (2026-12-30, as DeskBreak, Leafcue, ScaleRota, Acrefolio): it sends nothing, Settings
+  shows no statistics switch, and App Store App Privacy is Data Not Collected. A build with statistics needs this label first:
+  Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), for Analytics. No
   tracking. Play: App interactions, Device or other IDs; collected, not shared, encrypted. On Android add what ML Kit sends (open point 3). The app keeps no camera picture.
 - One telemetry event, `feature_used`, with constant names (`src/ui/useCount.ts`). No telemetry configuration was used here.

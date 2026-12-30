@@ -40,7 +40,6 @@ function english() {
       ],
       'It does not talk to inverters or monitoring portals, import layouts, or sync between phones. It does not know whether a serial is genuine and gives no electrical or warranty advice. English only for now.',
       'Your roofs are stored on your phone and work without a signal. A backup file goes wherever you send it. Free, without ads or an account.',
-      'We do count how many people use the app: anonymous usage statistics (app opens, session length, feature counts) go to our own server. They are not linked to you and never hold a serial, a name or anything else you enter. Settings has the switch.',
     ),
   };
 }
@@ -74,7 +73,6 @@ module.exports = {
       ],
       'Arraytag kommuniziert nicht mit Wechselrichtern oder Portalen, importiert keine Pläne und synchronisiert nicht zwischen Telefonen. Es weiß nicht, ob eine Seriennummer echt ist, und gibt keine Elektro- oder Garantieberatung. Die Bildschirme der App sind auf Englisch.',
       'Ihre Dächer liegen auf Ihrem Telefon und funktionieren ohne Netz. Eine Sicherungsdatei geht dorthin, wohin Sie sie senden. Kostenlos, ohne Werbung und ohne Konto.',
-      'Wir zählen, wie viele Menschen die App nutzen: Anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer, Funktionszähler) gehen an unseren eigenen Server. Sie sind nicht mit Ihnen verknüpft und enthalten nie eine Seriennummer, einen Namen oder andere Eingaben. Abschaltbar in Settings.',
     ),
   },
   'fr-FR': {
@@ -104,7 +102,6 @@ module.exports = {
       ],
       'Arraytag ne communique ni avec les onduleurs ni avec les portails de suivi, n’importe pas de plans et ne synchronise pas entre téléphones. Il ignore si un numéro est authentique et ne donne aucun conseil électrique ou de garantie. Les écrans de l’app sont en anglais.',
       'Vos toits restent sur votre téléphone et fonctionnent sans réseau. Le fichier de sauvegarde va où vous l’envoyez. Gratuit, sans publicité ni compte.',
-      'Nous comptons les utilisateurs : des statistiques d’usage anonymes (ouvertures, durée des sessions, nombre d’usages des fonctions) vont sur notre propre serveur. Elles ne sont pas liées à vous et ne contiennent jamais un numéro de série, un nom ou vos saisies. Désactivables dans Settings.',
     ),
   },
   'fr-CA': {
@@ -133,7 +130,6 @@ module.exports = {
       ],
       'Arraytag ne communique pas avec les onduleurs ni les portails de suivi, n’importe pas de plans et ne synchronise pas entre téléphones. Il ne sait pas si un numéro est authentique et ne donne aucun conseil électrique ou de garantie. Les écrans de l’appli sont en anglais.',
       'Vos toits sont gardés sur votre téléphone et fonctionnent sans réseau. Le fichier de sauvegarde va où vous l’envoyez. Gratuit, sans publicité ni compte.',
-      'Nous comptons les utilisateurs : des statistiques d’utilisation anonymes (ouvertures, durée des séances, nombre d’usages des fonctions) vont à notre propre serveur. Elles ne sont pas liées à vous et ne contiennent jamais un numéro de série, un nom ou vos saisies. Interrupteur dans Settings.',
     ),
   },
   'es-ES': {
@@ -163,7 +159,6 @@ module.exports = {
       ],
       'No se comunica con inversores ni portales de monitorización, no importa planos ni sincroniza entre teléfonos. No sabe si un número de serie es auténtico y no da asesoramiento eléctrico ni de garantía. Las pantallas de la app están en inglés.',
       'Tus tejados se guardan en tu móvil y funcionan sin cobertura. La copia de seguridad va donde tú la envíes. Gratis, sin anuncios ni cuenta.',
-      'Contamos cuánta gente usa la app: estadísticas de uso anónimas (aperturas, duración de sesión, recuento de funciones) van a nuestro propio servidor. No se vinculan contigo y nunca incluyen un número de serie, un nombre ni nada que escribas. Se desactivan en Settings.',
     ),
   },
   'es-MX': {
@@ -193,7 +188,6 @@ module.exports = {
       ],
       'No se comunica con inversores ni portales de monitoreo, no importa planos ni sincroniza entre teléfonos. No sabe si un número de serie es auténtico y no da asesoría eléctrica ni de garantía. Las pantallas de la app están en inglés.',
       'Tus techos se guardan en tu teléfono y funcionan sin señal. El respaldo va a donde tú lo mandes. Gratis, sin anuncios ni cuenta.',
-      'Contamos cuántas personas usan la app: estadísticas de uso anónimas (aperturas, duración de sesión, conteo de funciones) van a nuestro propio servidor. No se ligan a ti y nunca incluyen un número de serie, un nombre ni nada que captures. Se apagan en Settings.',
     ),
   },
   'pt-BR': {
@@ -223,7 +217,6 @@ module.exports = {
       ],
       'Não se comunica com inversores nem portais de monitoramento, não importa projetos nem sincroniza entre celulares. Não sabe se um número de série é genuíno e não dá orientação elétrica ou de garantia. As telas do app estão em inglês.',
       'Seus telhados ficam no celular e funcionam sem sinal. O arquivo de backup vai para onde você enviar. Grátis, sem anúncios e sem conta.',
-      'Contamos quantas pessoas usam o app: estatísticas de uso anônimas (aberturas, duração da sessão, contagem de recursos) vão para nosso próprio servidor. Não são ligadas a você e nunca incluem um número de série, um nome ou o que você digita. Dá para desligar em Settings.',
     ),
   },
   'pt-PT': {
@@ -253,7 +246,6 @@ module.exports = {
       ],
       'Não comunica com inversores nem portais de monitorização, não importa projetos nem sincroniza entre telemóveis. Não sabe se um número de série é genuíno e não dá aconselhamento elétrico ou de garantia. Os ecrãs da app estão em inglês.',
       'Os telhados ficam no seu telemóvel e funcionam sem rede. A cópia de segurança vai para onde a enviar. Grátis, sem anúncios e sem conta.',
-      'Contamos quantas pessoas usam a app: estatísticas de utilização anónimas (aberturas, duração da sessão, contagem de funções) vão para o nosso próprio servidor. Não estão ligadas a si e nunca incluem um número de série, um nome ou o que escreve. Desligam-se em Settings.',
     ),
   },
   it: {
@@ -283,7 +275,6 @@ module.exports = {
       ],
       'Non dialoga con inverter o portali di monitoraggio, non importa progetti e non sincronizza tra telefoni. Non sa se un numero di serie è autentico e non dà consulenza elettrica o di garanzia. Le schermate dell’app sono in inglese.',
       'I tetti restano sul tuo telefono e funzionano senza rete. Il file di backup va dove lo invii tu. Gratis, senza pubblicità né account.',
-      'Contiamo quante persone usano l’app: statistiche d’uso anonime (aperture, durata delle sessioni, conteggio delle funzioni) vanno al nostro server. Non sono collegate a te e non contengono mai matricole, nomi o altro che inserisci. Si disattivano in Settings.',
     ),
   },
   'nl-NL': {
@@ -315,7 +306,6 @@ module.exports = {
       ],
       'De app praat niet met omvormers of monitoringportalen, importeert geen ontwerpen en synchroniseert niet tussen telefoons. Hij weet niet of een serienummer echt is en geeft geen elektrisch of garantieadvies. De schermen zijn in het Engels.',
       'Je daken staan op je telefoon en werken zonder bereik. Een back-upbestand gaat waarheen jij het stuurt. Gratis, zonder reclame of account.',
-      'We tellen wel hoeveel mensen de app gebruiken: anonieme gebruiksstatistieken (app-starts, sessieduur, functietellingen) gaan naar onze eigen server. Ze zijn niet aan jou gekoppeld en bevatten nooit een serienummer, naam of andere invoer. Uitzetten kan in Settings.',
     ),
   },
   sv: {
@@ -346,7 +336,6 @@ module.exports = {
       ],
       'Appen kommunicerar inte med växelriktare eller övervakningsportaler, importerar inga ritningar och synkar inte mellan telefoner. Den vet inte om ett serienummer är äkta och ger inga råd om el eller garanti. Appens skärmar är på engelska.',
       'Taken sparas på din telefon och fungerar utan täckning. Säkerhetskopian går dit du skickar den. Gratis, utan annonser och konto.',
-      'Vi räknar hur många som använder appen: anonym användningsstatistik (appöppningar, sessionslängd, funktionsräkning) skickas till vår egen server. Den kopplas inte till dig och innehåller aldrig serienummer, namn eller annat du skriver in. Stäng av i Settings.',
     ),
   },
   da: {
@@ -377,7 +366,6 @@ module.exports = {
       ],
       'Appen taler ikke med invertere eller overvågningsportaler, importerer ikke tegninger og synkroniserer ikke mellem telefoner. Den ved ikke, om et serienummer er ægte, og giver ingen el- eller garantirådgivning. Skærmene i appen er på engelsk.',
       'Dine tage gemmes på din telefon og virker uden signal. Sikkerhedskopien går derhen, hvor du sender den. Gratis, uden reklamer og konto.',
-      'Vi tæller, hvor mange der bruger appen: anonym brugsstatistik (åbninger, sessionslængde, funktionstællinger) sendes til vores egen server. Den knyttes ikke til dig og indeholder aldrig serienumre, navne eller andet, du indtaster. Kan slås fra i Settings.',
     ),
   },
   no: {
@@ -408,7 +396,6 @@ module.exports = {
       ],
       'Appen snakker ikke med vekselrettere eller overvåkingsportaler, importerer ikke tegninger og synkroniserer ikke mellom telefoner. Den vet ikke om et serienummer er ekte og gir ingen råd om elektro eller garanti. Skjermbildene i appen er på engelsk.',
       'Takene lagres på telefonen og virker uten dekning. Sikkerhetskopien går dit du sender den. Gratis, uten annonser og konto.',
-      'Vi teller hvor mange som bruker appen: anonym bruksstatistikk (åpninger, øktlengde, funksjonstellinger) går til vår egen server. Den knyttes ikke til deg og inneholder aldri serienummer, navn eller annet du skriver inn. Kan slås av i Settings.',
     ),
   },
   fi: {
@@ -438,7 +425,6 @@ module.exports = {
       ],
       'Sovellus ei keskustele invertterien tai seurantaportaalien kanssa, ei tuo suunnitelmia eikä synkronoi puhelimien välillä. Se ei tiedä, onko sarjanumero aito, eikä anna sähkö- tai takuuneuvoja. Sovelluksen näkymät ovat englanniksi.',
       'Katot tallentuvat puhelimeesi ja toimivat ilman verkkoa. Varmuuskopio menee sinne, minne lähetät sen. Ilmainen, ei mainoksia eikä tiliä.',
-      'Laskemme käyttäjämäärää: nimettömät käyttötilastot (avaukset, istunnon pituus, toimintojen määrät) menevät omalle palvelimellemme. Niitä ei yhdistetä sinuun, eikä niissä ole sarjanumeroita, nimiä tai muita syötteitäsi. Kytkin on kohdassa Settings.',
     ),
   },
   pl: {
@@ -468,7 +454,6 @@ module.exports = {
       ],
       'Aplikacja nie łączy się z falownikami ani portalami monitoringu, nie importuje projektów i nie synchronizuje telefonów. Nie wie, czy numer seryjny jest oryginalny, i nie udziela porad elektrycznych ani gwarancyjnych. Ekrany aplikacji są po angielsku.',
       'Dachy są zapisane w telefonie i działają bez zasięgu. Kopia zapasowa trafia tam, gdzie ją wyślesz. Za darmo, bez reklam i konta.',
-      'Liczymy, ile osób używa aplikacji: anonimowe statystyki (uruchomienia, długość sesji, liczniki funkcji) trafiają na nasz serwer. Nie są powiązane z tobą i nigdy nie zawierają numeru seryjnego, nazwiska ani innych wpisów. Wyłącznik jest w Settings.',
     ),
   },
   'en-GB': english(),
@@ -503,7 +488,6 @@ module.exports = {
       ],
       'パワーコンディショナや監視ポータルとの通信、図面の取り込み、端末間の同期はできません。番号が正規品かどうかは判別せず、電気や保証に関する助言も行いません。アプリの画面は英語です。',
       '屋根のデータはお使いのスマートフォンに保存され、圏外でも使えます。バックアップファイルは送った先にだけ渡ります。無料、広告なし、アカウント不要。',
-      '利用者数を数えるため、匿名の利用統計（起動、利用時間、機能の使用回数）を自社サーバーに送ります。個人とは紐づかず、製造番号や氏名など入力内容は含みません。Settingsでオフにできます。',
     ),
   },
   ko: {
@@ -535,7 +519,6 @@ module.exports = {
       ],
       '인버터나 모니터링 포털과 통신하지 않으며, 도면 가져오기와 휴대폰 간 동기화가 없습니다. 번호의 정품 여부는 알 수 없고 전기·보증 관련 조언을 하지 않습니다. 앱 화면은 영어입니다.',
       '지붕 데이터는 휴대폰에 저장되며 신호 없이도 작동합니다. 백업 파일은 직접 보낸 곳으로만 갑니다. 무료, 광고 없음, 계정 없음.',
-      '사용자 수를 파악하기 위해 익명 사용 통계(앱 실행, 사용 시간, 기능 사용 횟수)를 자체 서버로 보냅니다. 사용자와 연결되지 않으며 시리얼 번호, 이름 등 입력 내용은 절대 포함하지 않습니다. Settings에서 끌 수 있습니다.',
     ),
   },
   'zh-Hans': {
@@ -567,7 +550,6 @@ module.exports = {
       ],
       '不与逆变器或监控平台通信，不导入设计图，也不在手机之间同步。它无法判断序列号是否为正品，不提供电气或质保建议。应用界面为英文。',
       '屋顶数据保存在你的手机上，没有信号也能用。备份文件只发到你指定的地方。免费，无广告，无需账号。',
-      '我们会统计使用人数：匿名使用统计（打开次数、使用时长、功能次数）发送到我们自己的服务器。它们不与你关联，绝不包含序列号、姓名或你输入的任何内容。可在 Settings 中关闭。',
     ),
   },
   'zh-Hant': {
@@ -599,7 +581,6 @@ module.exports = {
       ],
       '不與變流器或監控平台連線，不匯入設計圖，也不在手機之間同步。無法判斷序號是否為原廠正品，不提供電氣或保固建議。App 畫面為英文。',
       '屋頂資料存在你的手機上，沒有訊號也能使用。備份檔只傳到你指定的地方。免費、無廣告、免帳號。',
-      '我們會統計使用人數：匿名使用統計（開啟次數、使用時間、功能次數）傳送到我們自己的伺服器。不與你連結，絕不包含序號、姓名或任何輸入內容。可在 Settings 關閉。',
     ),
   },
   tr: {
@@ -631,7 +612,6 @@ module.exports = {
       ],
       'Eviricilerle veya izleme portallarıyla haberleşmez, plan içe aktarmaz, telefonlar arasında eşitlemez. Bir seri numarasının orijinal olup olmadığını bilmez; elektrik veya garanti tavsiyesi vermez. Uygulama ekranları İngilizcedir.',
       'Çatılarınız telefonunuzda saklanır ve çekim olmadan çalışır. Yedek dosyası siz nereye gönderirseniz oraya gider. Ücretsiz, reklamsız, hesapsız.',
-      'Kaç kişinin kullandığını sayıyoruz: anonim kullanım istatistikleri (açılışlar, oturum süresi, özellik sayıları) kendi sunucumuza gider. Sizinle ilişkilendirilmez; seri numarası, ad veya girdiğiniz hiçbir şey içermez. Settings bölümünden kapatılır.',
     ),
   },
   id: {
@@ -662,7 +642,6 @@ module.exports = {
       ],
       'Tidak terhubung ke inverter atau portal pemantauan, tidak mengimpor desain, dan tidak sinkron antarponsel. Aplikasi tidak tahu apakah nomor seri asli dan tidak memberi saran kelistrikan atau garansi. Layar aplikasi berbahasa Inggris.',
       'Data atap tersimpan di ponsel Anda dan berfungsi tanpa sinyal. File cadangan pergi ke mana Anda mengirimnya. Gratis, tanpa iklan dan akun.',
-      'Kami menghitung jumlah pengguna: statistik pemakaian anonim (pembukaan aplikasi, lama sesi, jumlah pemakaian fitur) dikirim ke server kami sendiri. Tidak dikaitkan dengan Anda dan tidak pernah memuat nomor seri, nama, atau isian Anda. Bisa dimatikan di Settings.',
     ),
   },
   vi: {
@@ -692,7 +671,6 @@ module.exports = {
       ],
       'Ứng dụng không kết nối inverter hay cổng giám sát, không nhập bản thiết kế, không đồng bộ giữa các điện thoại. Nó không biết số seri có chính hãng hay không và không tư vấn về điện hay bảo hành. Màn hình ứng dụng bằng tiếng Anh.',
       'Dữ liệu mái lưu trên điện thoại của bạn và dùng được khi không có sóng. Tệp sao lưu chỉ đến nơi bạn gửi. Miễn phí, không quảng cáo, không tài khoản.',
-      'Chúng tôi đếm số người dùng: thống kê sử dụng ẩn danh (lượt mở, thời lượng phiên, số lần dùng tính năng) gửi về máy chủ của chúng tôi. Không gắn với bạn và không bao giờ chứa số seri, tên hay nội dung bạn nhập. Tắt được trong Settings.',
     ),
   },
   th: {
@@ -712,7 +690,6 @@ module.exports = {
       ],
       'แอปไม่เชื่อมต่อกับอินเวอร์เตอร์หรือพอร์ทัลติดตามผล ไม่นำเข้าแบบ และไม่ซิงก์ระหว่างโทรศัพท์ แอปไม่รู้ว่าซีเรียลเป็นของแท้หรือไม่ และไม่ให้คำแนะนำด้านไฟฟ้าหรือการรับประกัน หน้าจอแอปเป็นภาษาอังกฤษ',
       'ข้อมูลหลังคาเก็บในโทรศัพท์ของคุณและใช้ได้โดยไม่มีสัญญาณ ไฟล์สำรองไปเฉพาะที่คุณส่ง ฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี',
-      'เรานับจำนวนผู้ใช้ สถิติการใช้งานแบบไม่ระบุตัวตน (การเปิดแอป ระยะเวลาใช้งาน จำนวนการใช้ฟีเจอร์) ส่งไปยังเซิร์ฟเวอร์ของเราเอง ไม่เชื่อมโยงกับคุณ และไม่มีซีเรียล ชื่อ หรือสิ่งที่คุณกรอก ปิดได้ใน Settings',
     ),
   },
   ms: {
@@ -742,7 +719,6 @@ module.exports = {
       ],
       'Ia tidak berhubung dengan inverter atau portal pemantauan, tidak mengimport pelan dan tidak menyegerak antara telefon. Ia tidak tahu sama ada nombor siri itu tulen dan tidak memberi nasihat elektrik atau waranti. Skrin aplikasi dalam bahasa Inggeris.',
       'Data bumbung disimpan dalam telefon anda dan berfungsi tanpa isyarat. Fail sandaran pergi ke mana anda menghantarnya. Percuma, tanpa iklan atau akaun.',
-      'Kami mengira bilangan pengguna: statistik penggunaan tanpa nama (bukaan aplikasi, tempoh sesi, kiraan ciri) dihantar ke pelayan kami sendiri. Ia tidak dikaitkan dengan anda dan tidak mengandungi nombor siri, nama atau apa yang anda masukkan. Boleh dimatikan di Settings.',
     ),
   },
   cs: {
@@ -772,7 +748,6 @@ module.exports = {
       ],
       'Nekomunikuje se střídači ani monitorovacími portály, neimportuje projekty a nesynchronizuje mezi telefony. Neví, zda je sériové číslo pravé, a neposkytuje elektrotechnické ani záruční rady. Obrazovky aplikace jsou v angličtině.',
       'Střechy jsou uložené v telefonu a fungují bez signálu. Záložní soubor jde tam, kam ho pošlete. Zdarma, bez reklam a účtu.',
-      'Počítáme, kolik lidí aplikaci používá: anonymní statistiky (spuštění, délka relace, počty použití funkcí) míří na náš server. Nejsou spojené s vámi a nikdy neobsahují sériové číslo, jméno ani nic, co zadáte. Vypnout je lze v Settings.',
     ),
   },
   ro: {
@@ -802,7 +777,6 @@ module.exports = {
       ],
       'Nu comunică cu invertoare sau portaluri de monitorizare, nu importă proiecte și nu sincronizează între telefoane. Nu știe dacă o serie este autentică și nu oferă sfaturi electrice sau de garanție. Ecranele aplicației sunt în engleză.',
       'Acoperișurile sunt salvate pe telefon și funcționează fără semnal. Fișierul de rezervă ajunge unde îl trimiți. Gratuit, fără reclame și fără cont.',
-      'Numărăm câți oameni folosesc aplicația: statistici anonime (deschideri, durata sesiunii, numărul de folosiri ale funcțiilor) ajung pe serverul nostru. Nu sunt legate de tine și nu conțin serii, nume sau altceva introdus. Se opresc din Settings.',
     ),
   },
   hu: {
@@ -833,7 +807,6 @@ module.exports = {
       ],
       'Nem kommunikál inverterekkel vagy monitoring portálokkal, nem importál terveket, és nem szinkronizál telefonok között. Nem tudja, hogy egy gyári szám eredeti-e, és nem ad villamos vagy garanciális tanácsot. Az alkalmazás képernyői angol nyelvűek.',
       'A tetők a telefonján tárolódnak, és térerő nélkül is működnek. A biztonsági mentés oda kerül, ahová elküldi. Ingyenes, reklám és fiók nélkül.',
-      'Számoljuk a felhasználókat: névtelen használati statisztika (indítások, munkamenet hossza, funkciók száma) kerül a saját szerverünkre. Nem kapcsolódik Önhöz, és sosem tartalmaz gyári számot, nevet vagy más beírt adatot. A Settings alatt kikapcsolható.',
     ),
   },
   uk: {
@@ -864,7 +837,6 @@ module.exports = {
       ],
       'Застосунок не зв’язується з інверторами чи порталами моніторингу, не імпортує проєкти й не синхронізує телефони. Він не знає, чи справжній серійний номер, і не дає порад щодо електрики чи гарантії. Екрани застосунку англійською.',
       'Дахи зберігаються у вашому телефоні й доступні без зв’язку. Файл резервної копії йде туди, куди ви його надішлете. Безкоштовно, без реклами та акаунта.',
-      'Ми рахуємо кількість користувачів: анонімна статистика (запуски, тривалість сеансу, лічильники функцій) надходить на наш сервер. Вона не пов’язана з вами й ніколи не містить серійних номерів, імен чи ваших даних. Вимикається в Settings.',
     ),
   },
   el: {
@@ -894,7 +866,6 @@ module.exports = {
       ],
       'Δεν επικοινωνεί με inverter ή πύλες παρακολούθησης, δεν εισάγει σχέδια και δεν συγχρονίζει τηλέφωνα. Δεν ξέρει αν ένας σειριακός είναι γνήσιος και δεν δίνει ηλεκτρολογικές συμβουλές ή συμβουλές εγγύησης. Οι οθόνες της εφαρμογής είναι στα αγγλικά.',
       'Οι στέγες αποθηκεύονται στο τηλέφωνό σας και λειτουργούν χωρίς σήμα. Το αντίγραφο ασφαλείας πάει όπου το στείλετε. Δωρεάν, χωρίς διαφημίσεις και λογαριασμό.',
-      'Μετράμε πόσοι χρησιμοποιούν την εφαρμογή: ανώνυμα στατιστικά (ανοίγματα, διάρκεια χρήσης, πλήθος χρήσεων λειτουργιών) πάνε στον δικό μας διακομιστή. Δεν συνδέονται με εσάς και ποτέ δεν περιέχουν σειριακό, όνομα ή όσα γράφετε. Κλείνουν στο Settings.',
     ),
   },
   he: {
@@ -925,7 +896,6 @@ module.exports = {
       ],
       'האפליקציה לא מתקשרת עם ממירים או פורטלי ניטור, לא מייבאת תוכניות ולא מסנכרנת בין טלפונים. היא לא יודעת אם מספר סידורי מקורי ואינה נותנת ייעוץ חשמלי או ייעוץ אחריות. מסכי האפליקציה באנגלית.',
       'הגגות נשמרים בטלפון שלכם ופועלים בלי קליטה. קובץ הגיבוי מגיע רק לאן שתשלחו. חינם, בלי פרסומות ובלי חשבון.',
-      'אנחנו סופרים כמה אנשים משתמשים: סטטיסטיקות שימוש אנונימיות (פתיחות, אורך ביקור, ספירת שימוש בתכונות) נשלחות לשרת שלנו. הן לא מקושרות אליכם ולעולם לא כוללות מספר סידורי, שם או כל דבר שהזנתם. אפשר לכבות ב-Settings.',
     ),
   },
   'ar-SA': {
@@ -946,7 +916,6 @@ module.exports = {
       ],
       'لا يتصل التطبيق بالعواكس أو بوابات المراقبة، ولا يستورد المخططات، ولا يزامن بين الهواتف. ولا يعرف إن كان الرقم التسلسلي أصليًا، ولا يقدم نصائح كهربائية أو بشأن الضمان. شاشات التطبيق بالإنجليزية.',
       'تُحفظ أسطحك على هاتفك وتعمل دون تغطية. ملف النسخ الاحتياطي يذهب إلى حيث ترسله. مجاني، بلا إعلانات ولا حساب.',
-      'نحن نحصي عدد المستخدمين: تُرسل إحصاءات استخدام مجهولة (مرات الفتح ومدة الجلسة وعدد استخدام الميزات) إلى خادمنا الخاص. لا ترتبط بك ولا تتضمن أبدًا رقمًا تسلسليًا أو اسمًا أو أي شيء تدخله. يمكن إيقافها من Settings.',
     ),
   },
   hi: {
@@ -967,7 +936,6 @@ module.exports = {
       ],
       'यह इन्वर्टर या मॉनिटरिंग पोर्टल से बात नहीं करता, लेआउट आयात नहीं करता और फ़ोन के बीच सिंक नहीं करता। यह नहीं जानता कि सीरियल असली है या नहीं, और बिजली या वारंटी की सलाह नहीं देता। ऐप की स्क्रीन अंग्रेज़ी में हैं।',
       'आपकी छतें आपके फ़ोन पर रहती हैं और बिना सिग्नल चलती हैं। बैकअप फ़ाइल वहीं जाती है जहाँ आप भेजते हैं। मुफ़्त, बिना विज्ञापन और बिना खाते।',
-      'हम गिनते हैं कि कितने लोग ऐप इस्तेमाल करते हैं: गुमनाम उपयोग आँकड़े (ऐप खुलना, सत्र की लंबाई, सुविधाओं की गिनती) हमारे अपने सर्वर पर जाते हैं। वे आपसे नहीं जोड़े जाते और उनमें कभी सीरियल, नाम या आपकी लिखी कोई चीज़ नहीं होती। Settings में बंद करें।',
     ),
   },
   ca: {
@@ -997,7 +965,6 @@ module.exports = {
       ],
       'No es comunica amb inversors ni portals de monitoratge, no importa plànols ni sincronitza entre telèfons. No sap si un número de sèrie és autèntic i no dona assessorament elèctric ni de garantia. Les pantalles de l’app són en anglès.',
       'Les teulades es desen al teu mòbil i funcionen sense cobertura. La còpia de seguretat va on tu l’enviïs. Gratis, sense anuncis ni compte.',
-      'Comptem quanta gent fa servir l’app: estadístiques d’ús anònimes (obertures, durada de la sessió, recompte de funcions) van al nostre servidor. No es vinculen amb tu i mai no inclouen cap número de sèrie, nom ni res que escriguis. Es desactiven a Settings.',
     ),
   },
   hr: {
@@ -1028,7 +995,6 @@ module.exports = {
       ],
       'Ne komunicira s inverterima ni portalima za nadzor, ne uvozi nacrte i ne sinkronizira telefone. Ne zna je li serijski broj izvoran i ne daje savjete o elektrici ni jamstvu. Zasloni aplikacije su na engleskom.',
       'Krovovi su spremljeni na vašem telefonu i rade bez signala. Sigurnosna kopija ide kamo je pošaljete. Besplatno, bez oglasa i računa.',
-      'Brojimo koliko ljudi koristi aplikaciju: anonimna statistika (otvaranja, trajanje sesije, broj korištenja funkcija) šalje se na naš poslužitelj. Nije povezana s vama i nikad ne sadrži serijski broj, ime ni išta što upišete. Isključuje se u Settings.',
     ),
   },
   sk: {
@@ -1058,7 +1024,6 @@ module.exports = {
       ],
       'Nekomunikuje s meničmi ani monitorovacími portálmi, neimportuje projekty a nesynchronizuje telefóny. Nevie, či je sériové číslo pravé, a neposkytuje elektrotechnické ani záručné rady. Obrazovky aplikácie sú v angličtine.',
       'Strechy sú uložené v telefóne a fungujú bez signálu. Záložný súbor ide tam, kam ho pošlete. Zadarmo, bez reklám a účtu.',
-      'Počítame, koľko ľudí aplikáciu používa: anonymné štatistiky (spustenia, dĺžka relácie, počty použití funkcií) idú na náš server. Nie sú spojené s vami a nikdy neobsahujú sériové číslo, meno ani nič, čo zadáte. Vypnúť sa dajú v Settings.',
     ),
   },
 };
