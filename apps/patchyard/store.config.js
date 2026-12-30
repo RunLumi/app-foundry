@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
-// App Store listing draft. Not sent to any store. Review contact name and phone come from env vars.
-// automaticRelease is always true in appleMetadata (scripts/apple-store-metadata.cjs).
+// App Store listing, sent by scripts/store/asc-push-listing.mjs. Review contact name and phone come from env vars.
+// Every store build carries the anonymous usage statistics (owner, 2026-12-31).
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 module.exports = appleMetadata({
@@ -8,6 +8,7 @@ module.exports = appleMetadata({
   slug: 'patchyard',
   name: 'Patchyard',
   free: true,
+  locales: require('./store-locales.cjs'),
   reminders: true,
   title: 'Patchyard: Quilt Block Planner',
   subtitle: 'Cutting list and fabric to buy',

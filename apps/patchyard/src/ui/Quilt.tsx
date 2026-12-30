@@ -130,6 +130,9 @@ const QuiltFace = memo(function QuiltFace({ plan, scale }: { plan: Plan; scale: 
   const end = (i: number): number =>
     snap((plan.border.width + i * (size + plan.sash.width) + size) * scale);
   const inner = snap(plan.border.width * scale);
+  // Without sashing, blocks meet edge to edge, and layout rounding can leave a one-pixel seam of the ground between
+  // two of them. Each block reaches one physical pixel into the next one, which is drawn over it.
+  const bleed = plan.sash.width === 0 ? 1 / PixelRatio.get() : 0;
   return (
     <View
       style={{
@@ -153,7 +156,7 @@ const QuiltFace = memo(function QuiltFace({ plan, scale }: { plan: Plan; scale: 
         const [row, col] = [Math.floor(i / part.across), i % part.across];
         return (
           <View key={i} style={{ position: 'absolute', left: start(col), top: start(row) }}>
-            <BlockFace block={plan.block} side={end(col) - start(col)} cloth={cloth} />
+            <BlockFace block={plan.block} side={end(col) - start(col) + bleed} cloth={cloth} />
           </View>
         );
       })}
@@ -177,7 +180,8 @@ export function QuiltMat({ plan, width, height }: { plan: Plan; width: number; h
   const scale = Math.min(roomW / part.width, roomH / part.height);
   const gap = RULED[plan.system].every * scale;
   const drawn = { w: part.width * scale, h: part.height * scale };
-  const origin = { x: (width - drawn.w) / 2, y: PAD + (roomH - drawn.h) / 2 };
+  // Whole pixels, so the snapped edges inside stay on the pixel grid.
+  const origin = { x: snap((width - drawn.w) / 2), y: snap(PAD + (roomH - drawn.h) / 2) };
   const lines = (from: number, length: number): readonly number[] => {
     const first = from - Math.floor(from / gap) * gap;
     return Array.from(

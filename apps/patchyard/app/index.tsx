@@ -8,7 +8,7 @@ import { useReviewAtRest } from '@foundry/review-request';
 import { workOut } from '../src/core/cutlist.ts';
 import { areaText } from '../src/core/measure.ts';
 import { newPlan, type Plan } from '../src/core/plan.ts';
-import { tallyOf } from '../src/core/progress.ts';
+import { planOrder, rowStatus } from '../src/core/progress.ts';
 import { review } from '../src/review.ts';
 import { reload, useStore } from '../src/store.ts';
 import { ActionButton, Blank, IconButton, Note, Txt } from '../src/ui/kit.tsx';
@@ -23,6 +23,7 @@ export default function Plans() {
   const sides = useSides();
   const { plans, unreadable, blocked } = useStore();
   useReviewAtRest(review, () => !blocked && unreadable === 0);
+  const ordered = useMemo(() => planOrder(plans), [plans]);
   const renderItem = useCallback(({ item }: { item: Plan }) => <PlanRow plan={item} />, []);
   return (
     <View style={{ flex: 1, paddingTop: inset.top }}>
@@ -59,7 +60,7 @@ export default function Plans() {
             </View>
           ) : null}
           <FlashList
-            data={plans}
+            data={ordered}
             renderItem={renderItem}
             keyExtractor={(x) => x.id}
             contentContainerStyle={{ ...sides, paddingBottom: 16 }}
@@ -83,26 +84,21 @@ export default function Plans() {
 function PlanRow({ plan }: { plan: Plan }) {
   const p = usePalette();
   const stacked = useStacked();
-  const { size, blocks, tally } = useMemo(() => {
+  const { size, blocks, status } = useMemo(() => {
     const result = workOut(plan);
     const { width, height, across, down } = result.grid;
     return {
       size: areaText(width, height, plan.system),
       blocks: `${across} × ${down} blocks`,
-      tally: tallyOf(plan, result),
+      status: rowStatus(plan, result),
     };
   }, [plan]);
-  const done = tally.cut === tally.total;
-  const status = done
-    ? 'All cut'
-    : tally.cut === 0
-      ? 'Not cut yet'
-      : `${tally.cut} of ${tally.total} cut`;
+  const { text, next, done, share } = status;
   return (
     <Pressable
       onPress={() => router.push({ pathname: '/plan/[id]', params: { id: plan.id } })}
       accessibilityRole="button"
-      accessibilityLabel={`${plan.name}. ${size}, ${blocks}. ${status}`}
+      accessibilityLabel={`${plan.name}. ${size}, ${blocks}. ${text}${next === null ? '' : `. ${next}`}`}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -124,9 +120,14 @@ function PlanRow({ plan }: { plan: Plan }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Icon name={done ? 'done' : 'cut'} size={15} color={done ? p.done : p.soft} />
           <Txt size={15} tone={done ? 'done' : 'soft'}>
-            {status}
+            {text}
           </Txt>
         </View>
+        {next !== null && !stacked ? (
+          <Txt size={15} tone="soft" numberOfLines={1}>
+            {next}
+          </Txt>
+        ) : null}
         <View
           style={{
             height: 5,
@@ -138,7 +139,7 @@ function PlanRow({ plan }: { plan: Plan }) {
         >
           <View
             style={{
-              width: `${(100 * tally.cut) / tally.total}%`,
+              width: `${100 * share}%`,
               height: 5,
               backgroundColor: p.done,
             }}

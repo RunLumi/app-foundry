@@ -34,6 +34,16 @@ export async function allowNudges(): Promise<boolean> {
   }
 }
 
+/** True only when the phone's settings block notifications, so the app must not ask again. */
+export async function notificationsBlocked(): Promise<boolean> {
+  try {
+    const permission = await Notifications.getPermissionsAsync();
+    return !permission.granted && !permission.canAskAgain;
+  } catch {
+    return false;
+  }
+}
+
 let queue: Promise<void> = Promise.resolve();
 
 /**
