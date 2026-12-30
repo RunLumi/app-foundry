@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.patchyard",
   "version": "1.0.0",
   "build": "2",
-  "commit": null,
+  "commit": "9851b39b80be304dfbee13bc6f8afd966fdadd60",
   "stage": "built",
   "demand_validated": false,
-  "updated_at": "2026-12-25T21:20:00+07:00",
+  "updated_at": "2026-12-31T02:45:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": "6851716341",
-      "reason_code": "needs_owner",
-      "reason": "Not submitted. Build 1.0.0 (1) at Apple was made from branch commit d5ed0b78, which is not on origin/main (the pull request was squash-merged), and the store pictures were taken from later code, so it is not sent. The source is now set to build 2; no build 2 exists yet, so 'commit' is empty. Read on 2026-12-25 at 21:12 with the store tool's dry run (storekit submit, nothing sent) against origin/main 808d1060: every check passes for this app: listing text, pictures (iPhone and iPad), review contact and notes, content rights, free price, countries and age rating are at Apple. App Privacy was published on 2026-12-25 (Data Not Linked to You: Device ID and Product Interaction, Analytics, no tracking), as recorded in the work log; not read again in this run. Not checked: any simulator or device, a rival comparison, the pictures by this run.",
-      "next_action": "The owner (or a session allowed to merge) merges the pull request that sets build 2. Then: scripts/store/local-build.sh ios patchyard from that main commit with green CI, wait for Apple to process build 2, write the release record and run storekit submit --execute.",
-      "owner_action_required": true,
+      "reason_code": "gate_failed",
+      "reason": "Not submitted. Build 1.0.0 (2) from main 9851b39b is uploaded (2026-12-31) and carries the usage statistics configuration. App Privacy was extended and read back on 2026-12-31: Product Interaction, Device ID, Coarse Location, Analytics, not linked, no tracking. Two things are missing: QA.md still lists an open defect (holding a stepper redraws up to 1,500 views about 11 times a second, cost never measured), and the App Store banners are not chosen (four drafts, not refined for the safe area). CI on 9851b39b was cancelled by a newer push to main and started again at 02:30. Not checked: any simulator or device, a rival comparison.",
+      "next_action": "Measure or fix the stepper redraw (needs a phone), finish the two banners from the drafts in app-foundry-builds/patchyard/banners/src, then submit build 2 if CI on 9851b39b is green, or raise the build number.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-25T21:12:00+07:00"
+      "checked_at": "2026-12-31T02:45:00+07:00"
     },
     "google_play": {
       "status": "blocked",
