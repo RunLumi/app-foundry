@@ -65,10 +65,7 @@ test('the listing fits the store and claims nothing the app does not do', () => 
   assert.equal(config.apple.release.automaticRelease, true);
   const all = `${info.description} ${info.promoText}`;
   assert.doesNotMatch(all, /guarantee|never lose|\bbest\b|tax|legal|!/i);
-  // The first release is built without statistics (`statistics: false`): the listing says it sends nothing.
-  assert.match(config.apple.review.notes, /Usage statistics: none/);
-  assert.match(all, /sends us nothing/);
-  assert.doesNotMatch(all, /anonymous usage statistics/);
+  assert.match(all, /anonymous usage statistics/);
 });
 
 test('labels stay within three words and every message explains itself in one or two sentences', () => {
