@@ -1,7 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { dumpRawRows, loadAll, replaceAll } from '../data/repository';
-import { backupJson, makeBackup, MAX_BACKUP_CHARS, parseBackup, toCSV, type Backup } from '../domain/index.ts';
+import { backupJson, makeBackup, MAX_BACKUP_CHARS, parseBackup, quarterCSV, quarterEnd, quarterFileStem, toCSV, type Backup, type DateKey } from '../domain/index.ts';
 
 async function shareFile(name: string, mimeType: string, content: string, title: string, uti: string): Promise<void> {
   if (!(await Sharing.isAvailableAsync())) throw new Error('File sharing is not available on this device.');
@@ -22,6 +22,14 @@ export async function shareCSV(): Promise<number> {
   const all = await loadAll();
   await shareFile(`sololedger-entries-${stamp()}.csv`, 'text/csv', toCSV({ fiscalStartMonth: all.settings.fiscalStartMonth, categories: all.categories, entries: all.entries }), 'Export CSV', 'public.comma-separated-values-text');
   return all.entries.length;
+}
+
+/** User-initiated only: the entries of one quarter, for the owner's accountant. Returns how many entries the quarter holds. */
+export async function shareQuarterCSV(start: DateKey): Promise<number> {
+  const all = await loadAll();
+  const data = { fiscalStartMonth: all.settings.fiscalStartMonth, categories: all.categories, entries: all.entries };
+  await shareFile(`${quarterFileStem(start, data.fiscalStartMonth)}.csv`, 'text/csv', quarterCSV(data, start), 'Share CSV', 'public.comma-separated-values-text');
+  return all.entries.filter((e) => e.date >= start && e.date <= quarterEnd(start)).length;
 }
 
 export async function shareBackup(): Promise<void> {

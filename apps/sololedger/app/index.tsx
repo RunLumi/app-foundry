@@ -48,6 +48,7 @@ export default function Home() {
     <View style={[styles.fill, { backgroundColor: p.canvas, paddingTop: insets.top }]}>
       <View style={styles.titleRow}>
         <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{businessName || 'SoloLedger'}</Text>
+        <IconButton icon="search" label="Search" onPress={() => router.push('/search')} />
         <IconButton icon="calendar" label="Quarters" onPress={() => openQuarter(app.currentStart)} />
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>

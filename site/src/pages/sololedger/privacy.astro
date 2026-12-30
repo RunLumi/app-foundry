@@ -1,5 +1,4 @@
 ---
-import UsageStatistics from '../../components/ui/UsageStatistics.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { supportEmail } from '../../data/site';
 
@@ -14,7 +13,7 @@ export const prerender = true;
   <article class="page-width document-page">
     <p class="eyebrow">Privacy · SoloLedger</p>
     <h1>Your ledger stays on your phone.</h1>
-    <p class="updated-line">Effective 5 December 2026</p>
+    <p class="updated-line">Effective 30 December 2026</p>
 
     {!supportEmail && (
       <aside class="draft-notice" aria-label="Publication status">
@@ -51,7 +50,11 @@ export const prerender = true;
       <h2>Children</h2>
       <p>SoloLedger is not directed to children and does not knowingly collect information from them.</p>
 
-      <UsageStatistics appName="SoloLedger" />
+      <h2>Usage statistics</h2>
+      <p>
+        None. SoloLedger sends us nothing: no usage statistics, no crash reports, no advertising identifiers. We do not learn
+        that you use it. If a later version ever counts usage, this page and the store's privacy label will say so first.
+      </p>
 
       <h2>Contact</h2>
       {supportEmail ? <p>Questions: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>Contact details will be published before release.</p>}

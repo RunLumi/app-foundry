@@ -1,6 +1,6 @@
-import { TelemetryConsentToggle } from '@foundry/telemetry';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import { deleteAllData } from '../../data/repository';
-import type { Backup } from '../../domain/index.ts';
+import { type Backup, restoreSummary } from '../../domain/index.ts';
 import { pickBackup, restoreBackup, shareBackup, shareCSV } from '../../services/files';
 import { Body, Button, SectionLabel } from '../components';
 import { confirm } from '../confirm';
@@ -9,11 +9,13 @@ import { useLedgerTheme } from '../theme';
 
 type Run = (task: () => Promise<string | null>) => Promise<void>;
 
-const restoreMessage = (b: Backup): string => `This backup has ${plural(b.entries.length, 'entry', 'entries')} and ${plural(b.rates.length, 'rate', 'rates')}. Everything currently in SoloLedger will be replaced. Entry numbers already used are skipped, not reused. This cannot be undone.`;
+const restoreMessage = (b: Backup): string => `${restoreSummary(b)} Everything currently in SoloLedger will be replaced. Entry numbers already used are skipped, not reused. This cannot be undone.`;
 
 /** Export, backup, restore and delete-all. Restore asks once; delete-all asks twice. */
 export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; refresh: () => Promise<void> }) {
   const { p } = useLedgerTheme();
+  // A build without the statistics configuration sends nothing, so it must not claim that statistics are on.
+  const { available: statsAvailable } = useTelemetryConsent();
   const restore = () => void run(async () => {
     const backup = await pickBackup();
     if (!backup) return null;
@@ -34,7 +36,9 @@ export function DataSection({ run, busy, refresh }: { run: Run; busy: boolean; r
   return (
     <>
       <SectionLabel icon="offline">Your data</SectionLabel>
-      <Body muted>Entries stay on this device. Anonymous usage statistics are on until you turn them off here.</Body>
+      <Body muted>{statsAvailable
+        ? 'Entries stay on this device. Anonymous usage statistics are on until you turn them off here.'
+        : 'Entries stay on this device. Nothing is sent.'}</Body>
       <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
       <Button kind="quiet" icon="exportTable" label="Export CSV" accessibilityLabel="Export every entry as CSV" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareCSV(), 'entry', 'entries')}.`)} />

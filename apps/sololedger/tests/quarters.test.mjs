@@ -90,3 +90,24 @@ test('dates in a closed quarter are locked', () => {
   assert.throws(() => d.assertDateOpen('2026-09-30', 1, [closed]), /closed quarter/);
   assert.doesNotThrow(() => d.assertDateOpen('2026-10-01', 1, [closed]));
 });
+
+test('days left counts today and the last day of the quarter', () => {
+  assert.equal(d.daysLeftInQuarter('2026-10-01', '2026-12-31'), 1);
+  assert.equal(d.daysLeftInQuarter('2026-10-01', '2026-12-30'), 2);
+  assert.equal(d.daysLeftInQuarter('2026-10-01', '2026-10-01'), 92);
+});
+
+test('days left is null outside the quarter', () => {
+  assert.equal(d.daysLeftInQuarter('2026-10-01', '2026-09-30'), null);
+  assert.equal(d.daysLeftInQuarter('2026-10-01', '2027-01-01'), null);
+});
+
+test('days left handles a fiscal quarter and a leap year', () => {
+  assert.equal(d.daysLeftInQuarter('2027-01-01', '2027-02-28'), 32);
+  assert.equal(d.daysLeftInQuarter('2028-01-01', '2028-02-28'), 33);
+});
+
+test('days left text says last day only on the final day', () => {
+  assert.equal(d.daysLeftText(1), 'Last day');
+  assert.equal(d.daysLeftText(5), '5 days left');
+});

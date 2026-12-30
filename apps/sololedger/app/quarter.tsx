@@ -5,6 +5,7 @@ import { closeQuarterRecord } from '../src/data/repository';
 import {
   categoryTotals, isQuarterStart, KIND_LABELS, LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, quarterTotals, shiftQuarter, yearCells,
 } from '../src/domain/index.ts';
+import { shareQuarterCSV } from '../src/services/files';
 import { shareQuarterPdf } from '../src/services/report';
 import { useApp } from '../src/state/AppState';
 import { Banner, Body, Button, IconButton, Row, Screen, SectionLabel } from '../src/ui/components';
@@ -44,9 +45,13 @@ export default function QuarterScreen() {
     await shareQuarterPdf({ entries: records.entries, categories: records.categories, settings: records.settings, start, label: `${label} summary` });
     return null;
   });
+  const csv = () => void run(async () => {
+    const n = await shareQuarterCSV(start);
+    return `Shared ${plural(n, 'entry', 'entries')}.`;
+  });
 
   return (
-    <Screen footer={<QuarterActions status={status} ended={ended} busy={busy} onClose={close} onPdf={pdf} start={start} />}>
+    <Screen footer={<QuarterActions status={status} ended={ended} busy={busy} onClose={close} onPdf={pdf} onCsv={csv} start={start} />}>
       {message ? <Banner tone={message.tone} text={message.text} onDismiss={() => setMessage(null)} /> : null}
       <View style={styles.nav}>
         <IconButton icon="chevronLeft" label="Previous quarter" onPress={() => go(-1)} />
@@ -86,13 +91,14 @@ export default function QuarterScreen() {
   );
 }
 
-function QuarterActions({ status, ended, busy, onClose, onPdf, start }: {
-  status: 'open' | 'closed'; ended: boolean; busy: boolean; onClose: () => void; onPdf: () => void; start: string;
+function QuarterActions({ status, ended, busy, onClose, onPdf, onCsv, start }: {
+  status: 'open' | 'closed'; ended: boolean; busy: boolean; onClose: () => void; onPdf: () => void; onCsv: () => void; start: string;
 }) {
   if (status === 'closed') {
     return (
       <>
         <Button icon="share" label="Share PDF" accessibilityLabel="Share the quarter summary as a PDF" onPress={onPdf} disabled={busy} />
+        <Button kind="quiet" icon="exportTable" label="Share CSV" accessibilityLabel="Share this quarter's entries as CSV" onPress={onCsv} disabled={busy} />
         <Button kind="quiet" icon="undo" label="Reopen" accessibilityLabel="Reopen this quarter" onPress={() => router.push({ pathname: '/reopen-form', params: { start } })} disabled={busy} />
       </>
     );
@@ -101,6 +107,7 @@ function QuarterActions({ status, ended, busy, onClose, onPdf, start }: {
     <>
       {ended ? <Button icon="locked" label="Close quarter" accessibilityLabel="Close this quarter" onPress={onClose} disabled={busy} /> : null}
       <Button kind={ended ? 'quiet' : 'primary'} icon="share" label="Share PDF" accessibilityLabel="Share the quarter summary as a PDF" onPress={onPdf} disabled={busy} />
+      <Button kind="quiet" icon="exportTable" label="Share CSV" accessibilityLabel="Share this quarter's entries as CSV" onPress={onCsv} disabled={busy} />
     </>
   );
 }

@@ -1,4 +1,5 @@
-import { quarterStartFor } from './quarters.ts';
+import type { DateKey } from './dates.ts';
+import { quarterEnd, quarterLabel, quarterStartFor } from './quarters.ts';
 import { formatRatePercent, plainMinor } from './money.ts';
 import { formatEntryRef } from './entries.ts';
 import { amountsOf } from './tax.ts';
@@ -40,4 +41,17 @@ export function toCSV(d: CsvData): string {
   const refs = new Map(d.entries.map((e) => [e.id, e.number] as const));
   const rows = sortForTape(d.entries).map((e) => entryRow(e, names, refs, d.fiscalStartMonth));
   return [[...CSV_HEADER], ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+/** The entries of one quarter (start to end, both inclusive) as CSV. Voided entries stay in, marked, as in toCSV. */
+export function quarterCSV(d: CsvData, start: DateKey): string {
+  const end = quarterEnd(start);
+  const entries = d.entries.filter((e) => e.date >= start && e.date <= end);
+  return toCSV({ ...d, entries });
+}
+
+/** A file name stem such as "sololedger-q4-2026-2026-10-01": lowercase letters, digits and hyphens only. */
+export function quarterFileStem(start: DateKey, fiscalStartMonth: number): string {
+  const label = quarterLabel(start, fiscalStartMonth).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return `sololedger-${label}-${start}`;
 }

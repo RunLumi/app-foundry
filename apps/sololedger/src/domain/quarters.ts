@@ -93,3 +93,24 @@ export function reopenQuarter(start: DateKey, reason: string, ctx: QuarterContex
   if (quarterStatus(ctx.events, start) !== 'closed') throw new RangeError('That quarter is not closed');
   return { id, quarterStart: start, kind: 'reopened', on: ctx.today, reason: cleanText(reason, 'Reason', { required: true, max: 200 }) };
 }
+
+const MS_PER_DAY = 86_400_000;
+
+/** Whole days since 1970-01-01 for a date key, read in UTC so daylight saving never shifts the count. */
+function utcDayNumber(key: DateKey): number {
+  const [y, m, d] = assertDateKey(key).split('-').map(Number) as [number, number, number];
+  return Date.UTC(y, m - 1, d) / MS_PER_DAY;
+}
+
+/** Days left in the quarter that starts on `start`, counting `today` and the last day. Null when today is outside that quarter. */
+export function daysLeftInQuarter(start: DateKey, today: DateKey): number | null {
+  const end = quarterEnd(start);
+  assertDateKey(today);
+  if (today < start || today > end) return null;
+  return utcDayNumber(end) - utcDayNumber(today) + 1;
+}
+
+/** "Last day" on the final day, otherwise "5 days left". */
+export function daysLeftText(n: number): string {
+  return n === 1 ? 'Last day' : `${n} days left`;
+}
