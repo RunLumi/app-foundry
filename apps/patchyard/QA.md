@@ -59,7 +59,7 @@ Red first, on behaviour: 18 tests in `words` (1), `plan` (2), `progress` (5), `b
 
 ## Known gaps and shortcuts
 
-- If notifications are turned off in the phone's settings, the switches in the app still show on. Nothing is scheduled.
+- Fixed 2026-12-31: if notifications are turned off in the phone's settings while a reminder is on, Settings says so and offers "Open settings" (re-checked when the app comes back). Not seen on a screen with permission denied.
 - **Open defect:** holding a stepper redraws up to 1,500 views about 11 times a second. The cost was never measured, so the feedback budget in `DESIGN.md` may be missed.
 - Merging to `main` deploys the site pages through the `site-deploy` workflow, although the name is not cleared.
 - Binding, border and sashing are each cut from one fabric. There is one border, no wide backing fabric, no shrinkage and no print matching.
@@ -72,7 +72,12 @@ Red first, on behaviour: 18 tests in `words` (1), `plan` (2), `progress` (5), `b
 
 English only, as in Pricerung. The usage-statistics switch has translations in the shared package, but the app asks for English. Nothing else is translated: not the screens, reminders, store text or site pages. Layout uses start and end, but no right-to-left language was tried. **No native speaker reviewed anything**, and the English is an agent draft.
 
-## NOT CHECKED
+## Screen check, 2026-12-31 (app-improve run 20261231-0343)
+
+Release simulator build with `EXPO_PUBLIC_DEMO_SEED=1` (iPhone 17 Pro Max simulator, en): plans list, Porch quilt plan, Migration plan, editor (light) and Nursery star plan (dark) captured and looked at. Nothing was tapped.
+
+- Found: a hairline of sashing color across whole blocks at some block edges (Nursery star, iPhone). Cause: the quilt sat at a fractional offset on the mat, so the pixel-snapped block edges inside it were not on the pixel grid. Fixed by placing the quilt on whole pixels; checked again on a new build (see the run log).
+- Plans list: half-cut plans first, each row says the next cut.
 
 - [ ] Any screen, on any iPhone, iPad, Android phone, simulator or emulator
 - [ ] Layout, light and dark, landscape, large text, keyboard, back gestures

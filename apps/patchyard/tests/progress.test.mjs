@@ -6,7 +6,9 @@ import {
   keepTrueTicks,
   lastCut,
   nextCut,
+  planOrder,
   prepareSave,
+  rowStatus,
   tallyOf,
   toggleCut,
 } from '../src/core/progress.ts';
@@ -40,6 +42,42 @@ test('undo goes to the latest tick that is still a line of the list', () => {
   assert.equal(lastCut(workOut(p), [second, first]), first);
   // A restored plan can carry a tick from an older version of the list.
   assert.equal(lastCut(workOut(p), [second, 'old:line']), second);
+});
+
+test('a new plan says not cut yet and names the next cut', () => {
+  const s = rowStatus(plan());
+  assert.deepEqual([s.text, s.done, s.share], ['Not cut yet', false, 0]);
+  assert.ok(s.next.startsWith('Next: '));
+});
+
+test('after one line is ticked the row counts it', () => {
+  const p = plan();
+  const [first] = keys(p);
+  const s = rowStatus(toggleCut(p, first, 1).plan);
+  assert.deepEqual([s.text, s.done, s.share], ['1 of 3 cut', false, 1 / 3]);
+  assert.ok(s.next.startsWith('Next: '));
+});
+
+test('all lines ticked says all cut and has no next cut', () => {
+  const p = plan();
+  const s = rowStatus(cutAll(p, keys(p)));
+  assert.deepEqual([s.text, s.next, s.done, s.share], ['All cut', null, true, 1]);
+});
+
+test('the plan list puts work under way first and all-cut plans last, keeping the rest in order', () => {
+  const finished = cutAll({ ...plan(), id: 'finished' }, keys(plan()));
+  const untouched = { ...plan(), id: 'untouched' };
+  const started = toggleCut({ ...plan(), id: 'started' }, keys(plan())[0], 1).plan;
+  const another = { ...plan(), id: 'another' };
+  const input = [finished, untouched, started, another];
+  const before = [...input];
+  assert.deepEqual(
+    planOrder(input).map((p) => p.id),
+    ['started', 'untouched', 'another', 'finished'],
+  );
+  assert.notEqual(planOrder(input), input);
+  assert.deepEqual(input, before);
+  assert.equal(input[0].id, 'finished');
 });
 
 test('a line that is not in the list cannot be ticked', () => {

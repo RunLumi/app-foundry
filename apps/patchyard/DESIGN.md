@@ -14,7 +14,7 @@
 
 **Hierarchy / primary flow:**
 
-1. Plans: four blocks of the quilt lead each row, enough to see the pattern they make, then name, finished size and how much is cut.
+1. Plans: four blocks of the quilt lead each row, enough to see the pattern they make, then name, finished size, how much is cut and the next cut. Quilts with cutting under way come first, then untouched ones, then finished ones (2026-12-31).
 2. Plan: the mat with the quilt; blocks and finished size; what to buy per fabric; then one section per fabric with its strips. A bar fixed at the bottom always holds **the next cut** and one button, "Cut". Tapping it ticks that line and moves on.
 3. Editor: the drawing stays at the top while size, block, fabrics and edges are changed with chips and steppers. The block is edited by tapping its own cells.
 4. Settings.
@@ -68,7 +68,7 @@ Skeinlot (yarn stash) is the closest by audience. It is not on this branch, so i
 
 **Platform differences:** native stack with the system back gesture; system switch, alert, share sheet and file picker; SF Symbols and Material Symbols. The pickers for a cell and a fabric open in place under the thing they change, so no sheet covers the drawing.
 
-**Localization:** English only in 1.0, as in Pricerung. Layout uses start and end instead of left and right; the quilt and strip drawings keep one direction. RTL has not been seen running.
+**Localization:** screens in English only in 1.0, as in Pricerung. The App Store listing is in English plus 38 languages (model-written 2026-12-31, native review pending), each saying the screens are in English. Layout uses start and end instead of left and right; the quilt and strip drawings keep one direction. RTL has not been seen running.
 
 **Usability targets (not measured):** a throw quilt of two-fabric triangle blocks planned in under 60 seconds and at most 12 touches after the first launch; 5 of 5 quilters name the next cut correctly after a break.
 
@@ -76,7 +76,7 @@ Skeinlot (yarn stash) is the closest by audience. It is not on this branch, so i
 
 **Usage statistics and privacy:** `<TelemetryProvider>` wraps the root in `app/_layout.tsx`; the "Share anonymous usage statistics" switch is in Settings under "Your data", on by default. One coarse event, `feature_used`, with `plan_saved` or `list_shared`. Never names, sizes or fabrics. Privacy text follows `docs/TELEMETRY.md`.
 
-**Design-review evidence:** none. No screen has been seen running; see `QA.md`.
+**Design-review evidence:** first look at a Release simulator demo build on 2026-12-31 (five screens, light and dark, nothing tapped); see `QA.md`.
 
 ## Performance budgets
 
