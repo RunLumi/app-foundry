@@ -5,8 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTrack } from '@foundry/telemetry';
 import { change } from '../src/act.ts';
 import {
+  allBack,
   bump,
   EMPTY_SLIP,
+  heldTotal,
   lastDrop,
   lineOf,
   moved,
@@ -17,7 +19,7 @@ import {
   type Way,
 } from '../src/domain/door.ts';
 import { dayOf } from '../src/domain/days.ts';
-import { addStop, checkStop } from '../src/domain/ledger.ts';
+import { addStop, checkStop, holding } from '../src/domain/ledger.ts';
 import { MAX_NOTE, type StopInput } from '../src/domain/types.ts';
 import { count, crates } from '../src/domain/words.ts';
 import { thud, tick } from '../src/haptics.ts';
@@ -119,6 +121,8 @@ export default function DoorSlip() {
   const any = moved(slip) > 0;
   const drop = lastDrop(book, id);
   const dropped = drop === null ? 0 : Object.values(drop).reduce((a, n) => a + n, 0);
+  const held = holding(book, id);
+  const heldCount = heldTotal(held);
   const padType = pad === null ? undefined : book.types.find((t) => t.id === pad.typeId);
   return (
     <Sheet>
@@ -180,17 +184,38 @@ export default function DoorSlip() {
               />
             ) : null}
           </View>
-          {drop === null ? null : (
-            <View style={{ alignItems: 'flex-start', paddingBottom: 10 }}>
-              <PlainButton
-                label="Same as last"
-                icon="outbound"
-                spoken={`Set Out to the last delivery, ${crates(dropped)}`}
-                onPress={() => {
-                  tick();
-                  update((s) => sameAsLast(s, drop));
-                }}
-              />
+          {drop === null && heldCount === 0 ? null : (
+            <View
+              style={{
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                gap: 10,
+                alignItems: 'flex-start',
+                paddingBottom: 10,
+              }}
+            >
+              {drop === null ? null : (
+                <PlainButton
+                  label="Same as last"
+                  icon="outbound"
+                  spoken={`Set Out to the last delivery, ${crates(dropped)}`}
+                  onPress={() => {
+                    tick();
+                    update((s) => sameAsLast(s, drop));
+                  }}
+                />
+              )}
+              {heldCount === 0 ? null : (
+                <PlainButton
+                  label="All back"
+                  icon="inbound"
+                  spoken={`Set Back to everything this customer holds, ${crates(heldCount)}`}
+                  onPress={() => {
+                    tick();
+                    update((s) => allBack(s, held));
+                  }}
+                />
+              )}
             </View>
           )}
           {customer.retired ? (

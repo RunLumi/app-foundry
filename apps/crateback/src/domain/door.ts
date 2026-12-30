@@ -63,6 +63,18 @@ export function sameAsLast(slip: Slip, drop: Readonly<Record<string, number>>): 
   return [...ids].reduce((s, id) => setCount(s, id, 'out', drop[id] ?? 0), slip);
 }
 
+/** Sets Back to what the customer holds, type by type. Out, Lost, the note and the day are left alone. */
+export function allBack(slip: Slip, held: Readonly<Record<string, number>>): Slip {
+  return Object.entries(held)
+    .filter(([, n]) => n > 0)
+    .reduce((s, [typeId, n]) => setCount(s, typeId, 'back', n), slip);
+}
+
+/** How many crates the customer holds in all, counting only the types they hold some of. */
+export function heldTotal(held: Readonly<Record<string, number>>): number {
+  return Object.values(held).reduce((a, n) => (n > 0 ? a + n : a), 0);
+}
+
 export type SlipRow = {
   readonly type: CrateType;
   readonly held: number;
