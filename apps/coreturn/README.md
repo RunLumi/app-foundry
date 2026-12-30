@@ -3,8 +3,9 @@
 A free, offline board for mobile mechanics: which old parts still carry a core charge, how much money that is, which
 return window ends next, and which credit has not been seen.
 
-- **Status:** built in code, not released, not submitted. Never run on a simulator, an emulator or a device. Demand not
-  validated. See `BRIEF.md`, `DESIGN.md` and `QA.md`.
+- **Status:** first release 1.0.0 (1) being prepared (2026-12-31). Six screens seen on a simulator demo build, never run
+  on a device. Demand not validated. See `BRIEF.md`, `DESIGN.md` and `QA.md`.
+- **Statistics:** none in the first store build (made with `FOUNDRY_TELEMETRY=off`); it sends nothing.
 - **Identifier:** `app.runlumi.tiniapps.coreturn`. The name is a working name, not cleared.
 - **Exports:** statement per supplier as text, all cores as CSV, everything as a backup file.
 

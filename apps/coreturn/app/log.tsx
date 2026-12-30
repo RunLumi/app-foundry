@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Alert } from 'react-native';
+import { useRef, useState } from 'react';
+import { AccessibilityInfo, Alert, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useTrack } from '@foundry/telemetry';
 import { act, newId } from '../src/keep/act.ts';
@@ -9,12 +10,15 @@ import { plus, sayDay, type Day } from '../src/logic/day.ts';
 import { bareMoney, readMoney } from '../src/logic/money.ts';
 import { LONGEST, saveCore, saveSupplier, type Shop, type Supplier } from '../src/logic/shop.ts';
 import { partChoices, supplierChoices, windowEnd, windowLabel } from '../src/logic/tag.ts';
+import { oneAtATime } from '../src/logic/pace.ts';
+import { nextOnReceipt } from '../src/logic/receipt.ts';
 import { MONEY_WORDS } from '../src/logic/words.ts';
 import { useLeaving } from '../src/ui/leave.ts';
 import { DayEntry, Entry } from '../src/ui/Entry.tsx';
 import { Page, Part } from '../src/ui/Page.tsx';
 import { PickRow, PushButton } from '../src/ui/Press.tsx';
-import { useToday } from '../src/ui/style.ts';
+import { usePaint, useToday } from '../src/ui/style.ts';
+import { Txt } from '../src/ui/Txt.tsx';
 import { Gone } from '../src/views/Gone.tsx';
 import { WindowPick } from '../src/views/WindowPick.tsx';
 
@@ -43,9 +47,10 @@ export default function LogPage() {
   const { shop, prefs } = useBoard();
   const track = useTrack();
   const today = useToday();
-  const [id] = useState(() => known ?? newId());
+  const paint = usePaint();
+  const [id, setId] = useState(() => known ?? newId());
   const core = shop.cores.find((c) => c.id === known);
-  const [first] = useState<Form>(() => {
+  const [first, setFirst] = useState<Form>(() => {
     const suppliers = supplierChoices(shop);
     const supplier = shop.suppliers.find((s) => s.id === core?.supplierId);
     const bought = core?.bought ?? today;
@@ -70,7 +75,10 @@ export default function LogPage() {
   const set = (patch: Partial<Form>): void => setForm((before) => ({ ...before, ...patch }));
   const saveAndLeave = useLeaving(form !== first);
   const [everySupplier, setEverySupplier] = useState(false);
-  const [supplierKey] = useState(newId);
+  const [supplierKey, setSupplierKey] = useState(newId);
+  /** Tags saved from this receipt with Add next. */
+  const [added, setAdded] = useState(0);
+  const pace = useRef(oneAtATime(500)).current;
 
   const suppliers = supplierChoices(shop);
   const offered = suppliers.filter((s, i) => everySupplier || i < FEW || s.id === form.supplierId);
@@ -121,18 +129,53 @@ export default function LogPage() {
     return true;
   };
 
+  /** Saves this tag and stays, for the next core on the same receipt. */
+  const addNext = (): void => {
+    if (!pace(Date.now())) return;
+    const savedSupplierId = fresh ? supplier?.id : undefined;
+    if (!save()) return;
+    const next = nextOnReceipt(form, savedSupplierId);
+    const count = added + 1;
+    setFirst(next);
+    setForm(next);
+    setId(newId());
+    setSupplierKey(newId());
+    setAdded(count);
+    AccessibilityInfo.announceForAccessibility(
+      `Saved. ${count === 1 ? 'One tag' : `${count} tags`} from this receipt. Next part.`,
+    );
+  };
+
   return (
     <Page
       foot={
-        <PushButton
-          label="Save tag"
-          icon="tag"
-          look="hazard"
-          wide
-          onPress={() => saveAndLeave(save)}
-        />
+        <>
+          {core === undefined ? (
+            <PushButton
+              label="Add next"
+              icon="add"
+              spoken="Save this tag and log the next core on the same receipt"
+              onPress={addNext}
+            />
+          ) : null}
+          <PushButton
+            label="Save tag"
+            icon="tag"
+            look="hazard"
+            wide
+            onPress={() => saveAndLeave(() => (added > 0 && form === first) || save())}
+          />
+        </>
       }
     >
+      {added > 0 ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 }}>
+          <Icon name="done" size={22} color={paint.good} />
+          <Txt kind="strong" tone="good" style={{ flex: 1 }}>
+            {added === 1 ? 'One tag saved' : `${added} tags saved`} from this receipt
+          </Txt>
+        </View>
+      ) : null}
       <Part head="Supplier">
         <PickRow
           label="Supplier"

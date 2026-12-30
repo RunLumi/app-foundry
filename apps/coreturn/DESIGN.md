@@ -229,6 +229,10 @@ From the briefs and code of the other apps. Nobody has compared running builds.
 `<TelemetryProvider>` wraps the root in `app/_layout.tsx`. The switch stands in Settings under "Your data". One event,
 `feature_used`, with constant feature names, never a sum, a part or a counter. Privacy wording from `docs/TELEMETRY.md`.
 
+2026-12-31: the first store build is made with `FOUNDRY_TELEMETRY=off` (no telemetry configuration exists for local
+builds), so the switch is hidden and Settings says "Your tags stay on this phone. Nothing is sent." instead. Listing,
+privacy page and App Privacy (Data Not Collected) say the same. A build with statistics changes all of them first.
+
 ## Usability targets (none measured)
 
 Five mechanics, unaided: four of five log a core in under 15 seconds from the board at the second try; all five find what
