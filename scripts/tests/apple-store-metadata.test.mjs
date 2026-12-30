@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 const require = createRequire(import.meta.url);
-const { appleMetadata, USAGE_STATISTICS } = require('../apple-store-metadata.cjs');
+const { appleMetadata, NO_STATISTICS, USAGE_STATISTICS } = require('../apple-store-metadata.cjs');
 
 process.env.ASC_REVIEW_FIRST_NAME ??= 'Test';
 process.env.ASC_REVIEW_LAST_NAME ??= 'Reviewer';
@@ -120,4 +120,14 @@ test('review notes item 5 names the languages a multilingual build ships', () =>
   const notes = appleMetadata(app({ dir, free: true, purpose: 'Demo.', audience: 'everyone.' })).apple.review.notes;
   assert.match(notes, /^5\. .*follows the device language \(3 languages;/m);
   assert.doesNotMatch(notes, /English only/);
+});
+
+test('an app built without statistics says so instead of disclosing them', () => {
+  for (const overrides of [{ free: true }, { free: true, purpose: 'Demo.', audience: 'everyone.' }]) {
+    const notes = appleMetadata(app({ ...overrides, statistics: false })).apple.review.notes;
+    assert.ok(notes.includes(NO_STATISTICS), JSON.stringify(overrides));
+    assert.ok(!notes.includes(USAGE_STATISTICS), JSON.stringify(overrides));
+  }
+  assert.doesNotThrow(() => appleMetadata(app({ free: true, statistics: false, description: 'Nothing leaves your phone.' })));
+  assert.throws(() => appleMetadata(app({ free: true, description: 'Nothing leaves your phone.' })), /usage statistics/);
 });

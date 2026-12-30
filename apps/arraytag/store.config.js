@@ -9,6 +9,7 @@ module.exports = appleMetadata({
   slug: 'arraytag',
   name: 'Arraytag',
   free: true,
+  statistics: false,
   reminders: true,
   // The shared script does this for every app. It stands here so that it can be read back.
   automaticRelease: true,
@@ -37,7 +38,7 @@ module.exports = appleMetadata({
     'Arraytag records which solar module lies where. An installer draws the roof faces, then scans or types each serial number onto its place. Repeated serials, serials unlike their neighbors, empty places and strings with the wrong number of modules are listed. The map is handed over as a PDF or CSV, and a technician can later find a module by the last digits of its serial.',
   audience: 'residential solar installers and service technicians in small companies.',
   services:
-    'None. This build is made without usage statistics and sends nothing; Settings shows no statistics switch. No sign-in, no advertising, no payments, no AI. The camera image is read on the device to find a barcode; it is not stored or sent. Reminders are timed by the device: the question comes after a roof face is complete or a map was handed over, or when a reminder is switched on in Settings. After several finished maps on different days the system may show its rating prompt on the first screen.',
+    'None. No sign-in, no advertising, no payments, no AI. The camera image is read on the device to find a barcode; it is not stored or sent. Reminders are timed by the device: the question comes after a roof face is complete or a map was handed over, or when a reminder is switched on in Settings. After several finished maps on different days the system may show its rating prompt on the first screen.',
   regulated:
     'not applicable. Arraytag stores what is read from a label. It does not check whether a serial is genuine, and it makes no electrical, safety or warranty statement.',
   description:

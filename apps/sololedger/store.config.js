@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
+// The first release (1.0.0 build 3, 2026-12-30) is made with FOUNDRY_TELEMETRY=off, so it sends nothing and App
+// Privacy is "Data Not Collected". A build with statistics needs `statistics: false` removed and the label changed first.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 module.exports = appleMetadata({
@@ -9,6 +11,7 @@ module.exports = appleMetadata({
   "title": "SoloLedger: Income & Expenses",
   "subtitle": "Cash book with your tax rates",
   free: true,
+  statistics: false,
   purpose: "SoloLedger is a cash book kept on one phone by a sole trader or freelancer. The user adds each income and expense line with an amount, a category and one of the tax rates they typed themselves; the app works out net, tax and gross per line in whole cents, shows the current quarter's totals at the top, and lets the user close a quarter, void a line with a reason, share a quarter PDF and export a CSV. Entries are stored on the device.",
   audience: "sole traders and freelancers (tutors, cleaners, market sellers, small online shops) who keep their own income and expense records.",
   regulated: "not applicable. SoloLedger only does arithmetic on the amounts and rates the user types; it ships no tax rates, gives no tax or accounting advice, files nothing and sends nothing to any tax authority, and includes no third-party protected material.",
