@@ -12,6 +12,7 @@ export * from './keypad.ts';
 export * from './money.ts';
 export * from './quarters.ts';
 export * from './report.ts';
+export * from './search.ts';
 export * from './tax.ts';
 export * from './text.ts';
 export * from './totals.ts';

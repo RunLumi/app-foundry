@@ -1,4 +1,5 @@
 import { asRecord, list, num, readCategory, readEntry, readQuarterEvent, readRate, readSettings, str } from './read.ts';
+import { closedQuarterStarts } from './quarters.ts';
 import { makeCounters } from './validate.ts';
 import {
   MAX_CATEGORIES, MAX_RATES, type Category, type Counters, type Entry, type QuarterEvent, type Settings, type TaxRate,
@@ -123,4 +124,28 @@ export function parseBackup(text: string): Backup {
 /** Counters after a restore: never lower than the current ones, so issued numbers are skipped, not reused. */
 export function mergeCounters(current: Counters, backup: Counters): Counters {
   return { nextEntry: Math.max(current.nextEntry, backup.nextEntry) };
+}
+
+const pluralOf = (n: number, one: string, many: string): string => (n === 1 ? one : many);
+
+/** Plain-language summary of what a backup holds, for the restore confirmation. */
+export function restoreSummary(b: Backup): string {
+  const sentences: string[] = [];
+  const day = b.exportedAt.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}/.test(day)) sentences.push(`Saved on ${day}.`);
+
+  const rateCount = `${b.rates.length} ${pluralOf(b.rates.length, 'rate', 'rates')}`;
+  if (b.entries.length > 0) {
+    const dates = b.entries.map((e) => e.date);
+    const first = dates.reduce((m, d) => (d < m ? d : m));
+    const last = dates.reduce((m, d) => (d > m ? d : m));
+    const n = b.entries.length;
+    sentences.push(`${n} ${pluralOf(n, 'entry', 'entries')} from ${first} to ${last}, ${rateCount}.`);
+  } else {
+    sentences.push(`No entries, ${rateCount}.`);
+  }
+
+  const closed = closedQuarterStarts(b.quarterEvents).size;
+  if (closed > 0) sentences.push(`${closed} ${pluralOf(closed, 'quarter', 'quarters')} closed.`);
+  return sentences.join(' ');
 }

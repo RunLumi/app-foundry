@@ -49,10 +49,18 @@ nothing filed or synced.
    largest profit; the selected cell has a 2pt accent border and says "selected") under the status chip, and a "By
    category" list after the totals: net per category for active entries, income first, larger first, each row with the
    income or expense glyph and a spoken "Income, Sales" label. A deleted category shows as "Uncategorised".
+6c. Search (2026-12-30): a search button on the tape opens a field that finds entries by description, category name,
+   E-number (E-0042, e42, 42) or amount (as typed or the gross shown; 12.50 or 12,50), case- and accent-insensitive,
+   newest first, at most 200, void lines included and marked. The count is announced; blank and no-match states have
+   the search symbol.
+6d. Days left (2026-12-30): the pinned header says "Ends 31 Dec · 2 days left" ("Last day" on the end day) for the
+   current quarter, fiscal starts included, and VoiceOver reads it.
 7. Share: CSV (one row per line, all fields, formula-injection-safe, documented column order) and a PDF quarter
-   summary.
+   summary. Since 2026-12-30 the quarter screen also shares that quarter's entries as CSV (same columns, void lines
+   included; file named like sololedger-q4-2026-2026-10-01.csv).
 8. Settings: business name, currency, fiscal start month, rates, categories, JSON backup and restore (whole
-   collection validated; malformed or oversized rejected; no overwrite without confirmation), CSV export, delete all
+   collection validated; malformed or oversized rejected; no overwrite without confirmation; since 2026-12-30 the
+   confirmation names the backup's save date, first and last entry dates, rate count and closed quarters), CSV export, delete all
    data (confirmed twice), privacy and support links, scope note: "A record of your entries. Not tax or accounting
    advice. Nothing is filed."
 
