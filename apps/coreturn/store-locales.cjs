@@ -1,6 +1,6 @@
 // Translated App Store listings for Coreturn. Written natively (not word for word) on 2026-12-31 by a model and
 // checked against the English listing in store.config.js. Native-speaker review is still pending. The app screens are
-// in English, and every listing says so. This build has no usage statistics, so every listing says it sends nothing.
+// in English, and every listing says so. No listing may say that the app sends nothing: builds carry usage statistics.
 // Same limits as English: core charges entered by hand from the receipt, no core prices or supplier policies, no receipt
 // photos, barcode scanning, sync, invoices or bookkeeping; records live on one phone with a backup file and CSV; nudges
 // are off until the user says yes.
@@ -15,7 +15,7 @@ const englishDescription = text(
   'When a core is gone: window missed, core refused, part kept. Close it as lost with the reason. Closed cores are totalled by year and supplier: what came back, what came up short and what was lost.',
   'What it does not do: it does not know core prices or supplier policies. You enter the charge and the window from your receipt. No receipt photos, no barcode scanning, no sync between phones, no invoices, no bookkeeping.',
   'Your records stay on your phone and need no signal. Make a backup file, restore it on another phone, or take everything out as CSV.',
-  "Nudges are off until you say yes. Coreturn sends nothing: no account, no advertising, no statistics, and there is nothing to buy. The app's screens are in English.",
+  "Nudges are off until you say yes. No account and no advertising, and there is nothing to buy. The app sends anonymous usage statistics (app opens, session length and feature counts, never what you enter) to our own server; the switch is in Settings. The app's screens are in English.",
 );
 
 const english = {
@@ -92,7 +92,7 @@ module.exports = {
       'Wenn ein Pfand verloren ist: Frist verpasst, Altteil abgelehnt, Teil behalten. Mit Grund als verloren abschließen. Abgeschlossene Altteile werden pro Jahr und Lieferant summiert: erstattet, zu wenig erstattet, verloren.',
       'Was die App nicht kann: Sie kennt weder Pfandsätze noch Lieferantenbedingungen. Betrag und Frist tragen Sie von Ihrem Beleg ein. Keine Belegfotos, kein Barcode-Scan, keine Synchronisation zwischen Telefonen, keine Rechnungen, keine Buchhaltung.',
       'Ihre Daten bleiben auf dem Telefon und brauchen keinen Empfang. Sicherungsdatei anlegen, auf einem anderen Telefon wiederherstellen oder alles als CSV ausgeben.',
-      'Erinnerungen sind aus, bis Sie zustimmen. Coreturn sendet nichts: kein Konto, keine Werbung, keine Statistik, nichts zu kaufen. Die Bildschirme der App sind auf Englisch.',
+      'Erinnerungen sind aus, bis Sie zustimmen. Kein Konto, keine Werbung, nichts zu kaufen. Die App sendet anonyme Nutzungsstatistiken (App-Starts, Sitzungsdauer und Funktionszähler, nie Ihre Eingaben) an unseren eigenen Server; der Schalter ist in den Einstellungen. Die Bildschirme der App sind auf Englisch.',
     ),
   },
   'fr-FR': {
@@ -117,7 +117,7 @@ module.exports = {
       'Quand une consigne est perdue : délai dépassé, pièce refusée, pièce gardée. Clôturez-la comme perdue avec le motif. Les consignes closes sont totalisées par année et par fournisseur : récupéré, incomplet, perdu.',
       'Ce que l’application ne fait pas : elle ne connaît ni les montants de consigne ni les conditions des fournisseurs. Vous saisissez montant et délai d’après votre reçu. Pas de photos de reçus, pas de lecture de codes-barres, pas de synchronisation entre téléphones, pas de factures, pas de comptabilité.',
       'Vos données restent sur le téléphone, sans réseau. Créez un fichier de sauvegarde, restaurez-le sur un autre téléphone ou sortez tout en CSV.',
-      'Les rappels restent coupés tant que vous n’avez pas dit oui. Coreturn n’envoie rien : pas de compte, pas de publicité, pas de statistiques, rien à acheter. Les écrans de l’application sont en anglais.',
+      'Les rappels restent coupés tant que vous n’avez pas dit oui. Pas de compte, pas de publicité, rien à acheter. L’application envoie des statistiques d’utilisation anonymes (ouvertures, durée des sessions et nombre d’usages des fonctions, jamais ce que vous saisissez) à notre propre serveur ; l’interrupteur est dans les réglages. Les écrans de l’application sont en anglais.',
     ),
   },
   'fr-CA': {
@@ -143,7 +143,7 @@ module.exports = {
       'Quand une consigne est perdue : délai manqué, pièce refusée, pièce gardée. Fermez-la comme perdue avec la raison. Les consignes fermées sont additionnées par année et par fournisseur : récupéré, incomplet, perdu.',
       'Ce que l’application ne fait pas : elle ne connaît ni les montants de consigne ni les politiques des fournisseurs. Vous saisissez le montant et le délai d’après votre reçu. Aucune photo de reçu, aucune lecture de code à barres, aucune synchronisation entre téléphones, aucune facture, aucune tenue de livres.',
       'Vos données restent sur le téléphone, sans signal requis. Faites un fichier de sauvegarde, restaurez-le sur un autre téléphone ou exportez tout en CSV.',
-      'Les rappels sont désactivés tant que vous n’avez pas dit oui. Coreturn n’envoie rien : aucun compte, aucune publicité, aucune statistique, rien à acheter. Les écrans de l’application sont en anglais.',
+      'Les rappels sont désactivés tant que vous n’avez pas dit oui. Aucun compte, aucune publicité, rien à acheter. L’application envoie des statistiques d’utilisation anonymes (ouvertures, durée des séances et nombre d’utilisations des fonctions, jamais ce que vous saisissez) à notre propre serveur; l’interrupteur se trouve dans les réglages. Les écrans de l’application sont en anglais.',
     ),
   },
   'es-ES': {
@@ -168,7 +168,7 @@ module.exports = {
       'Cuando un casco se pierde: plazo vencido, casco rechazado, pieza retenida. Ciérralo como perdido con el motivo. Los cascos cerrados se suman por año y proveedor: recuperado, incompleto y perdido.',
       'Lo que no hace: no conoce importes de casco ni condiciones de los proveedores. Tú anotas importe y plazo según tu recibo. Sin fotos de recibos, sin lectura de códigos de barras, sin sincronización entre teléfonos, sin facturas ni contabilidad.',
       'Tus datos se quedan en el teléfono y no necesitan cobertura. Crea una copia de seguridad, restáurala en otro teléfono o sácalo todo en CSV.',
-      'Los avisos están apagados hasta que digas que sí. Coreturn no envía nada: sin cuenta, sin publicidad, sin estadísticas y sin nada que comprar. Las pantallas de la app están en inglés.',
+      'Los avisos están apagados hasta que digas que sí. Sin cuenta, sin publicidad y sin nada que comprar. La app envía estadísticas de uso anónimas (aperturas, duración de las sesiones y recuento de funciones, nunca lo que escribes) a nuestro propio servidor; el interruptor está en Ajustes. Las pantallas de la app están en inglés.',
     ),
   },
   'es-MX': {
@@ -193,7 +193,7 @@ module.exports = {
       'Cuando un casco se pierde: plazo vencido, casco rechazado, pieza que se quedó. Ciérrelo como perdido con el motivo. Los cascos cerrados se suman por año y proveedor: recuperado, incompleto y perdido.',
       'Lo que no hace: no conoce montos de casco ni políticas de proveedores. Usted anota el monto y el plazo según su recibo. Sin fotos de recibos, sin lector de códigos de barras, sin sincronización entre teléfonos, sin facturas ni contabilidad.',
       'Sus datos se quedan en el teléfono y no necesitan señal. Haga un archivo de respaldo, restáurelo en otro teléfono o saque todo en CSV.',
-      'Los avisos están apagados hasta que usted diga que sí. Coreturn no envía nada: sin cuenta, sin publicidad, sin estadísticas y sin nada que comprar. Las pantallas de la app están en inglés.',
+      'Los avisos están apagados hasta que usted diga que sí. Sin cuenta, sin publicidad y sin nada que comprar. La app envía estadísticas de uso anónimas (aperturas, duración de las sesiones y conteo de funciones, nunca lo que usted escribe) a nuestro propio servidor; el interruptor está en Ajustes. Las pantallas de la app están en inglés.',
     ),
   },
   'pt-BR': {
@@ -218,7 +218,7 @@ module.exports = {
       'Quando um casco se perde: prazo perdido, casco recusado, peça retida. Encerre como perdido, com o motivo. Os cascos encerrados são somados por ano e fornecedor: recebido, a menor e perdido.',
       'O que ele não faz: não conhece valores de casco nem regras de fornecedores. Você digita o valor e o prazo conforme o recibo. Sem fotos de recibos, sem leitura de código de barras, sem sincronização entre celulares, sem notas fiscais e sem contabilidade.',
       'Seus registros ficam no celular e dispensam sinal. Faça um arquivo de backup, restaure em outro celular ou exporte tudo em CSV.',
-      'Os lembretes ficam desligados até você aceitar. O Coreturn não envia nada: sem conta, sem publicidade, sem estatísticas e nada para comprar. As telas do app são em inglês.',
+      'Os lembretes ficam desligados até você aceitar. Sem conta, sem publicidade e nada para comprar. O app envia estatísticas de uso anônimas (aberturas, duração das sessões e contagem de recursos, nunca o que você digita) ao nosso próprio servidor; a chave fica em Ajustes. As telas do app são em inglês.',
     ),
   },
   'pt-PT': {
@@ -243,7 +243,7 @@ module.exports = {
       'Quando um casco se perde: prazo falhado, casco recusado, peça retida. Feche-o como perdido, com o motivo. Os cascos fechados são somados por ano e fornecedor: recuperado, incompleto e perdido.',
       'O que não faz: não conhece valores de casco nem condições de fornecedores. Introduz o valor e o prazo a partir do recibo. Sem fotografias de recibos, sem leitura de códigos de barras, sem sincronização entre telemóveis, sem faturas nem contabilidade.',
       'Os registos ficam no telemóvel e não precisam de rede. Crie uma cópia de segurança, reponha-a noutro telemóvel ou exporte tudo em CSV.',
-      'Os lembretes ficam desligados até dizer que sim. O Coreturn não envia nada: sem conta, sem publicidade, sem estatísticas e nada para comprar. Os ecrãs da aplicação estão em inglês.',
+      'Os lembretes ficam desligados até dizer que sim. Sem conta, sem publicidade e nada para comprar. A aplicação envia estatísticas de utilização anónimas (aberturas, duração das sessões e contagem de funções, nunca o que introduz) para o nosso próprio servidor; o interruptor está nas Definições. Os ecrãs da aplicação estão em inglês.',
     ),
   },
   it: {
@@ -268,7 +268,7 @@ module.exports = {
       'Quando una cauzione è persa: termine scaduto, carcassa rifiutata, pezzo trattenuto. Chiudila come persa, con il motivo. Le pratiche chiuse sono sommate per anno e fornitore: recuperato, incompleto e perso.',
       'Cosa non fa: non conosce importi di cauzione né condizioni dei fornitori. Importo e termine li inserisci tu dalla ricevuta. Niente foto di ricevute, niente lettura di codici a barre, niente sincronizzazione tra telefoni, niente fatture né contabilità.',
       'I dati restano sul telefono e non serve segnale. Crea un file di backup, ripristinalo su un altro telefono o esporta tutto in CSV.',
-      'I promemoria sono spenti finché non dici sì. Coreturn non invia nulla: nessun account, nessuna pubblicità, nessuna statistica, niente da comprare. Le schermate dell’app sono in inglese.',
+      'I promemoria sono spenti finché non dici sì. Nessun account, nessuna pubblicità, niente da comprare. L’app invia statistiche d’uso anonime (aperture, durata delle sessioni e conteggio delle funzioni, mai ciò che inserisci) al nostro server; l’interruttore è nelle Impostazioni. Le schermate dell’app sono in inglese.',
     ),
   },
   'nl-NL': {
@@ -294,7 +294,7 @@ module.exports = {
       'Als statiegeld verloren is: termijn gemist, deel geweigerd, onderdeel gehouden. Sluit het als verloren, met de reden. Gesloten delen worden per jaar en leverancier opgeteld: terugontvangen, te weinig en verloren.',
       'Wat de app niet doet: hij kent geen statiegeldbedragen of leveranciersvoorwaarden. Bedrag en termijn neem je over van je bon. Geen foto’s van bonnen, geen barcodes scannen, geen synchronisatie tussen telefoons, geen facturen, geen boekhouding.',
       'Je gegevens blijven op je telefoon en vragen geen bereik. Maak een back-upbestand, zet het terug op een andere telefoon of exporteer alles als CSV.',
-      'Herinneringen staan uit tot je ja zegt. Coreturn verstuurt niets: geen account, geen advertenties, geen statistieken, niets te koop. De schermen van de app zijn in het Engels.',
+      'Herinneringen staan uit tot je ja zegt. Geen account, geen advertenties, niets te koop. De app stuurt anonieme gebruiksstatistieken (keren openen, sessieduur en tellingen per functie, nooit wat je invoert) naar onze eigen server; de schakelaar staat in Instellingen. De schermen van de app zijn in het Engels.',
     ),
   },
   sv: {
@@ -319,7 +319,7 @@ module.exports = {
       'När en stomme är förlorad: fristen missad, stommen nekad, delen behållen. Avsluta som förlorad med orsak. Avslutade stommar summeras per år och leverantör: återfått, för lite och förlorat.',
       'Vad appen inte gör: den känner inte till stomavgifter eller leverantörers villkor. Belopp och frist skriver du in från kvittot. Inga kvittofoton, ingen streckkodsläsning, ingen synk mellan telefoner, inga fakturor, ingen bokföring.',
       'Dina uppgifter stannar i telefonen och kräver ingen täckning. Gör en säkerhetskopia, återställ den på en annan telefon eller ta ut allt som CSV.',
-      'Påminnelser är av tills du säger ja. Coreturn skickar ingenting: inget konto, ingen reklam, ingen statistik, inget att köpa. Appens skärmar är på engelska.',
+      'Påminnelser är av tills du säger ja. Inget konto, ingen reklam, inget att köpa. Appen skickar anonym användningsstatistik (appstarter, sessionslängd och antal funktionsanvändningar, aldrig det du skriver in) till vår egen server; reglaget finns i Inställningar. Appens skärmar är på engelska.',
     ),
   },
   da: {
@@ -344,7 +344,7 @@ module.exports = {
       'Når panten er tabt: fristen overskredet, delen afvist, delen beholdt. Luk den som tabt med en årsag. Lukkede sager summeres pr. år og leverandør: fået tilbage, for lidt og tabt.',
       'Det kan appen ikke: den kender ikke pantbeløb eller leverandørers vilkår. Du indtaster beløb og frist fra din bon. Ingen fotos af boner, ingen stregkodescanning, ingen synkronisering mellem telefoner, ingen fakturaer, intet regnskab.',
       'Dine data bliver på telefonen og kræver ikke dækning. Lav en sikkerhedskopi, gendan den på en anden telefon, eller træk det hele ud som CSV.',
-      'Påmindelser er slået fra, til du siger ja. Coreturn sender intet: ingen konto, ingen reklamer, ingen statistik, intet at købe. Appens skærme er på engelsk.',
+      'Påmindelser er slået fra, til du siger ja. Ingen konto, ingen reklamer, intet at købe. Appen sender anonym brugsstatistik (appåbninger, sessionslængde og antal brug af funktioner, aldrig det du skriver) til vores egen server; kontakten findes i Indstillinger. Appens skærme er på engelsk.',
     ),
   },
   no: {
@@ -369,7 +369,7 @@ module.exports = {
       'Når panten er tapt: fristen er gått, delen avvist eller beholdt. Lukk den som tapt med grunn. Lukkede deler summeres per år og leverandør: fått igjen, for lite og tapt.',
       'Det appen ikke gjør: den kjenner ikke pantesatser eller leverandørenes vilkår. Du skriver inn beløp og frist fra kvitteringen. Ingen kvitteringsbilder, ingen strekkodeskanning, ingen synk mellom telefoner, ingen fakturaer, ikke regnskap.',
       'Opplysningene blir på telefonen og krever ikke dekning. Lag en sikkerhetskopi, gjenopprett den på en annen telefon, eller hent ut alt som CSV.',
-      'Påminnelser er av til du sier ja. Coreturn sender ingenting: ingen konto, ingen reklame, ingen statistikk, ingenting å kjøpe. Skjermene i appen er på engelsk.',
+      'Påminnelser er av til du sier ja. Ingen konto, ingen reklame, ingenting å kjøpe. Appen sender anonym bruksstatistikk (appåpninger, øktlengde og antall funksjonsbruk, aldri det du skriver inn) til vår egen server; bryteren ligger i Innstillinger. Skjermene i appen er på engelsk.',
     ),
   },
   fi: {
@@ -394,7 +394,7 @@ module.exports = {
       'Kun pantti on menetetty: määräaika ohi, runko hylätty tai osa pidetty. Sulje se menetettynä ja kirjaa syy. Suljetut rungot lasketaan yhteen vuosittain ja toimittajittain: saatu takaisin, vajaaksi jäänyt ja menetetty.',
       'Mitä sovellus ei tee: se ei tunne panttihintoja eikä toimittajien ehtoja. Kirjaat summan ja määräajan kuitista. Ei kuittikuvia, ei viivakoodinlukua, ei synkronointia puhelinten välillä, ei laskuja eikä kirjanpitoa.',
       'Tiedot pysyvät puhelimessa eivätkä tarvitse kenttää. Tee varmuuskopiotiedosto, palauta se toiseen puhelimeen tai vie kaikki CSV-tiedostona.',
-      'Muistutukset ovat pois, kunnes sanot kyllä. Coreturn ei lähetä mitään: ei tiliä, ei mainoksia, ei tilastoja, ei mitään ostettavaa. Sovelluksen näkymät ovat englanninkielisiä.',
+      'Muistutukset ovat pois, kunnes sanot kyllä. Ei tiliä, ei mainoksia, ei mitään ostettavaa. Sovellus lähettää nimettömiä käyttötilastoja (avauskerrat, istunnon kesto ja toimintojen käyttömäärät, ei koskaan syöttämiäsi tietoja) omalle palvelimellemme; kytkin on Asetuksissa. Sovelluksen näkymät ovat englanninkielisiä.',
     ),
   },
   pl: {
@@ -419,7 +419,7 @@ module.exports = {
       'Gdy kaucja przepada: minął termin, rdzeń odrzucono albo część została. Zamknij pozycję jako straconą z powodem. Zamknięte rdzenie są sumowane według roku i dostawcy: odzyskane, niedopłacone i stracone.',
       'Czego aplikacja nie robi: nie zna stawek kaucji ani zasad dostawców. Kwotę i termin wpisujesz z paragonu. Bez zdjęć paragonów, skanowania kodów, synchronizacji między telefonami, faktur i księgowości.',
       'Dane zostają w telefonie i nie wymagają zasięgu. Zrób plik kopii zapasowej, przywróć go na innym telefonie albo wyeksportuj wszystko do CSV.',
-      'Przypomnienia są wyłączone, dopóki się nie zgodzisz. Coreturn niczego nie wysyła: bez konta, reklam i statystyk, nic do kupienia. Ekrany aplikacji są po angielsku.',
+      'Przypomnienia są wyłączone, dopóki się nie zgodzisz. Bez konta i reklam, nic do kupienia. Aplikacja wysyła anonimowe statystyki użycia (uruchomienia, długość sesji i liczniki funkcji, nigdy to, co wpisujesz) na nasz własny serwer; przełącznik jest w Ustawieniach. Ekrany aplikacji są po angielsku.',
     ),
   },
   cs: {
@@ -444,7 +444,7 @@ module.exports = {
       'Když je záloha pryč: zmeškaná lhůta, odmítnutý díl, díl ponechaný. Uzavřete ji jako ztracenou s důvodem. Uzavřené díly se sčítají po letech a dodavatelích: vráceno, vráceno méně a ztraceno.',
       'Co aplikace nedělá: nezná výše záloh ani podmínky dodavatelů. Částku a lhůtu zadáte z dokladu. Žádné fotky dokladů, čtení čárových kódů, synchronizace mezi telefony, faktury ani účetnictví.',
       'Údaje zůstávají v telefonu a nepotřebují signál. Vytvořte záložní soubor, obnovte ho na jiném telefonu nebo vše vyveďte do CSV.',
-      'Upozornění jsou vypnutá, dokud neřeknete ano. Coreturn nic neodesílá: žádný účet, reklama ani statistiky, nic ke koupi. Obrazovky aplikace jsou v angličtině.',
+      'Upozornění jsou vypnutá, dokud neřeknete ano. Žádný účet ani reklama, nic ke koupi. Aplikace odesílá anonymní statistiky používání (spuštění, délku relací a počty použití funkcí, nikdy to, co zadáte) na náš vlastní server; přepínač je v Nastavení. Obrazovky aplikace jsou v angličtině.',
     ),
   },
   sk: {
@@ -469,7 +469,7 @@ module.exports = {
       'Keď je záloha preč: zmeškaná lehota, odmietnutý diel, ponechaný diel. Uzavrite ju ako stratenú s dôvodom. Uzavreté diely sa sčítavajú podľa rokov a dodávateľov: vrátené, vrátené menej a stratené.',
       'Čo aplikácia nerobí: nepozná výšky záloh ani podmienky dodávateľov. Sumu a lehotu zadáte z dokladu. Žiadne fotky dokladov, čítanie čiarových kódov, synchronizácia medzi telefónmi, faktúry ani účtovníctvo.',
       'Údaje ostávajú v telefóne a nepotrebujú signál. Vytvorte záložný súbor, obnovte ho na inom telefóne alebo všetko vyexportujte do CSV.',
-      'Upozornenia sú vypnuté, kým nepoviete áno. Coreturn nič neodosiela: žiadny účet, reklama ani štatistiky, nič na kúpu. Obrazovky aplikácie sú v angličtine.',
+      'Upozornenia sú vypnuté, kým nepoviete áno. Žiadny účet ani reklama, nič na kúpu. Aplikácia odosiela anonymné štatistiky používania (spustenia, dĺžku relácií a počty použití funkcií, nikdy to, čo zadáte) na náš vlastný server; prepínač je v Nastaveniach. Obrazovky aplikácie sú v angličtine.',
     ),
   },
   hu: {
@@ -494,7 +494,7 @@ module.exports = {
       'Ha a betétdíj elveszett: lejárt határidő, visszautasított darab, megtartott alkatrész. Zárd le elveszettként, indokkal. A lezártak évenként és beszállítónként összesítve: visszakapott, hiányos és elveszett.',
       'Amit nem tud: nem ismeri a betétdíjakat és a beszállítók feltételeit. Az összeget és a határidőt a bizonylatról írod be. Nincs bizonylatfotó, vonalkód-beolvasás, telefonok közti szinkron, számla és könyvelés.',
       'Adataid a telefonon maradnak, térerő sem kell. Készíts biztonsági mentést, állítsd vissza másik telefonon, vagy exportálj mindent CSV-be.',
-      'Az emlékeztetők ki vannak kapcsolva, amíg igent nem mondasz. A Coreturn semmit sem küld: nincs fiók, reklám, statisztika, és nincs megvenni való. Az alkalmazás képernyői angol nyelvűek.',
+      'Az emlékeztetők ki vannak kapcsolva, amíg igent nem mondasz. Nincs fiók, nincs reklám, és nincs megvenni való. Az alkalmazás névtelen használati statisztikát (megnyitások, munkamenetek hossza és funkcióhasználati számok, soha nem a beírt adatok) küld a saját szerverünkre; a kapcsoló a Beállításokban van. Az alkalmazás képernyői angol nyelvűek.',
     ),
   },
   ro: {
@@ -519,7 +519,7 @@ module.exports = {
       'Când garanția s-a pierdut: termen ratat, piesă refuzată sau păstrată. Închide-o ca pierdută, cu motivul. Cele închise sunt totalizate pe an și furnizor: recuperat, incomplet și pierdut.',
       'Ce nu face: nu știe valorile garanțiilor și nici condițiile furnizorilor. Introduci suma și termenul de pe bon. Fără fotografii de bonuri, scanare de coduri de bare, sincronizare între telefoane, facturi sau contabilitate.',
       'Datele rămân pe telefon și nu au nevoie de semnal. Fă un fișier de rezervă, restaurează-l pe alt telefon sau exportă totul în CSV.',
-      'Notificările sunt oprite până spui da. Coreturn nu trimite nimic: fără cont, reclame sau statistici, nimic de cumpărat. Ecranele aplicației sunt în engleză.',
+      'Notificările sunt oprite până spui da. Fără cont, fără reclame, nimic de cumpărat. Aplicația trimite statistici anonime de utilizare (deschideri, durata sesiunilor și numărul de folosiri ale funcțiilor, niciodată ce introduceți) către serverul nostru; comutatorul este în Setări. Ecranele aplicației sunt în engleză.',
     ),
   },
   hr: {
@@ -544,7 +544,7 @@ module.exports = {
       'Kad je polog izgubljen: propušten rok, odbijen ili zadržan dio. Zaključite ga kao izgubljen uz razlog. Zaključeni se zbrajaju po godini i dobavljaču: vraćeno, premalo i izgubljeno.',
       'Što ne radi: ne zna iznose pologa ni uvjete dobavljača. Iznos i rok upisujete s računa. Nema fotografija računa, skeniranja barkodova, sinkronizacije među telefonima, faktura ni knjigovodstva.',
       'Podaci ostaju na telefonu i ne trebaju signal. Napravite sigurnosnu kopiju, vratite je na drugi telefon ili sve izvezite u CSV.',
-      'Podsjetnici su isključeni dok ne kažete da. Coreturn ne šalje ništa: bez računa za prijavu, oglasa i statistike, ništa za kupiti. Zasloni aplikacije su na engleskom.',
+      'Podsjetnici su isključeni dok ne kažete da. Bez računa za prijavu i oglasa, ništa za kupiti. Aplikacija šalje anonimne statistike korištenja (otvaranja, trajanje sesija i broj korištenja značajki, nikad ono što upisujete) na naš vlastiti poslužitelj; prekidač je u Postavkama. Zasloni aplikacije su na engleskom.',
     ),
   },
   ca: {
@@ -569,7 +569,7 @@ module.exports = {
       'Quan un casc es perd: termini vençut, casc rebutjat, peça retinguda. Tanca’l com a perdut amb el motiu. Els cascos tancats se sumen per any i proveïdor: recuperat, incomplet i perdut.',
       'El que no fa: no coneix imports de casc ni condicions de proveïdors. Tu anotes l’import i el termini segons el rebut. Sense fotos de rebuts, sense lectura de codis de barres, sense sincronització entre telèfons, sense factures ni comptabilitat.',
       'Les dades es queden al telèfon i no cal cobertura. Fes una còpia de seguretat, restaura-la en un altre telèfon o treu-ho tot en CSV.',
-      'Els avisos estan desactivats fins que dius que sí. Coreturn no envia res: sense compte, sense publicitat, sense estadístiques i res per comprar. Les pantalles de l’app són en anglès.',
+      'Els avisos estan desactivats fins que dius que sí. Sense compte, sense publicitat i res per comprar. L’app envia estadístiques d’ús anònimes (obertures, durada de les sessions i recompte de funcions, mai el que escrius) al nostre propi servidor; l’interruptor és a la configuració. Les pantalles de l’app són en anglès.',
     ),
   },
   el: {
@@ -586,7 +586,7 @@ module.exports = {
       'Όταν η εγγύηση χαθεί: έληξε η προθεσμία, απορρίφθηκε ή κρατήθηκε το εξάρτημα. Κλείστε τη ως χαμένη με αιτία. Τα κλειστά αθροίζονται ανά έτος και προμηθευτή: επιστράφηκαν, ελλιπή, χαμένα.',
       'Τι δεν κάνει: δεν γνωρίζει ποσά εγγύησης ούτε όρους προμηθευτών. Καταχωρίζετε ποσό και προθεσμία από την απόδειξη. Χωρίς φωτογραφίες αποδείξεων, σάρωση barcode, συγχρονισμό τηλεφώνων, τιμολόγια ή λογιστική.',
       'Τα στοιχεία μένουν στο τηλέφωνο και δεν χρειάζονται σήμα. Φτιάξτε αρχείο αντιγράφου, επαναφέρετέ το σε άλλο τηλέφωνο ή εξαγάγετε τα πάντα σε CSV.',
-      'Οι υπενθυμίσεις είναι κλειστές ώσπου να πείτε ναι. Το Coreturn δεν στέλνει τίποτα: χωρίς λογαριασμό, διαφημίσεις ή στατιστικά, τίποτα προς αγορά. Οι οθόνες της εφαρμογής είναι στα αγγλικά.',
+      'Οι υπενθυμίσεις είναι κλειστές ώσπου να πείτε ναι. Χωρίς λογαριασμό ή διαφημίσεις, τίποτα προς αγορά. Η εφαρμογή στέλνει ανώνυμα στατιστικά χρήσης (ανοίγματα, διάρκεια συνεδριών και πλήθος χρήσεων λειτουργιών, ποτέ όσα καταχωρίζετε) στον δικό μας διακομιστή· ο διακόπτης είναι στις Ρυθμίσεις. Οι οθόνες της εφαρμογής είναι στα αγγλικά.',
     ),
   },
   ru: {
@@ -603,7 +603,7 @@ module.exports = {
       'Когда залог потерян: срок пропущен, деталь не приняли или оставили себе. Закройте как потерю с причиной. Закрытые позиции суммируются по годам и поставщикам: возвращено, недополучено, потеряно.',
       'Чего приложение не делает: не знает размеров залога и условий поставщиков. Сумму и срок вы вносите по чеку. Нет фото чеков, сканирования штрихкодов, синхронизации между телефонами, счетов и бухгалтерии.',
       'Записи остаются в телефоне, связь не нужна. Сделайте файл резервной копии, восстановите на другом телефоне или выгрузите всё в CSV.',
-      'Напоминания выключены, пока вы не согласитесь. Coreturn ничего не отправляет: ни аккаунта, ни рекламы, ни статистики, и покупать нечего. Экраны приложения на английском.',
+      'Напоминания выключены, пока вы не согласитесь. Ни аккаунта, ни рекламы, и покупать нечего. Приложение отправляет анонимную статистику использования (запуски, длительность сеансов и счётчики функций, но не то, что вы вводите) на наш собственный сервер; переключатель — в настройках. Экраны приложения на английском.',
     ),
   },
   uk: {
@@ -620,7 +620,7 @@ module.exports = {
       'Коли заставу втрачено: строк пропущено, деталь не прийняли чи залишили. Закрийте як втрату з причиною. Закриті позиції підсумовуються за роками й постачальниками: повернуто, недоотримано, втрачено.',
       'Чого застосунок не робить: не знає розмірів застав і умов постачальників. Суму й строк ви вносите з чека. Немає фото чеків, сканування штрихкодів, синхронізації між телефонами, рахунків і бухгалтерії.',
       'Записи лишаються в телефоні, зв’язок не потрібен. Зробіть файл резервної копії, відновіть на іншому телефоні або вивантажте все в CSV.',
-      'Нагадування вимкнені, доки ви не погодитеся. Coreturn нічого не надсилає: ні облікового запису, ні реклами, ні статистики, і купувати нічого. Екрани застосунку англійською.',
+      'Нагадування вимкнені, доки ви не погодитеся. Ні облікового запису, ні реклами, і купувати нічого. Застосунок надсилає анонімну статистику використання (запуски, тривалість сеансів і лічильники функцій, але не те, що ви вводите) на наш власний сервер; перемикач — у налаштуваннях. Екрани застосунку англійською.',
     ),
   },
   tr: {
@@ -637,7 +637,7 @@ module.exports = {
       'Karkas yandığında: süre kaçtı, parça kabul edilmedi ya da sende kaldı. Nedeniyle kayıp olarak kapat. Kapananlar yıla ve tedarikçiye göre toplanır: geri gelen, eksik gelen, kaybedilen.',
       'Yapmadıkları: karkas bedellerini ve tedarikçi koşullarını bilmez. Tutarı ve süreyi fişinden sen girersin. Fiş fotoğrafı, barkod okuma, telefonlar arası eşitleme, fatura ve muhasebe yoktur.',
       'Kayıtların telefonunda kalır, çekim gerekmez. Yedek dosyası al, başka telefonda geri yükle ya da her şeyi CSV olarak çıkar.',
-      'Sen evet diyene kadar hatırlatmalar kapalıdır. Coreturn hiçbir şey göndermez: hesap, reklam, istatistik yok, satın alınacak bir şey yok. Uygulama ekranları İngilizcedir.',
+      'Sen evet diyene kadar hatırlatmalar kapalıdır. Hesap ve reklam yok, satın alınacak bir şey yok. Uygulama anonim kullanım istatistiklerini (açılışlar, oturum süresi ve özellik sayaçları; girdiğin bilgiler asla değil) kendi sunucumuza gönderir; anahtarı Ayarlar’dadır. Uygulama ekranları İngilizcedir.',
     ),
   },
   'ar-SA': {
@@ -654,7 +654,7 @@ module.exports = {
       'حين يضيع التأمين: فاتت المهلة أو رُفضت القطعة أو احتُفظ بها. أغلقها كخسارة مع السبب. وتُجمع المغلقة حسب السنة والمورد: المسترد والناقص والضائع.',
       'ما لا يفعله: لا يعرف قيم التأمين ولا شروط الموردين. تُدخل المبلغ والمهلة من إيصالك. لا صور إيصالات ولا مسح باركود ولا مزامنة بين الهواتف ولا فواتير ولا محاسبة.',
       'سجلاتك تبقى على هاتفك ولا تحتاج إلى شبكة. أنشئ ملف نسخة احتياطية واستعده على هاتف آخر، أو صدّر كل شيء بصيغة CSV.',
-      'التذكيرات متوقفة حتى توافق. لا يرسل Coreturn أي شيء: لا حساب ولا إعلانات ولا إحصاءات، ولا شيء للشراء. شاشات التطبيق باللغة الإنجليزية.',
+      'التذكيرات متوقفة حتى توافق. لا حساب ولا إعلانات، ولا شيء للشراء. يرسل التطبيق إحصاءات استخدام مجهولة الهوية (مرات فتح التطبيق ومدة الجلسات وعدد مرات استخدام الميزات، دون ما تدخله أبداً) إلى خادمنا الخاص، ومفتاح إيقافها في الإعدادات. شاشات التطبيق باللغة الإنجليزية.',
     ),
   },
   he: {
@@ -671,7 +671,7 @@ module.exports = {
       'כשהפיקדון אבד: המועד הוחמץ, החלק נדחה או נשאר אצלכם. סוגרים כאובדן עם סיבה. הסגורים מסוכמים לפי שנה וספק: הוחזר, חסר ואבד.',
       'מה האפליקציה לא עושה: היא לא יודעת את סכומי הפיקדון או את תנאי הספקים. את הסכום והמועד מזינים מהקבלה. אין צילום קבלות, סריקת ברקוד, סנכרון בין טלפונים, חשבוניות או הנהלת חשבונות.',
       'הרשומות נשארות בטלפון ולא צריכות קליטה. יוצרים קובץ גיבוי, משחזרים בטלפון אחר או מייצאים הכול ל-CSV.',
-      'התזכורות כבויות עד שתאשרו. Coreturn לא שולח דבר: אין חשבון, אין פרסומות, אין סטטיסטיקה ואין מה לקנות. מסכי האפליקציה באנגלית.',
+      'התזכורות כבויות עד שתאשרו. אין חשבון, אין פרסומות ואין מה לקנות. האפליקציה שולחת סטטיסטיקות שימוש אנונימיות (פתיחות, משך השימוש וספירת השימוש בתכונות, אף פעם לא את מה שאתם מזינים) לשרת שלנו; המתג נמצא בהגדרות. מסכי האפליקציה באנגלית.',
     ),
   },
   hi: {
@@ -688,7 +688,7 @@ module.exports = {
       'जब पैसा डूब जाए: मियाद निकल गई, कोर अस्वीकार हुआ या पार्ट रख लिया। कारण के साथ नुकसान में बंद करें। बंद प्रविष्टियाँ साल और सप्लायर के हिसाब से जुड़ती हैं: वापस मिला, कम मिला और डूबा।',
       'यह क्या नहीं करता: इसे कोर की कीमतें या सप्लायर की शर्तें नहीं पता। रकम और मियाद आप रसीद से दर्ज करते हैं। न रसीद की फ़ोटो, न बारकोड स्कैन, न फ़ोनों के बीच सिंक, न इनवॉइस, न बहीखाता।',
       'आपके रिकॉर्ड फ़ोन में ही रहते हैं और नेटवर्क नहीं चाहिए। बैकअप फ़ाइल बनाएँ, दूसरे फ़ोन पर वापस लाएँ या सब कुछ CSV में निकालें।',
-      'आपके हाँ कहने तक याद-दिलाने वाली सूचनाएँ बंद रहती हैं। Coreturn कुछ नहीं भेजता: न खाता, न विज्ञापन, न आँकड़े, और खरीदने को कुछ नहीं। ऐप की स्क्रीन अंग्रेज़ी में हैं।',
+      'आपके हाँ कहने तक याद-दिलाने वाली सूचनाएँ बंद रहती हैं। न खाता, न विज्ञापन, और खरीदने को कुछ नहीं। ऐप गुमनाम उपयोग आँकड़े (ऐप खुलने की गिनती, सत्र की अवधि और सुविधाओं के उपयोग की गिनती, आपकी लिखी बातें कभी नहीं) हमारे अपने सर्वर पर भेजता है; इसका स्विच सेटिंग्स में है। ऐप की स्क्रीन अंग्रेज़ी में हैं।',
     ),
   },
   th: {
@@ -705,7 +705,7 @@ module.exports = {
       'เมื่อเสียเงินมัดจำ: เลยกำหนด ร้านไม่รับ หรือเก็บอะไหล่ไว้ ปิดรายการเป็นสูญเสียพร้อมเหตุผล รายการที่ปิดแล้วจะรวมตามปีและร้าน: ได้คืน ได้ไม่ครบ และสูญ',
       'สิ่งที่แอปไม่ทำ: ไม่รู้ราคามัดจำหรือเงื่อนไขของร้าน คุณกรอกยอดและกำหนดคืนจากใบเสร็จเอง ไม่มีถ่ายรูปใบเสร็จ สแกนบาร์โค้ด ซิงก์ระหว่างเครื่อง ออกใบแจ้งหนี้ หรือทำบัญชี',
       'ข้อมูลอยู่ในโทรศัพท์ของคุณ ไม่ต้องใช้สัญญาณ สร้างไฟล์สำรอง กู้คืนในเครื่องอื่น หรือส่งออกทั้งหมดเป็น CSV',
-      'การแจ้งเตือนปิดอยู่จนกว่าคุณจะอนุญาต Coreturn ไม่ส่งข้อมูลใด ๆ: ไม่มีบัญชี ไม่มีโฆษณา ไม่มีสถิติ และไม่มีอะไรให้ซื้อ หน้าจอแอปเป็นภาษาอังกฤษ',
+      'การแจ้งเตือนปิดอยู่จนกว่าคุณจะอนุญาต ไม่มีบัญชี ไม่มีโฆษณา และไม่มีอะไรให้ซื้อ แอปส่งสถิติการใช้งานแบบไม่ระบุตัวตน (การเปิดแอป ระยะเวลาใช้งาน และจำนวนครั้งที่ใช้ฟีเจอร์ ไม่ส่งสิ่งที่คุณกรอก) ไปยังเซิร์ฟเวอร์ของเราเอง ปิดได้ในการตั้งค่า หน้าจอแอปเป็นภาษาอังกฤษ',
     ),
   },
   vi: {
@@ -722,7 +722,7 @@ module.exports = {
       'Khi mất cọc: quá hạn, bị từ chối nhận xác hoặc giữ lại đồ. Đóng là mất kèm lý do. Các mục đã đóng được cộng theo năm và nhà cung cấp: đã thu, thu thiếu, đã mất.',
       'Ứng dụng không làm gì: không biết mức cọc hay chính sách nhà cung cấp. Bạn nhập số tiền và hạn theo biên nhận. Không chụp biên nhận, không quét mã vạch, không đồng bộ giữa các máy, không hóa đơn, không sổ sách kế toán.',
       'Dữ liệu nằm trên điện thoại và không cần sóng. Tạo tệp sao lưu, khôi phục trên máy khác hoặc xuất tất cả ra CSV.',
-      'Lời nhắc tắt cho đến khi bạn đồng ý. Coreturn không gửi gì cả: không tài khoản, không quảng cáo, không thống kê, không có gì để mua. Các màn hình ứng dụng bằng tiếng Anh.',
+      'Lời nhắc tắt cho đến khi bạn đồng ý. Không tài khoản, không quảng cáo, không có gì để mua. Ứng dụng gửi số liệu sử dụng ẩn danh (lượt mở ứng dụng, thời lượng phiên và số lần dùng tính năng, không bao giờ gồm nội dung bạn nhập) đến máy chủ của chúng tôi; công tắc nằm trong Cài đặt. Các màn hình ứng dụng bằng tiếng Anh.',
     ),
   },
   id: {
@@ -739,7 +739,7 @@ module.exports = {
       'Saat deposit hangus: lewat batas, core ditolak atau part disimpan. Tutup sebagai hilang beserta alasannya. Yang sudah ditutup dijumlahkan per tahun dan pemasok: kembali, kurang dan hilang.',
       'Yang tidak dilakukan: aplikasi tidak tahu nilai deposit atau aturan pemasok. Anda mengisi jumlah dan batas waktu dari nota. Tanpa foto nota, pindai barcode, sinkronisasi antarponsel, faktur atau pembukuan.',
       'Catatan tetap di ponsel dan tidak butuh sinyal. Buat berkas cadangan, pulihkan di ponsel lain atau keluarkan semuanya sebagai CSV.',
-      'Pengingat mati sampai Anda setuju. Coreturn tidak mengirim apa pun: tanpa akun, tanpa iklan, tanpa statistik, tidak ada yang perlu dibeli. Layar aplikasi berbahasa Inggris.',
+      'Pengingat mati sampai Anda setuju. Tanpa akun, tanpa iklan, tidak ada yang perlu dibeli. Aplikasi mengirim statistik penggunaan anonim (pembukaan aplikasi, lama sesi, dan jumlah pemakaian fitur, tidak pernah isian Anda) ke server kami sendiri; sakelarnya ada di Pengaturan. Layar aplikasi berbahasa Inggris.',
     ),
   },
   ms: {
@@ -756,7 +756,7 @@ module.exports = {
       'Apabila deposit hangus: tempoh terlepas, core ditolak atau alat disimpan. Tutup sebagai rugi berserta sebab. Yang ditutup dijumlahkan ikut tahun dan pembekal: diterima balik, kurang dan hilang.',
       'Apa yang tidak dibuat: aplikasi tidak tahu nilai deposit atau syarat pembekal. Anda isi jumlah dan tempoh daripada resit. Tiada gambar resit, imbasan kod bar, segerak antara telefon, invois atau simpan kira.',
       'Rekod kekal dalam telefon dan tidak perlukan isyarat. Buat fail sandaran, pulihkan pada telefon lain atau keluarkan semuanya sebagai CSV.',
-      'Peringatan dimatikan sehingga anda bersetuju. Coreturn tidak menghantar apa-apa: tiada akaun, tiada iklan, tiada statistik, tiada apa untuk dibeli. Skrin aplikasi dalam bahasa Inggeris.',
+      'Peringatan dimatikan sehingga anda bersetuju. Tiada akaun, tiada iklan, tiada apa untuk dibeli. Aplikasi menghantar statistik penggunaan tanpa nama (bilangan buka aplikasi, tempoh sesi dan kiraan penggunaan ciri, bukan apa yang anda masukkan) ke pelayan kami sendiri; suisnya ada dalam Tetapan. Skrin aplikasi dalam bahasa Inggeris.',
     ),
   },
   'zh-Hans': {
@@ -773,7 +773,7 @@ module.exports = {
       '押金收不回时：过了期限、对方拒收、零件留下了。写明原因，按损失结案。已结旧件按年份和供应商汇总：收回、少收、损失。',
       '它不做什么：不知道押金价格，也不知道供应商政策。金额和期限由你照票据录入。没有票据拍照、条码扫描、手机间同步、发票或记账功能。',
       '记录留在手机里，没有信号也能用。可生成备份文件、在另一部手机上恢复，或导出为 CSV。',
-      '提醒默认关闭，经你同意才开启。Coreturn 不发送任何内容：无账号、无广告、无统计，也没有可购买的项目。应用界面为英文。',
+      '提醒默认关闭，经你同意才开启。无账号、无广告，也没有可购买的项目。应用会向我们自己的服务器发送匿名使用统计（打开次数、使用时长和功能使用次数，绝不包含你填写的内容）；开关在“设置”中。应用界面为英文。',
     ),
   },
   'zh-Hant': {
@@ -790,7 +790,7 @@ module.exports = {
       '押金拿不回時：過了期限、對方拒收、零件留下了。註明原因，以損失結案。已結案的舊件依年份和供應商加總：收回、短收、損失。',
       '它不做的事：不知道押金價格，也不清楚供應商規定。金額和期限由你照單據輸入。沒有單據拍照、條碼掃描、手機間同步、發票或記帳功能。',
       '紀錄留在手機裡，沒有訊號也能用。可建立備份檔、在另一支手機還原，或匯出成 CSV。',
-      '提醒預設關閉，經你同意才開啟。Coreturn 不傳送任何內容：無帳號、無廣告、無統計，也沒有可購買的項目。App 畫面為英文。',
+      '提醒預設關閉，經你同意才開啟。無帳號、無廣告，也沒有可購買的項目。App 會向我們自己的伺服器傳送匿名使用統計（開啟次數、使用時間和功能使用次數，絕不包含你輸入的內容）；開關在「設定」中。App 畫面為英文。',
     ),
   },
   ja: {
@@ -807,7 +807,7 @@ module.exports = {
       'コアが戻らないとき：期限切れ、受取拒否、部品を手元に残した場合。理由を付けて損失として締めます。締めた分は年と仕入先ごとに、回収・不足・損失を集計します。',
       'できないこと：保証金の額や仕入先の規定は知りません。金額と期限は伝票を見て入力します。伝票の写真、バーコード読み取り、端末間の同期、請求書、会計の機能はありません。',
       '記録は端末に残り、電波は不要です。バックアップファイルを作って別の端末に復元したり、CSVで書き出したりできます。',
-      '通知は許可するまでオフです。Coreturnは何も送信しません。アカウント、広告、統計はなく、購入するものもありません。アプリの画面は英語です。',
+      '通知は許可するまでオフです。アカウントと広告はなく、購入するものもありません。アプリは匿名の利用統計（起動回数、利用時間、機能の使用回数。入力内容は含みません）を当社のサーバーに送信します。設定でオフにできます。アプリの画面は英語です。',
     ),
   },
   ko: {
@@ -824,7 +824,7 @@ module.exports = {
       '보증금을 못 받게 되면: 기한 초과, 인수 거절, 부품 보관. 이유를 적고 손실로 마감합니다. 마감한 건은 연도와 부품상별로 회수, 부족, 손실을 합산합니다.',
       '하지 않는 것: 보증금 가격이나 부품상 규정은 모릅니다. 금액과 기한은 영수증을 보고 직접 입력합니다. 영수증 사진, 바코드 스캔, 휴대폰 간 동기화, 청구서, 장부 기능은 없습니다.',
       '기록은 휴대폰에 남고 신호가 필요 없습니다. 백업 파일을 만들어 다른 휴대폰에서 복원하거나, 모두 CSV로 내보낼 수 있습니다.',
-      '알림은 허락하기 전까지 꺼져 있습니다. Coreturn은 아무것도 보내지 않습니다. 계정, 광고, 통계가 없고 살 것도 없습니다. 앱 화면은 영어입니다.',
+      '알림은 허락하기 전까지 꺼져 있습니다. 계정과 광고가 없고 살 것도 없습니다. 앱은 익명 사용 통계(앱 실행, 사용 시간, 기능 사용 횟수이며 입력한 내용은 절대 포함하지 않음)를 자체 서버로 보냅니다. 설정에서 끌 수 있습니다. 앱 화면은 영어입니다.',
     ),
   },
 };

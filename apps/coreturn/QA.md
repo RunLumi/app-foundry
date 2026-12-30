@@ -106,8 +106,9 @@ store pictures come from it. Only those six screens were seen; nothing was tappe
 no-statistics note were not seen on a screen. Physical devices, VoiceOver, TalkBack, large text, RTL: not run.
 
 - Gap closed in code: "save and add another" is Add next on Log core (keeps supplier, day, window, receipt and bin).
-- The first store build is made without statistics: Settings says "Your tags stay on this phone. Nothing is sent.";
-  the "For the release" App Privacy line below is replaced by Data Not Collected for that build.
+- Settings says "Your tags stay on this phone. Nothing is sent." in a build without the statistics configuration. Store
+  builds always carry it (owner, 2026-12-31), so the "For the release" App Privacy line below stands, with Location
+  (Coarse Location) added. The label published on 2026-12-31 (Data Not Collected) must be changed before submission.
 
 ## Known limits and open points
 
