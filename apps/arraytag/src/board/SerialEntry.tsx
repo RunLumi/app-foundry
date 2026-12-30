@@ -35,7 +35,8 @@ export function SerialEntry({
   /** What the button does with a typed serial. */
   readonly verb: string;
   /** False when it could not be written, and then what was typed stays. */
-  readonly onSerial: (serial: string) => boolean;
+  /** `okay`: an odd serial was used anyway, which answers the question that it is right. */
+  readonly onSerial: (serial: string, okay: boolean) => boolean;
   /** Leads to the place that already has this serial. */
   readonly onShow: ((key: string) => void) | null;
   /** The serial that is being corrected, to change a sign in it and not to type it all again. */
@@ -54,8 +55,8 @@ export function SerialEntry({
   // An answer that is still open belongs to the place it was asked about.
   const open = verdict?.at === here ? verdict.is : null;
 
-  const take = (serial: string): void => {
-    if (!onSerial(serial)) return;
+  const take = (serial: string, okay = false): void => {
+    if (!onSerial(serial, okay)) return;
     setVerdict(null);
     setTyped(null);
   };
@@ -104,7 +105,11 @@ export function SerialEntry({
           {twin === null || onShow === null ? null : (
             <Button icon="reveal" label="Show it" onPress={() => onShow(twin)} />
           )}
-          <Button icon="check" label="Use anyway" onPress={() => take(asking.serial)} />
+          <Button
+            icon="check"
+            label="Use anyway"
+            onPress={() => take(asking.serial, asking.why.kind === 'odd')}
+          />
         </View>
       </View>
     );

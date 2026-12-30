@@ -81,7 +81,7 @@ nearest is sure of one, and of two that end on the same day only the one with th
 
 ### Gaps against shop systems, not built
 
-Open product gaps from the reviewer's comparison: no "save and add another" for several cores on one receipt; no batch
+Open product gaps from the reviewer's comparison: no batch
 credit; no receipt photo; no search by receipt number or part; one credit per core; a refusal after the hand-over closes
 the core as lost and takes it off the supplier's statement.
 
@@ -96,6 +96,19 @@ Changed after that: Settings has rows under "The only copy is here" and "Who see
 restoring is a page that shows both boards instead of dialogs; `papers.ts` was rewritten around one outgoing folder.
 **Not changed:** the root layout, the way from supplier to statement, and the listing pattern. Store pictures should lead
 with the slab, the bins and the drop-off run.
+
+## 2026-12-31 app-improve run
+
+See `docs/app-improve-runs/20261231-0006-coreturn.md`. Ran: app tests 119/119 (5 new for Add next), typecheck, `check`,
+`lint`, `doctor` exit 0. **First time the app ran:** a Release simulator demo build (`EXPO_PUBLIC_DEMO_SEED=1`) opened
+board, drop-off, core, statement, closed and supplier (dark) on an iPhone 17 Pro Max and an iPad Pro 13 simulator; the
+store pictures come from it. Only those six screens were seen; nothing was tapped, and Add next, Settings and the
+no-statistics note were not seen on a screen. Physical devices, VoiceOver, TalkBack, large text, RTL: not run.
+
+- Gap closed in code: "save and add another" is Add next on Log core (keeps supplier, day, window, receipt and bin).
+- Settings says "Your tags stay on this phone. Nothing is sent." in a build without the statistics configuration. Store
+  builds always carry it (owner, 2026-12-31), so the "For the release" App Privacy line below stands, with Location
+  (Coarse Location) added. The label published on 2026-12-31 (Data Not Collected) must be changed before submission.
 
 ## Known limits and open points
 

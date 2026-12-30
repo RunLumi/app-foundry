@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import Constants from 'expo-constants';
-import { TelemetryConsentToggle } from '@foundry/telemetry';
+import { TelemetryConsentToggle, useTelemetryConsent } from '@foundry/telemetry';
 import { deleteAllRecords } from '../src/data/repository';
 import {
   discardRecoveryCopy, pickBackup, readRecoveryCopy, restoreBackup, saveRecoveryCopy, shareBackup, shareCareCSV,
@@ -11,14 +11,12 @@ import {
 import { disableReminders, enableReminders, remindersEnabled } from '../src/services/reminders';
 import { usePro, useRecords } from '../src/state/AppState';
 import { LINKS } from '../src/links';
-import { describeRecovery, recoveryAge } from '../src/domain/recovery';
 import type { Backup } from '../src/domain/roster';
+import { locale, s as t } from '../src/i18n';
+import { daysSince, fullDay, isoDay } from '../src/i18n/format';
 import { Banner, Body, Button, Screen, SectionLabel } from '../src/ui/components';
 import { fonts, MIN_TARGET, space, useScaleTheme } from '../src/ui/theme';
 
-const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
-
-const RECOVERY_NOTE = ' A recovery copy of your current records stays on this device until you discard it.';
 
 export default function Settings() {
   const { p } = useScaleTheme();
@@ -28,6 +26,8 @@ export default function Settings() {
   const [message, setMessage] = useState<{ text: string; tone: 'info' | 'error' } | null>(null);
   const [busy, setBusy] = useState(false);
   const [recovery, setRecovery] = useState<Backup | null>(null);
+  // Builds without a statistics configuration collect nothing and show no switch (and no sentence about it).
+  const statistics = useTelemetryConsent().available;
 
   useEffect(() => { remindersEnabled().then(setReminders).catch(() => setReminders(false)); }, []);
 
@@ -36,7 +36,7 @@ export default function Settings() {
       setRecovery(await readRecoveryCopy());
     } catch {
       setRecovery(null);
-      setMessage({ text: 'The recovery copy could not be read.', tone: 'error' });
+      setMessage({ text: t.recoveryUnreadable, tone: 'error' });
     }
   }, []);
 
@@ -55,7 +55,7 @@ export default function Settings() {
       const text = await task();
       if (text) setMessage({ text, tone: 'info' });
     } catch (e: unknown) {
-      setMessage({ text: e instanceof Error ? e.message : 'Something went wrong.', tone: 'error' });
+      setMessage({ text: e instanceof Error ? e.message : t.somethingWrong, tone: 'error' });
     } finally {
       setBusy(false);
     }
@@ -65,12 +65,10 @@ export default function Settings() {
   const toggleReminders = (on: boolean) => {
     if (on && needPro()) return;
     void run(async () => {
-      if (!on) { await disableReminders(); setReminders(false); return 'Reminders are off.'; }
+      if (!on) { await disableReminders(); setReminders(false); return t.remindersOff; }
       const ok = await enableReminders(pro.isPro);
       setReminders(ok);
-      return ok
-        ? 'You will get a reminder on each feeding day, for animals with an interval set.'
-        : 'Notifications are turned off for ScaleRota in system settings.';
+      return ok ? t.remindersOn : t.notificationsBlocked;
     });
   };
 
@@ -79,32 +77,39 @@ export default function Settings() {
     void run(async () => {
       const backup = await pickBackup();
       if (!backup) return null;
+      const made = isoDay(backup.exportedAt);
+      const body = [
+        t.backupHas(backup.animals.length, backup.events.length),
+        made ? t.backupMade(fullDay(made, locale)) : '',
+        t.restoreReplaces,
+        t.recoveryNote,
+      ].filter(Boolean).join(' ');
       const confirmed = await new Promise<boolean>((resolve) => Alert.alert(
-        'Replace all records?',
-        `This backup has ${plural(backup.animals.length, 'animal', 'animals')} and ${plural(backup.events.length, 'log entry', 'log entries')}. Everything currently in ScaleRota will be replaced.${RECOVERY_NOTE}`,
-        [{ text: 'Cancel', style: 'cancel', onPress: () => resolve(false) }, { text: 'Replace', style: 'destructive', onPress: () => resolve(true) }],
+        t.restoreTitle,
+        body,
+        [{ text: t.cancel, style: 'cancel', onPress: () => resolve(false) }, { text: t.replace, style: 'destructive', onPress: () => resolve(true) }],
         { cancelable: true, onDismiss: () => resolve(false) },
       ));
-      if (!confirmed) return 'Restore cancelled. Nothing was changed.';
+      if (!confirmed) return t.restoreCancelled;
       const saved = await saveRecoveryCopy();
       await restoreBackup(backup);
       await refresh();
-      return saved ? 'Backup restored. Undo it from Recovery copy.' : 'Backup restored.';
+      return saved ? t.restoredUndo : t.restored;
     });
   };
 
   const deleteAll = () => {
     Alert.alert(
-      'Delete all records?',
-      'Every animal and log entry on this device will be removed. A recovery copy stays on this device until you discard it. Files you exported elsewhere are not affected.',
+      t.deleteAllTitle,
+      t.deleteAllBody,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Delete everything', style: 'destructive', onPress: () => void run(async () => {
+          text: t.deleteEverything, style: 'destructive', onPress: () => void run(async () => {
             const saved = await saveRecoveryCopy();
             await deleteAllRecords();
             await refresh();
-            return saved ? 'All records were deleted. Undo it from Recovery copy.' : 'All records were deleted from this device.';
+            return saved ? t.deletedUndo : t.deleted;
           }),
         },
       ],
@@ -113,15 +118,15 @@ export default function Settings() {
 
   const undoRecovery = () => {
     Alert.alert(
-      'Put the recovery copy back?',
-      'Your current records will be replaced by the recovery copy. This cannot be undone.',
+      t.putBackTitle,
+      t.putBackBody,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Put back', style: 'destructive', onPress: () => void run(async () => {
+          text: t.putBack, style: 'destructive', onPress: () => void run(async () => {
             await undoFromRecoveryCopy();
             await refresh();
-            return 'Recovery copy put back.';
+            return t.putBackDone;
           }),
         },
       ],
@@ -130,14 +135,14 @@ export default function Settings() {
 
   const discardRecovery = () => {
     Alert.alert(
-      'Discard the recovery copy?',
-      'You will not be able to undo the last restore or delete.',
+      t.discardTitle,
+      t.discardBody,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Discard', style: 'destructive', onPress: () => void run(async () => {
+          text: t.discard, style: 'destructive', onPress: () => void run(async () => {
             await discardRecoveryCopy();
-            return 'Recovery copy discarded.';
+            return t.discarded;
           }),
         },
       ],
@@ -150,49 +155,48 @@ export default function Settings() {
 
       {recovery ? (
         <>
-          <SectionLabel icon="restore">Recovery copy</SectionLabel>
-          <Body>{`${describeRecovery(recovery)}, ${recoveryAge(recovery.exportedAt, new Date())}.`}</Body>
-          <Button icon="undo" label="Undo" accessibilityLabel="Undo with the recovery copy" disabled={busy} onPress={undoRecovery} />
-          <Button kind="quiet" icon="delete" label="Discard" accessibilityLabel="Discard the recovery copy" disabled={busy} onPress={discardRecovery} />
+          <SectionLabel icon="restore">{t.recoveryCopy}</SectionLabel>
+          <Body>{t.recoveryLine(recovery.animals.length, recovery.events.length, daysSince(recovery.exportedAt, new Date()))}</Body>
+          <Button icon="undo" label={t.undo} accessibilityLabel={t.undoRecoverySpoken} disabled={busy} onPress={undoRecovery} />
+          <Button kind="quiet" icon="delete" label={t.discard} accessibilityLabel={t.discardSpoken} disabled={busy} onPress={discardRecovery} />
         </>
       ) : null}
 
-      <SectionLabel icon="pro">Plan</SectionLabel>
-      <Body>{pro.isPro ? 'ScaleRota Pro is active on this device.' : 'Free plan: one animal.'}</Body>
-      {!pro.isPro ? <Button kind={recovery ? 'quiet' : 'primary'} icon="pro" label="See Pro" accessibilityLabel="See ScaleRota Pro" onPress={() => router.push('/pro')} /> : null}
-      <Button kind="quiet" icon="restore" label="Restore purchases" disabled={pro.busy} onPress={() => void pro.restore()} />
+      <SectionLabel icon="pro">{t.plan}</SectionLabel>
+      <Body>{pro.isPro ? t.proActive : t.freePlan}</Body>
+      {!pro.isPro ? <Button kind={recovery ? 'quiet' : 'primary'} icon="pro" label={t.seePro} accessibilityLabel={t.seeProSpoken} onPress={() => router.push('/pro')} /> : null}
+      <Button kind="quiet" icon="restore" label={t.restorePurchases} disabled={pro.busy} onPress={() => void pro.restore()} />
 
-      <SectionLabel icon="bell">Reminders</SectionLabel>
+      <SectionLabel icon="bell">{t.reminders}</SectionLabel>
       <View style={[styles.row, { borderColor: p.rule }]}>
-        <Text style={[styles.rowText, { color: p.ink }]}>Feeding-day reminders{pro.isPro ? '' : ' (Pro)'}</Text>
+        <Text style={[styles.rowText, { color: p.ink }]}>{pro.isPro ? t.feedingReminders : t.proOnly(t.feedingReminders)}</Text>
         <Switch
-          accessibilityLabel="Feeding-day reminders"
+          accessibilityLabel={t.feedingReminders}
           value={reminders && pro.isPro}
           onValueChange={toggleReminders}
           disabled={busy}
           trackColor={{ true: p.accent, false: p.rule }}
         />
       </View>
-      <Body muted>Uses each animal's own interval. No schedules suggested.</Body>
+      <Body muted>{t.remindersNote}</Body>
 
-      <SectionLabel icon="offline">Your records</SectionLabel>
-      <Body muted>Records stay on this device. Anonymous usage statistics are on until you turn them off here.</Body>
-      <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.tile }} />
-      <Button kind="quiet" icon="exportTable" label={`Export CSV${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
-        onPress={() => { if (!needPro()) void run(async () => `Exported ${plural(await shareCareCSV(), 'log entry', 'log entries')}.`); }} />
-      <Button kind="quiet" icon="backup" label={`Save backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Save a backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy}
+      <SectionLabel icon="offline">{t.yourRecords}</SectionLabel>
+      <Body muted>{statistics ? `${t.recordsStay} ${t.statisticsNote}` : t.recordsStay}</Body>
+      {statistics ? (
+        <TelemetryConsentToggle locale={locale} p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.tile }} />
+      ) : null}
+      <Button kind="quiet" icon="exportTable" label={pro.isPro ? t.exportCsv : t.proOnly(t.exportCsv)} disabled={busy}
+        onPress={() => { if (!needPro()) void run(async () => t.exported(await shareCareCSV())); }} />
+      <Button kind="quiet" icon="backup" label={pro.isPro ? t.saveBackup : t.proOnly(t.saveBackup)} accessibilityLabel={pro.isPro ? t.saveBackupSpoken : t.proOnly(t.saveBackupSpoken)} disabled={busy}
         onPress={() => { if (!needPro()) void run(async () => { await shareBackup(); return null; }); }} />
-      <Button kind="quiet" icon="history" label={`Restore backup${pro.isPro ? '' : ' (Pro)'}`} accessibilityLabel={`Restore from backup${pro.isPro ? '' : ' (Pro)'}`} disabled={busy} onPress={restore} />
-      <Button kind="danger" icon="delete" label="Delete all" accessibilityLabel="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" icon="history" label={pro.isPro ? t.restoreBackup : t.proOnly(t.restoreBackup)} accessibilityLabel={pro.isPro ? t.restoreBackupSpoken : t.proOnly(t.restoreBackupSpoken)} disabled={busy} onPress={restore} />
+      <Button kind="danger" icon="delete" label={t.deleteAll} accessibilityLabel={t.deleteAllSpoken} disabled={busy} onPress={deleteAll} />
 
-      <SectionLabel icon="info">About</SectionLabel>
-      <Body muted>
-        ScaleRota is a record keeper. It gives no veterinary, health or husbandry advice and doesn&apos;t interpret
-        refusals, sheds or weight changes. If you&apos;re worried about your animal, contact a reptile veterinarian.
-      </Body>
-      <Button kind="quiet" icon="privacy" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" icon="info" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
-      <Text style={[styles.version, { color: p.muted }]}>Version {Constants.expoConfig?.version ?? '—'}</Text>
+      <SectionLabel icon="info">{t.about}</SectionLabel>
+      <Body muted>{t.aboutBody}</Body>
+      <Button kind="quiet" icon="privacy" label={t.privacy} onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" icon="info" label={t.support} onPress={() => void Linking.openURL(LINKS.support)} />
+      <Text style={[styles.version, { color: p.muted }]}>{t.version(Constants.expoConfig?.version ?? '—')}</Text>
     </Screen>
   );
 }

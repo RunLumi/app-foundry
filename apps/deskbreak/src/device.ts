@@ -5,6 +5,7 @@ import Storage from 'expo-sqlite/kv-store';
 import * as StoreReview from 'expo-store-review';
 import Constants from 'expo-constants';
 import { schedule, type Settings } from './core.ts';
+import { t } from './i18n/index.ts';
 export { useKeepAwake } from 'expo-keep-awake';
 export const webPreview = false;
 export const read = () => Storage.getItemSync('deskbreak-v1');
@@ -40,7 +41,7 @@ N.setNotificationHandler({
 export async function permit() {
   if (Platform.OS === 'android')
     await N.setNotificationChannelAsync(channel, {
-      name: 'Quiet desk breaks',
+      name: t.channelName,
       importance: N.AndroidImportance.DEFAULT,
       enableVibrate: false,
       sound: null,
@@ -62,16 +63,15 @@ export function sync(p: Settings) {
     // Dedicated application with no other notification sources.
     await N.cancelAllScheduledNotificationsAsync();
     if (!p.enabled) return [];
-    if (!(await N.getPermissionsAsync()).granted)
-      throw Error('Allow notifications in system settings, or turn reminders off.');
+    if (!(await N.getPermissionsAsync()).granted) throw Error(t.allowOrTurnOff);
     const times = schedule(p, Date.now());
     try {
       for (const time of times)
         await N.scheduleNotificationAsync({
           identifier: 'desk-' + time,
           content: {
-            title: 'A moment away from the screen',
-            body: 'Ready for a seated break? Open DeskBreak when it suits you.',
+            title: t.notificationTitle,
+            body: t.notificationBody,
             sound: false,
           },
           trigger: {
@@ -82,7 +82,7 @@ export function sync(p: Settings) {
         });
     } catch {
       await N.cancelAllScheduledNotificationsAsync();
-      throw Error('Reminders could not be scheduled. Try again.');
+      throw Error(t.couldNotSchedule);
     }
     return times;
   });

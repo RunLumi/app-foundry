@@ -29,6 +29,8 @@ type Change = { readonly book?: Book; readonly settings?: Settings; readonly mem
 
 const SETTINGS = 'settings';
 const MEMORY = 'memory';
+/** Half-counted door slips, kept as one JSON text. Not part of the book: see slipsave.ts. */
+const SLIPS = 'slips';
 const MONTHS = 'lines:';
 const ASIDE = 'aside:';
 
@@ -181,6 +183,29 @@ export function unreadableText(): string | null {
       : JSON.stringify({ app: 'crateback', kind: 'unreadable', rows }, null, 1);
   } catch {
     return null;
+  }
+}
+
+/** The half-counted slips as last saved, or null when none are saved, the phone cannot read them, or in demo mode. */
+export function readSlipsText(): string | null {
+  if (isDemo) return null;
+  try {
+    return allRows().find((r) => r.key === SLIPS)?.text ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Saves the half-counted slips. A write the phone refuses is dropped: a draft slip can be counted again, and the
+ * book is never touched by this.
+ */
+export function writeSlipsText(text: string): void {
+  if (isDemo) return;
+  try {
+    open().runSync('INSERT OR REPLACE INTO parts (key, text) VALUES (?, ?)', SLIPS, text);
+  } catch {
+    // Losing a draft slip is acceptable; the book and the settings are written elsewhere.
   }
 }
 

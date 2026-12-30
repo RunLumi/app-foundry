@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing for EAS Metadata (`eas metadata:push`). Review contact name and phone come from env vars.
+// Every build after 1.0.0 carries the anonymous usage statistics (owner, 2026-12-31). Before such a build is submitted,
+// App Privacy must say so: the answers are in docs/TELEMETRY.md. The 1.0.0 build sent on 2026-12-30 has none.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 module.exports = appleMetadata({

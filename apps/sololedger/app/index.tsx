@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { router } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { TapeItem } from '../src/domain/index.ts';
+import { shiftQuarter, type TapeItem } from '../src/domain/index.ts';
+import { demoScreen } from '../src/demo';
 import { useApp } from '../src/state/AppState';
 import { Button, EmptyState, IconButton, Screen } from '../src/ui/components';
 import { ErrorRecovery } from '../src/ui/ErrorRecovery';
@@ -21,6 +23,14 @@ export default function Home() {
   const { p } = useLedgerTheme();
   const insets = useSafeAreaInsets();
   const { records } = app;
+  // Store screenshots only: a demo build opened with -DemoRoute goes to that screen once, after loading.
+  const demoOpened = useRef(false);
+  useEffect(() => {
+    if (app.loading || demoOpened.current) return;
+    demoOpened.current = true;
+    const route = demoScreen({ current: app.currentStart, previous: shiftQuarter(app.currentStart, -1) });
+    if (route) router.push(route);
+  }, [app.loading, app.currentStart]);
 
   if (app.loading) {
     return <View style={[styles.center, { backgroundColor: p.canvas }]}><ActivityIndicator accessibilityLabel="Opening your records" color={p.accent} /></View>;
@@ -38,6 +48,7 @@ export default function Home() {
     <View style={[styles.fill, { backgroundColor: p.canvas, paddingTop: insets.top }]}>
       <View style={styles.titleRow}>
         <Text accessibilityRole="header" style={[styles.title, { color: p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{businessName || 'SoloLedger'}</Text>
+        <IconButton icon="search" label="Search" onPress={() => router.push('/search')} />
         <IconButton icon="calendar" label="Quarters" onPress={() => openQuarter(app.currentStart)} />
         <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
       </View>

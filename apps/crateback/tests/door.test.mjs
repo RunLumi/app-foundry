@@ -10,9 +10,11 @@ import {
   voidStop,
 } from '../src/domain/ledger.ts';
 import {
+  allBack,
   bump,
   clampCount,
   EMPTY_SLIP,
+  heldTotal,
   lineOf,
   lastDrop,
   moved,
@@ -26,6 +28,7 @@ import {
   touchesToBook,
 } from '../src/domain/door.ts';
 import { span } from '../src/domain/periods.ts';
+import { MAX_COUNT } from '../src/domain/types.ts';
 import { book2, stop, TODAY } from './kit.mjs';
 
 const made = (over = {}) => {
@@ -218,4 +221,38 @@ test('statement periods: this month to today, the whole of last month, or from t
   });
   assert.deepEqual(span('all_time', TODAY, b, 'cafe'), { from: '2026-09-30', to: TODAY });
   assert.deepEqual(span('all_time', TODAY, book2(), 'cafe'), { from: TODAY, to: TODAY });
+});
+
+test('All back sets Back to what the customer holds, type by type, and leaves the rest alone', () => {
+  const before = {
+    ...setCount(
+      setCount(setCount(EMPTY_SLIP, 'milk', 'out', 3), 'milk', 'back', 1),
+      'milk',
+      'lost',
+      2,
+    ),
+    note: 'side door',
+    day: '2026-12-20',
+  };
+  const slip = setCount(before, 'bread', 'back', 5);
+  const out = allBack(slip, { milk: 14, bread: 4, keg: 0, tray: -2 });
+  assert.deepEqual(lineOf(out, 'milk'), { out: 3, back: 14, lost: 2 });
+  assert.deepEqual(lineOf(out, 'bread'), { out: 0, back: 4, lost: 0 }, 'an old Back is overwritten');
+  assert.equal('keg' in out.lines, false, 'a type held at zero is left untouched');
+  assert.equal('tray' in out.lines, false, 'a negative holding is left untouched');
+  assert.equal(out.note, 'side door');
+  assert.equal(out.day, '2026-12-20');
+  assert.equal(lineOf(slip, 'bread').back, 5, 'the slip it was given is not changed');
+  assert.deepEqual(allBack(slip, {}), slip, 'nothing held changes nothing');
+});
+
+test('All back is capped like any count', () => {
+  const out = allBack(EMPTY_SLIP, { milk: MAX_COUNT + 500 });
+  assert.equal(lineOf(out, 'milk').back, MAX_COUNT);
+});
+
+test('heldTotal adds up only the positive holdings', () => {
+  assert.equal(heldTotal({ milk: 14, bread: 0, tray: -2, keg: 3 }), 17);
+  assert.equal(heldTotal({}), 0);
+  assert.equal(heldTotal({ tray: -2 }), 0);
 });

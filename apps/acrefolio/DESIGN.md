@@ -75,8 +75,15 @@ contractor, cost and note. After a service is saved or deleted, screen readers h
 **Platform differences:** Native stack with swipe-back, `Alert` confirmations, OS date picker (inline on iOS,
 dialog on Android), system share sheet, 44pt iOS / 48dp Android targets, Android hardware back.
 
-**Localization / RTL / Dynamic Type:** English only today. Layout uses row direction without fixed left/right
-offsets; card text wraps without truncation at the largest sizes. Currency is the owner's own, exact to the cent.
+**Localization / RTL / Dynamic Type:** since 1.0.1 the interface, alerts, spoken labels, reminders and the Pro
+screen follow the device language (34 languages, typed table in `src/i18n/`; English otherwise). System names,
+contractors and notes are never translated. Dates and costs are shown in the language's format with Western digits
+("4. Dez. 2026", "1.250,00"); the cost field reads the language's decimal mark and grouping, and CSV and backups keep
+ISO dates and plain numbers. Menlo covers Latin, Greek and Cyrillic only, so Arabic, Hebrew, Hindi, Thai, Japanese,
+Korean and Chinese use the system font for figures and drop the small-caps letter spacing, which would break joined
+scripts. In Arabic and Hebrew the layout mirrors and chevrons point the other way; the timeline,
+dates and costs keep their order. Layout uses row direction without fixed left/right offsets; card text wraps without
+truncation at the largest sizes. Currency is the owner's own, exact to the cent.
 
 **Usability targets:** A new owner adds a septic system with a 36-month interval and logs the last pump-out in
 under 90 seconds; after logging a service, the next due date on home is correct without any further edit.

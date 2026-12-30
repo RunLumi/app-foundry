@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { Icon, type IconName } from '@foundry/icons';
 import { weekly } from './core.ts';
+import { t, caps, weekdayName } from './i18n/index.ts';
 import { motion, useReduceMotion } from './motion';
 import { useTheme } from './theme';
 
@@ -116,17 +117,15 @@ export function Week({ history, now }: { history: number[]; now: number }) {
   return (
     <View style={styles.panel}>
       <View style={[styles.row, { justifyContent: 'space-between' }]}>
-        <Text style={styles.micro}>LAST SEVEN DAYS</Text>
-        <Text style={styles.micro}>
-          {active} {active === 1 ? 'DAY' : 'DAYS'} WITH A BREAK
-        </Text>
+        <Text style={styles.micro}>{caps(t.lastSevenDays)}</Text>
+        <Text style={styles.micro}>{caps(t.daysWithABreak(active))}</Text>
       </View>
       <View style={styles.row}>
         {days.map((d, i) => (
           <View
             key={i}
             accessible
-            accessibilityLabel={d.day + ', ' + d.count + (d.count === 1 ? ' break' : ' breaks')}
+            accessibilityLabel={t.dayBreaks(weekdayName(d.weekday, 'long'), d.count)}
             style={{ flex: 1, alignItems: 'center', gap: 4 }}
           >
             <Text style={styles.strong}>{d.count}</Text>
@@ -137,7 +136,7 @@ export function Week({ history, now }: { history: number[]; now: number }) {
                 delay={i * 40}
               />
             </View>
-            <Text style={{ color: c.ink }}>{d.day}</Text>
+            <Text style={{ color: c.ink }}>{weekdayName(d.weekday, 'narrow')}</Text>
           </View>
         ))}
       </View>
@@ -230,7 +229,7 @@ export function Steps({ count, current }: { count: number; current: number }) {
   return (
     <View
       accessible
-      accessibilityLabel={'Move ' + (current + 1) + ' of ' + count}
+      accessibilityLabel={t.moveOf(current + 1, count)}
       style={{ flexDirection: 'row', gap: 5, alignItems: 'center' }}
     >
       {Array.from({ length: count }, (_, i) => (

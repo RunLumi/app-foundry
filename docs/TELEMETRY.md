@@ -2,6 +2,8 @@
 
 Every Foundry app sends anonymous usage statistics through `packages/telemetry` (`@foundry/telemetry`) to our own service at `https://telemetry.runlumi.app`. It is **on by default** with an off switch in each app's Settings.
 
+**Owner decision, 2026-12-31.** "is all our app have telemetry yet? if not fix all and make sure new app have telemetry as other app". From then on no store build is made without telemetry. Between 2026-12-27 and 2026-12-30 seven apps (Acrefolio, Arraytag, Crateback, DeskBreak, Leafcue, ScaleRota, SoloLedger) had been built without it to fit an App Privacy label of "Data Not Collected" (Crateback followed the others; its label already declared statistics). The label is what has to change.
+
 **Owner decision, 2026-12-19.** The owner asked: "setup telemetry for game-foundry, app-foundry, windows-foundry, mac-foundry, update the agents.md to mandatory auto setup telemetry for new app so that we can have analytics", and chose: on by default with an opt-out switch in Settings, wired into all existing and new apps, changes merged as PRs when green with the CI secrets set. This is the human authorization `AGENTS.md` requires. Full record: [ADR 0004](adrs/0004-default-on-usage-telemetry.md).
 
 ## When it does anything
@@ -66,7 +68,7 @@ The package reads public build-time variables. They are inlined into the JavaScr
 
 Where the secrets go:
 
-- **Local store builds** (`scripts/store/local-build.sh`, how Tini apps ship today): export `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID` in the shell, or put them in `key-backups/telemetry.env` (git-ignored). The script refuses to build without them unless `FOUNDRY_TELEMETRY=off`.
+- **Local store builds** (`scripts/store/local-build.sh`, how Tini apps ship today): export `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID` in the shell, or put them in `key-backups/telemetry.env` (git-ignored). The script refuses to build without them, refuses `FOUNDRY_TELEMETRY=off` (owner, 2026-12-31), and checks the finished `.ipa` or `.aab` with `scripts/store/telemetry-bundle.mjs`.
 - **EAS cloud builds** (`eas build`): EAS does not read GitHub secrets. Create EAS environment variables in the `production` environment named `EXPO_PUBLIC_TELEMETRY_ENDPOINT`, `EXPO_PUBLIC_TELEMETRY_KEY` and `EXPO_PUBLIC_TELEMETRY_KID` (visibility "sensitive"), with the formats above. Do not add them to `preview` or `development`.
 - **GitHub Actions**: repository secrets `TELEMETRY_ENDPOINT`, `TELEMETRY_KEY`, `TELEMETRY_KID`. CI validates them (`.github/workflows/ci.yml`, "Check telemetry build config"). No workflow builds store binaries yet; a future release workflow maps them with `node scripts/telemetry-env.mjs --github-env` before bundling.
 - `EXPO_PUBLIC_TELEMETRY_ENV` is optional and defaults to `production` for release builds and `development` for dev builds. Leave it unset.

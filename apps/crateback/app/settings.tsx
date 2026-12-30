@@ -279,7 +279,14 @@ function YourData() {
           p={{ ink: p.ink, muted: p.faint, accent: p.back, border: p.rule, surface: p.stub }}
           locale="en"
         />
-      ) : null}
+      ) : (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Mark name="offline" size={18} tone="faint" />
+          <Say tone="faint" style={{ flex: 1 }}>
+            Your book stays on this phone. Nothing is sent.
+          </Say>
+        </View>
+      )}
     </Block>
   );
 }

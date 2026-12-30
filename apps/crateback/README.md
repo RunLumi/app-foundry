@@ -27,7 +27,11 @@ A free, offline counting book for small wholesalers who deliver in their own cra
 
 ## Usage statistics
 
-One event, `feature_used`, with a constant feature name. `csv_exported` and `backup_saved` are counted when the share sheet closes, even if it was cancelled, and on Android so are `statement_shared` and `slip_shared`. They show that sharing was tried, not that something was sent.
+The app counts one event, `feature_used`, with a constant feature name, through `@foundry/telemetry`. The 1.0.0 build sent
+to review on 2026-12-30 was made without the configuration and sends nothing; every later build carries it, and the App
+Privacy label must match `docs/TELEMETRY.md` before that build is submitted. Limits of the counts: `csv_exported` and
+`backup_saved` are counted when the share sheet closes, even if it was cancelled, and on Android so are
+`statement_shared` and `slip_shared`.
 
 ## Run
 

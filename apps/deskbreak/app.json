@@ -3,7 +3,7 @@
     "name": "DeskBreak",
     "slug": "deskbreak",
     "scheme": "deskbreak",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -11,7 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "app.runlumi.tiniapps.deskbreak",
-      "buildNumber": "4",
+      "buildNumber": "6",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -56,11 +56,50 @@
             "NSPrivacyAccessedAPITypeReasons": ["35F9.1"]
           }
         ]
+      },
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "en",
+          "ar",
+          "ca",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "es",
+          "fi",
+          "fr",
+          "he",
+          "hi",
+          "hr",
+          "hu",
+          "id",
+          "it",
+          "ja",
+          "ko",
+          "ms",
+          "nb",
+          "nl",
+          "pl",
+          "pt-BR",
+          "pt-PT",
+          "ro",
+          "ru",
+          "sk",
+          "sv",
+          "th",
+          "tr",
+          "uk",
+          "vi",
+          "zh-Hans",
+          "zh-Hant"
+        ],
+        "CFBundleDevelopmentRegion": "en"
       }
     },
     "android": {
       "package": "app.runlumi.tiniapps.deskbreak",
-      "versionCode": 5,
+      "versionCode": 7,
       "permissions": ["android.permission.POST_NOTIFICATIONS"],
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

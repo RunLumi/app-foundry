@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@foundry/icons';
-import { LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, type QuarterEvent, type QuarterTotals } from '../domain/index.ts';
+import { dateKey, daysLeftInQuarter, daysLeftText, LEAN_WORDS, positionLean, quarterEnd, quarterLabel, quarterStatus, type QuarterEvent, type QuarterTotals } from '../domain/index.ts';
 import { money, shortDate, spoken } from './format';
 import { useReduceMotion } from './motion';
 import { QuarterChip } from './status';
@@ -27,7 +27,9 @@ export function QuarterHeader({ start, fiscalStartMonth, totals, events, currenc
   const label = quarterLabel(start, fiscalStartMonth);
   const lean = positionLean(totals.taxPositionMinor);
   const leanIcon = lean === 'collected' ? 'chevronUp' : lean === 'paid' ? 'chevronDown' : 'scale';
-  const spokenLabel = `${label}. Income ${spoken(totals.incomeNetMinor, currency)}. Expenses ${spoken(totals.expenseNetMinor, currency)}. Tax collected minus paid ${spoken(totals.taxPositionMinor, currency)}, ${LEAN_WORDS[lean].toLowerCase()}.`;
+  const daysLeft = daysLeftInQuarter(start, dateKey(new Date()));
+  const daysLeftNote = daysLeft === null ? null : `Ends ${shortDate(quarterEnd(start))} · ${daysLeftText(daysLeft)}`;
+  const spokenLabel = `${label}. ${daysLeftNote ? `${daysLeftNote}. ` : ''}Income ${spoken(totals.incomeNetMinor, currency)}. Expenses ${spoken(totals.expenseNetMinor, currency)}. Tax collected minus paid ${spoken(totals.taxPositionMinor, currency)}, ${LEAN_WORDS[lean].toLowerCase()}.`;
   return (
     <View>
       <Pressable accessibilityRole="button" accessibilityLabel={spokenLabel} accessibilityHint="Opens the quarter" onPress={onPress} style={[styles.panel, { backgroundColor: p.panel, borderBottomColor: p.ink }]}>
@@ -40,6 +42,7 @@ export function QuarterHeader({ start, fiscalStartMonth, totals, events, currenc
           <Figure label="Income" value={money(income, currency)} color={p.income} />
           <Figure label="Expenses" value={money(-expenses, currency)} color={p.expense} />
         </View>
+        {daysLeftNote ? <Text style={[styles.caption, { color: p.muted }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{daysLeftNote}</Text> : null}
         <Text style={[microLabel, { color: p.muted }]}>Tax position</Text>
         <Text style={[mono, styles.position, { color: position > 0 ? p.taxDue : p.ink }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{money(position, currency)}</Text>
         <View style={styles.leanRow}>

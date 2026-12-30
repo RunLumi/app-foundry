@@ -1,7 +1,9 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { getPreference, listEntries, listSystems, setPreference } from '../data/repository';
-import { dateKey, fromDateKey, summarize, SYSTEM_LABELS } from '../domain/property';
+import { dateKey, fromDateKey, summarize } from '../domain/property';
+import { locale, s as t } from '../i18n';
+import { day } from '../i18n/format';
 
 const SOURCE = 'acrefolio-due';
 const CHANNEL = 'service-due';
@@ -18,7 +20,7 @@ export async function remindersEnabled(): Promise<boolean> {
 async function ensureChannel(): Promise<void> {
   if (Platform.OS !== 'android') return;
   await Notifications.setNotificationChannelAsync(CHANNEL, {
-    name: 'Service due dates',
+    name: t.reminderChannel,
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 }
@@ -58,8 +60,8 @@ export async function syncReminders(isPro: boolean, now = new Date()): Promise<n
       if (fireAt.getTime() <= now.getTime()) continue;
       await Notifications.scheduleNotificationAsync({
         content: {
-          title: lead === 0 ? `${s.system.name} is due today` : `${s.system.name} is due in a week`,
-          body: `${SYSTEM_LABELS[s.system.kind]} · due ${s.due}. Log the service in Acrefolio when it's done.`,
+          title: lead === 0 ? t.reminderToday(s.system.name) : t.reminderWeek(s.system.name),
+          body: t.reminderBody(t.systemKind[s.system.kind], day(s.due, locale)),
           data: { source: SOURCE, systemId: s.system.id },
         },
         trigger: {

@@ -12,7 +12,7 @@ The mobile app schedules up to 48 one-time local reminders over the next 21 days
 
 ## Boundaries
 
-English-only prototype for adults. No therapeutic, diagnostic or prevention claims. The animated focus marks are orientation aids. The timer is an opportunity to move gently or rest, never a prescription to hold a position for 30 seconds. Use a stable non-rolling chair. Skip any uncomfortable movement. Stop for pain or dizziness. Seek professional guidance if unsure about suitability.
+For adults. The screens, cues and reminders follow the phone's language (34 languages, typed tables in `src/i18n/`; native-speaker review not run). No therapeutic, diagnostic or prevention claims. The animated focus marks are orientation aids. The timer is an opportunity to move gently or rest, never a prescription to hold a position for 30 seconds. Use a stable non-rolling chair. Skip any uncomfortable movement. Stop for pain or dizziness. Seek professional guidance if unsure about suitability.
 
 Content references reviewed 2026-12-18 include [NHS seated movements](https://www.nhs.uk/live-well/exercise/sitting-exercises/) and [Mayo Clinic workplace wrist and forearm guide](https://www.mayoclinic.org/healthy-lifestyle/adult-health/multimedia/forearm-stretches/vid-20084698). The short cues are original and have not received clinical review.
 

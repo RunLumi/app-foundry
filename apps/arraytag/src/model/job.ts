@@ -45,6 +45,11 @@ export type Outcome = { ok: true; job: Job } | { ok: false; why: Refusal };
 const no = (why: Refusal): Outcome => ({ ok: false, why });
 const fold = (s: string): string => s.trim().toLowerCase();
 
+/** The time to stamp a change with. A change after a hand-over is always later than that hand-over, even if the clock went back. */
+export function stamp(job: Job, now: number): number {
+  return Math.max(now, job.sentAt === null ? now : job.sentAt + 1);
+}
+
 export const newJob = (
   { id, name, ref = '', day, note = '' }: Pick<Job, 'id' | 'name' | 'day'> & Partial<Job>,
   now: number,
@@ -73,7 +78,7 @@ export function withFace(
 ): Outcome {
   if (faceOf(job, faceId) === undefined) return no('gone');
   const faces = job.faces.map((f) => (f.id === faceId ? next(f) : f));
-  return { ok: true, job: { ...job, faces, changedAt: quiet ? job.changedAt : now } };
+  return { ok: true, job: { ...job, faces, changedAt: quiet ? job.changedAt : stamp(job, now) } };
 }
 
 type Told = Spot | Refusal;
@@ -100,7 +105,7 @@ export function editJob(
   now: number,
 ): Outcome {
   if (patch.name !== undefined && patch.name.trim() === '') return no('no-name');
-  return { ok: true, job: { ...job, ...patch, changedAt: now } };
+  return { ok: true, job: { ...job, ...patch, changedAt: stamp(job, now) } };
 }
 
 // Faces
@@ -129,7 +134,10 @@ export function addFace(
   if (job.faces.length >= MOST.faces) return no('full');
   const spots = Array.from({ length: face.rows * face.cols }, () => BARE);
   const made: Face = { ...face, name: face.name.trim(), spots, run: null };
-  return { ok: true, job: { ...job, faces: [...job.faces, made], changedAt: now } };
+  return {
+    ok: true,
+    job: { ...job, faces: [...job.faces, made], changedAt: stamp(job, now) },
+  };
 }
 
 export function editFace(
@@ -200,7 +208,7 @@ export function removeFace(job: Job, faceId: string, now: number): Outcome {
       ...job,
       faces: job.faces.filter((f) => f.id !== faceId),
       strands: dropKeys(job.strands, (k) => readKey(k)?.faceId === faceId),
-      changedAt: now,
+      changedAt: stamp(job, now),
     },
   };
 }
@@ -221,8 +229,18 @@ export function switchSpot(job: Job, faceId: string, place: Place, now: number):
 
 // Serials
 
-/** Writes a serial, or corrects one. Correcting is not a swap: the module is the same one. */
-export const placeSerial = (job: Job, faceId: string, place: Place, serial: string, now: number) =>
+/**
+ * Writes a serial, or corrects one. Correcting is not a swap: the module is the same one. `okay` is the installer's
+ * answer that an odd serial is right, given when it was used anyway.
+ */
+export const placeSerial = (
+  job: Job,
+  faceId: string,
+  place: Place,
+  serial: string,
+  now: number,
+  okay = false,
+) =>
   withSpot(
     job,
     faceId,
@@ -232,7 +250,7 @@ export const placeSerial = (job: Job, faceId: string, place: Place, serial: stri
       const last = s.swaps.at(-1);
       const swaps =
         last === undefined ? s.swaps : [...s.swaps.slice(0, -1), { ...last, fresh: serial }];
-      return { ...s, serial, swaps, okay: s.okay && s.serial === serial };
+      return { ...s, serial, swaps, okay: okay || (s.okay && s.serial === serial) };
     },
     now,
   );
@@ -294,7 +312,7 @@ export const takeSwapBack = (job: Job, faceId: string, place: Place, now: number
 
 const withStrands = (job: Job, strands: readonly Strand[], now: number): Outcome => ({
   ok: true,
-  job: { ...job, strands, changedAt: now },
+  job: { ...job, strands, changedAt: stamp(job, now) },
 });
 const labelTrouble = (job: Job, label: string, except?: string): Refusal | null => {
   if (label.trim() === '') return 'no-name';
@@ -391,9 +409,9 @@ export function keepGear(job: Job, gear: Gear, now: number): Outcome {
   const known = job.gear.some((g) => g.id === gear.id);
   if (!known && job.gear.length >= MOST.gear) return no('full');
   const list = known ? job.gear.map((g) => (g.id === gear.id ? gear : g)) : [...job.gear, gear];
-  return { ok: true, job: { ...job, gear: list, changedAt: now } };
+  return { ok: true, job: { ...job, gear: list, changedAt: stamp(job, now) } };
 }
 export const removeGear = (job: Job, id: string, now: number): Outcome => ({
   ok: true,
-  job: { ...job, gear: job.gear.filter((g) => g.id !== id), changedAt: now },
+  job: { ...job, gear: job.gear.filter((g) => g.id !== id), changedAt: stamp(job, now) },
 });

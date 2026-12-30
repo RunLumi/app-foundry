@@ -6,9 +6,11 @@ import * as Notifications from 'expo-notifications';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
 import { useDemoRoute } from '../src/demoRoute.ts';
+import { dayOf } from '../src/domain/days.ts';
 import { clearCopies } from '../src/services/files.ts';
 import { noteOpened, refreshReminders } from '../src/services/reminders.ts';
-import { load, useBook } from '../src/store.ts';
+import { getSnapshot, isDemo, load, useBook } from '../src/store.ts';
+import { restoreSlips } from '../src/slips.ts';
 import { usePalette, useStillness } from '../src/ui/theme.ts';
 import { Unreadable } from '../src/ui/Unreadable.tsx';
 
@@ -19,6 +21,9 @@ const WRITING: readonly string[] = ['/slip', '/customer-edit', '/type-edit'];
 
 // The database is read before the first frame, so the round is there when the app is.
 load();
+// Half-counted door slips from before the app was closed. Only from a book that opened, never in demo mode.
+if (!isDemo && getSnapshot().status === 'ready')
+  restoreSlips(getSnapshot().book, dayOf(new Date()));
 // Copies left from sharing on Android, where the other app may have needed them longer than the sheet was open.
 clearCopies();
 

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { router } from 'expo-router';
-import { TelemetryConsentToggle, useTrack } from '@foundry/telemetry';
+import { Icon } from '@foundry/icons';
+import { TelemetryConsentToggle, useTelemetryConsent, useTrack } from '@foundry/telemetry';
 import { holdCandidate } from '../keep/candidate.ts';
 import { commit, useBoard } from '../keep/store.ts';
 import { writeBackup } from '../logic/backup.ts';
@@ -11,6 +12,7 @@ import { BACKUP_WORDS } from '../logic/words.ts';
 import { pickBackup, sendBackup, sendTable } from '../phone/papers.ts';
 import { Part } from '../ui/Page.tsx';
 import { RowButton } from '../ui/Press.tsx';
+import { Txt } from '../ui/Txt.tsx';
 import { usePaint, useToday } from '../ui/style.ts';
 import { sendUnreadable } from './Broken.tsx';
 
@@ -90,8 +92,20 @@ export function CopySettings() {
   );
 }
 
+/** The statistics switch, or, in a build made without statistics, the plain fact that nothing is sent. */
 export function CountSettings() {
   const paint = usePaint();
+  const { available } = useTelemetryConsent();
+  if (!available) {
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 }}>
+        <Icon name="offline" size={20} color={paint.dim} />
+        <Txt tone="dim" style={{ flex: 1 }}>
+          Your tags stay on this phone. Nothing is sent.
+        </Txt>
+      </View>
+    );
+  }
   return (
     <TelemetryConsentToggle
       p={{

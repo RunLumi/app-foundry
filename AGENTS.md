@@ -21,6 +21,47 @@ What this does not change (the agent's reading of the owner's words; ask the own
 - Signing in, passwords, 2FA codes, CAPTCHAs, payments and new account agreements stay with the owner.
 - Tell the owner about every new rejection or account warning. Resubmit a rejected product only with a changed build or changed store information that answers the store's point.
 
+## App Store banners and screenshots must be superb (owner, 2026-12-31)
+
+The owner's words, in chat on 2026-12-31: "ios app have new banners in app connect, please note into agents.md files to MUST HAVE these banners , make sure banners and screenshot are superb, insanely beautiful , using codex img gen skill . visual are keys to have good download".
+
+Apple calls them creative assets. They show on the product page, in search results and when Apple features the product, on iOS 27 and iPadOS 27 or later.
+
+**Every iPhone and iPad listing must have both banners: the product page header and the search results image.** Apple treats them as optional. We do not.
+
+- **New products and updates:** add both banners to the version before you submit it. A missing banner blocks the submission.
+- **Products already live:** no new version is needed. Upload the banners to Asset Library in App Store Connect and submit them for review on their own. Once approved, choose them for the live version under Header and Search Results.
+
+| Banner | Size in pixels | Safe area for key art | File |
+| --- | --- | --- | --- |
+| Product page header | 3840 x 1646 | 1646 x 661 at x 1097, y 493 | PNG |
+| Search results | 1920 x 1280 to 3840 x 2560 | 2168 x 1030 at x 836, y 765 (at the largest size) | PNG or JPEG |
+| Universal (one file for both) | 5244 x 2950 | 1402 x 962 at x 1921, y 660 | PNG |
+
+No transparency or alpha channel. Two separate banners usually do each job better: the header sets the mood, and the search image shows at a glance what the product does. Check [Apple's sizes](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/) before exporting, because they can change.
+
+**How to make them**
+
+- Make the banner art with the Codex `imagegen` skill, in its built-in `image_gen` mode. Send it no personal data.
+- Start from the product's own `DESIGN.md`: its palette, type and signature object or moment. No two products may share a banner composition, and none may look like a stock template.
+- Show one clear idea with one focal point inside the safe area. Let the background art fill the rest.
+- Generate several different directions, compare them side by side and refine the best one. Do not ship the first result.
+- Prefer art without words, so that one file works in every language. If words help, use one short phrase, set it in the product's own font (not drawn by the image model) and localize it.
+- If the generated image is smaller than Apple's size, upscale it, then check it at 100% for blur, artifacts, broken shapes and false lettering.
+
+**Screenshots**
+
+- The screen inside every screenshot comes from the real build. Use `imagegen` only for the background and art around it. Never use it to draw, repaint or improve the app's interface.
+- Lead with the strongest real moment. The first three matter most, because they can show in search results. Keep captions short.
+- Icon, banners and screenshots must look like one family.
+
+**Before submitting**
+
+- Look at every picture at full size and at search-result size. Then use Preview in App Store Connect for iPhone and iPad, both orientations, light and dark. Redo anything that is cropped, hard to read, generic or merely acceptable.
+- Leave out prices, discounts, web addresses, copyright symbols, awards, Apple badges, other platforms' logos and claims the build does not support. Pictures must suit a 4+ rating, whatever the product's own rating ([guideline 2.3](https://developer.apple.com/app-store/review/guidelines/), [Apple's asset advice](https://developer.apple.com/app-store/asset-best-practices/)).
+- Keep the prompt, the source image and the final export in the product's store folder.
+- The repo's store scripts do not upload these banners yet (checked 2026-12-31). Use App Store Connect in the browser, or add support through the App Store Connect API.
+
 ## First priority: complete all 250 apps
 
 Bring every entry in the [ranked queue](docs/ideas/top-250.md) ([CSV](docs/ideas/top-250.csv)) to store review readiness. This takes priority over earlier portfolio allocations, shortlists, unrelated new ideas and discretionary polish. Protect live users and address urgent defects and store rejections promptly.
@@ -232,6 +273,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 ### Policy
 
 - **On by default, with a Settings switch.** "Share anonymous usage statistics" is on until the person turns it off. Off wipes the queue and install ID, cancels sends and stays off. Never hide, bury or nag about the switch, and never re-enable it.
+- **Every store build carries it, for every app, new or old** (owner, 2026-12-31). If the store's privacy answers still say "Data Not Collected", update the answers first, then submit. Never build without telemetry to fit an old label; if nobody is signed in to change the label, upload the build, hold the submission and add a founder row to `docs/release-queue.md`.
 - **No configuration, no telemetry.** A build without endpoint and key reads, writes and sends nothing, and the switch is hidden. Only allowlisted lifecycle and coarse feature events leave the device, never content.
 
 ### Wire a new app (in `apps/` and `apps/ideas/`, before any other feature)
@@ -245,7 +287,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 ### Build configuration
 
 - Three variables carry it: `TELEMETRY_ENDPOINT` (origin only, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (shared ingestion key, base64url) and `TELEMETRY_KID` (default `v1`). Metro inlines `EXPO_PUBLIC_TELEMETRY_*` copies at bundle time. `scripts/telemetry-env.mjs` maps and validates them without printing (`--check`, `--shell`, `--github-env`). All unset means unconfigured; half-set or malformed fails.
-- **Local store builds** (`scripts/store/local-build.sh ios|android <app-id>`, how apps ship today) clear any `EXPO_PUBLIC_TELEMETRY_*`, load the git-ignored env file if there is one, then validate. With nothing set it stops with `TELEMETRY CONFIG MISSING`; with bad values, `TELEMETRY CONFIG INVALID`. `FOUNDRY_TELEMETRY=off` builds without configuration and that build sends nothing. Never use it for a store build.
+- **Local store builds** (`scripts/store/local-build.sh ios|android <app-id>`, how apps ship today) clear any `EXPO_PUBLIC_TELEMETRY_*`, load the git-ignored env file if there is one, then validate. With nothing set it stops with `TELEMETRY CONFIG MISSING`; with bad values, `TELEMETRY CONFIG INVALID`. There is no off switch: `FOUNDRY_TELEMETRY=off` is refused (owner, 2026-12-31). After the build, `scripts/store/telemetry-bundle.mjs` checks that the signed `.ipa` or `.aab` carries the configuration, and `play-upload.mjs` checks it again.
 - **EAS builds** read EAS environment variables named `EXPO_PUBLIC_TELEMETRY_ENDPOINT`, `_KEY` and `_KID` in the `production` environment only, not GitHub secrets.
 - **GitHub secrets** `TELEMETRY_*` feed only the CI step "Check telemetry build config" (`.github/workflows/ci.yml`), which validates them. No workflow builds store binaries, so a release build is always local or EAS.
 - Preview, emulator and test runs must not get the real key. `release:check` needs `telemetry` evidence: the signed build carries the configuration, and labels and text match `docs/TELEMETRY.md`.

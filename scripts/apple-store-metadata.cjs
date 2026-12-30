@@ -80,6 +80,11 @@ const FALSE_CLAIMS = [
   /no network (access|calls)/i,
   /\bno\b(?![^.]{0,80}third[- ]party)[^.]{0,80}\banalytics\b/i,
   /\bno telemetry\b/i,
+  /\bno (anonymous |usage )+statistics\b/i,
+  /\bno (account|ads|advertising)\b[^.]*\bno statistics\b/i,
+  /sends (us )?nothing(?! to (?!us\b))/i,
+  /nothing is (ever )?(sent|collected)\b(?! to (?!us\b))/i,
+  /\bwe collect nothing\b/i,
   /data not collected/i,
   /collects no data/i,
   /does not collect (any )?data/i,
@@ -250,6 +255,9 @@ function localizedInfo(app, base, update) {
 }
 
 function appleMetadata(app) {
+  if (app.statistics !== undefined) {
+    throw new Error(`${app.name}: remove "statistics". Every app sends anonymous usage statistics (docs/TELEMETRY.md).`);
+  }
   for (const field of ['description', 'promoText', 'releaseNotes', 'purpose']) refuseFalseClaims(app.name, field, app[field]);
   for (const [locale, l] of Object.entries(app.locales ?? {})) {
     for (const field of ['description', 'promoText', 'releaseNotes']) refuseFalseClaims(`${app.name} ${locale}`, field, l[field]);
@@ -293,4 +301,4 @@ function appleMetadata(app) {
   };
 }
 
-module.exports = { appleMetadata, ADVISORY_NONE, USAGE_STATISTICS, FALSE_CLAIMS };
+module.exports = { appleMetadata, ADVISORY_NONE, USAGE_STATISTICS, FALSE_CLAIMS, refuseFalseClaims };

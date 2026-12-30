@@ -46,6 +46,11 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-04 (If this is the first release or a major workflow redesign) Observe at least five target users performing the primary task without coaching. Record actual outcomes and retest changes that affect the findings.
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
+- [ ] UX-91 Repeat on an entry opens a new entry with the same kind, description, amount, category, tax and method dated today, says "Repeating E-…", never copies the note, and an untouched repeat form closes without asking. `repeatValues` unit-tested in `tests/defaults.test.mjs` (2026-12-26). Device run: not run.
+- [ ] UX-92 The quarter screen shows the fiscal-year strip (selected cell by border and the word "selected") and net per category that adds up to the quarter totals to the cent. Unit-tested in `tests/breakdown.test.mjs` (2026-12-26). Screen reader and device run: not run.
+- [ ] UX-93 Search finds entries by description, category, E-number and amount (typed or gross), accent- and case-insensitive, newest first, void lines included; blank and no-match states show the search symbol. Matcher unit-tested in `tests/search.test.mjs` (2026-12-30). Screen run: not run.
+- [ ] UX-94 The quarter screen shares that quarter's entries as CSV with the full-export columns and formula escaping; the pinned header shows "Ends … · N days left"; the restore confirmation names save date, entry date range, rates and closed quarters. Unit-tested in `tests/quarter-csv.test.mjs`, `tests/quarters.test.mjs`, `tests/restore-summary.test.mjs` (2026-12-30). Screen run: not run.
+- [ ] PRIV-90 In a build without the statistics configuration, Settings says "Entries stay on this device. Nothing is sent." and shows no statistics switch; the privacy page says nothing is sent. Code reviewed 2026-12-30; device run: not run.
 - [ ] UX-90 A new entry starts with the rate, tax mode, category and payment method of the newest active entry of the same kind and says "From your last income/expense"; a deleted category or a rate no longer saved falls back; editing and adjusting never pre-fill. Unit tests: `tests/defaults.test.mjs` (2026-12-18). Device: not run.
 
 ## DSN — Design and visual craft
@@ -129,7 +134,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] STORE-05 Verify pricing and purchase behavior match the approved monetization model. A free launch without approved billing has no purchase SDK, paywall, limits tied to payment, or subscription claims.
 - [ ] STORE-06 (If billing is approved) Test purchase, pending, cancellation, unavailable products, restore, expiry, and reinstall in the store test environment. Check disclosures and data access when entitlement changes.
 - [ ] STORE-07 Verify store notes, supported devices and locales, and contact or recovery paths are current and that any unpublished prototype functions are absent from claims.
-- [ ] STORE-90 Translated listings (15 locales, `store-locales.cjs`; Japanese and Korean left out until zero-decimal currencies are supported) say the screens are in English and keep the English limits (no shipped rates, not tax advice, nothing filed). Native-speaker review: not run. App Review notes carry the numbered 2.1 answers (`purpose`, `audience`, `regulated`).
+- [ ] STORE-90 Translated listings (36 locales since 2026-12-26, `store-locales.cjs`; Japanese and Korean left out until zero-decimal currencies are supported) say the screens are in English and keep the English limits (no shipped rates, not tax advice, nothing filed). Native-speaker review: not run. App Review notes carry the numbered 2.1 answers (`purpose`, `audience`, `regulated`).
 
 ## REL — Verification and release
 

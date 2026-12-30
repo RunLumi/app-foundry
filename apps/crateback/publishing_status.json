@@ -4,32 +4,32 @@
   "bundle_id": "app.runlumi.tiniapps.crateback",
   "version": "1.0.0",
   "build": "2",
-  "commit": null,
-  "stage": "built",
+  "commit": "239303e95c96e536a5c135bbaf8426d0733d45d5",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-25T21:20:00+07:00",
+  "updated_at": "2026-12-30T21:35:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
       "store_id": "6851717563",
-      "reason_code": "needs_owner",
-      "reason": "Not submitted. Build 1.0.0 (1) at Apple was made from branch commit 0ee153a2, which is not on origin/main (the pull request was squash-merged), and the store pictures were taken from later code, so it is not sent. The source is now set to build 2; no build 2 exists yet, so 'commit' is empty. Read on 2026-12-25 at 21:12 with the store tool's dry run (storekit submit, nothing sent) against origin/main 808d1060: every check passes for this app: listing text, pictures (iPhone and iPad), review contact and notes, content rights, free price, countries and age rating are at Apple. App Privacy was published on 2026-12-25 (Data Not Linked to You: Device ID and Product Interaction, Analytics, no tracking), as recorded in the work log; not read again in this run. Not checked: any simulator or device, a rival comparison, the pictures by this run.",
-      "next_action": "The owner (or a session allowed to merge) merges the pull request that sets build 2. Then: scripts/store/local-build.sh ios crateback from that main commit with green CI, wait for Apple to process build 2, write the release record and run storekit submit --execute.",
+      "reason_code": null,
+      "reason": "1.0.0 (2) from main 239303e9, built without usage statistics, submitted 2026-12-30 21:31 +07; state WAITING_FOR_REVIEW. App Privacy label over-states (declares Product Interaction and Device ID).",
+      "next_action": "Read Apple's answer. The next build carries usage statistics: founder adds Coarse Location to App Privacy before it is submitted (docs/TELEMETRY.md).",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-25T21:12:00+07:00"
+      "checked_at": "2026-12-30T21:31:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "gate_failed",
-      "reason": "No Play Console record was looked for or created and no signed Android bundle exists. Finished products already waiting for a Play record come first (66 products had no Play record between 12:32 and 12:43 on 2026-12-25). Store pictures need an emulator or simulator, which a schedule-started session may not use. Never run on Android: not checked, and since the owner's rule of 2026-12-25 not required before submission. Play Console was open and signed in in the built-in browser between 12:32 and 12:43; this app's state there was not read.",
-      "next_action": "After the waiting products have their Play records: create the record, build and upload the bundle, answer data safety from docs/TELEMETRY.md, add pictures.",
+      "reason": "No Play Console app. AAB versionCode 2 built from 239303e9 (no statistics), not uploaded. Play's weekly app-creation limit holds until 2027-01-02.",
+      "next_action": "From 2027-01-02: create the Play app, build a new AAB from main with usage statistics (versionCode 2 has none and play-upload refuses it), answer Data safety from docs/TELEMETRY.md, content rating, then production.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2026-12-30T21:35:00+07:00"
     }
   }
 }

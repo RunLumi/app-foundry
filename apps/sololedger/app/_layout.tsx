@@ -31,6 +31,7 @@ function Shell() {
         <Stack.Screen name="rates" options={{ title: 'Tax rates' }} />
         <Stack.Screen name="categories" options={{ title: 'Categories' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="search" options={{ title: 'Search' }} />
         <Stack.Screen name="entry-form" options={{ title: 'Entry', presentation: 'modal' }} />
         <Stack.Screen name="void-form" options={{ title: 'Void entry', presentation: 'modal' }} />
         <Stack.Screen name="reopen-form" options={{ title: 'Reopen quarter', presentation: 'modal' }} />

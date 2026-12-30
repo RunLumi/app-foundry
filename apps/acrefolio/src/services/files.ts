@@ -1,12 +1,13 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { listEntries, listSystems, replaceAll } from '../data/repository';
-import { makeBackup, parseBackup, toCSV, type Backup } from '../domain/property';
+import { BackupError, makeBackup, parseBackup, toCSV, type Backup } from '../domain/property';
+import { s as t } from '../i18n';
 
 const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 
 async function shareFile(name: string, mimeType: string, content: string, title: string): Promise<void> {
-  if (!(await Sharing.isAvailableAsync())) throw new Error('File sharing is not available on this device.');
+  if (!(await Sharing.isAvailableAsync())) throw new Error(t.sharingUnavailable);
   const file = new File(Paths.cache, name);
   file.create({ overwrite: true });
   file.write(content);
@@ -16,14 +17,14 @@ async function shareFile(name: string, mimeType: string, content: string, title:
 /** User-initiated only: nothing leaves the device unless the owner picks a destination. */
 export async function shareServiceCSV(): Promise<number> {
   const [systems, entries] = await Promise.all([listSystems(), listEntries()]);
-  await shareFile('acrefolio-service-history.csv', 'text/csv', toCSV(systems, entries), 'Export service history');
+  await shareFile('acrefolio-service-history.csv', 'text/csv', toCSV(systems, entries), t.exportDialog);
   return entries.length;
 }
 
 export async function shareBackup(): Promise<void> {
   const [systems, entries] = await Promise.all([listSystems(), listEntries()]);
   const stamp = new Date().toISOString().slice(0, 10);
-  await shareFile(`acrefolio-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(systems, entries, new Date()), null, 2), 'Save Acrefolio backup');
+  await shareFile(`acrefolio-backup-${stamp}.json`, 'application/json', JSON.stringify(makeBackup(systems, entries, new Date()), null, 2), t.backupDialog);
 }
 
 /** Opens the system picker and validates the whole file. Returns null if the owner cancels. */
@@ -31,7 +32,7 @@ export async function pickBackup(): Promise<Backup | null> {
   const picked = await File.pickFileAsync({ mimeTypes: ['application/json', 'text/plain', '*/*'] });
   if (picked.canceled) return null;
   const file = picked.result;
-  if ((file.size ?? 0) > MAX_BACKUP_BYTES) throw new RangeError('That file is too large to be an Acrefolio backup.');
+  if ((file.size ?? 0) > MAX_BACKUP_BYTES) throw new BackupError('too-large', 'That file is too large to be an Acrefolio backup.');
   return parseBackup(await file.text());
 }
 

@@ -4,10 +4,9 @@ import type { IconName } from '@foundry/icons';
 import { router, useFocusEffect } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
 import { useReviewAtRest } from '@foundry/review-request';
-import {
-  describeNextFeed, describeSinceMeal, formatGrams, SEX_LABELS, type AnimalSummary, type QuickAction,
-} from '../src/domain/roster';
-import { formatDayRelative } from '../src/domain/dates';
+import type { AnimalSummary, QuickAction } from '../src/domain/roster';
+import { caps, locale, s as t } from '../src/i18n';
+import { day, dayRelative, grams, nextFeed, sinceMeal } from '../src/i18n/format';
 import { review } from '../src/review';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import {
@@ -15,21 +14,26 @@ import {
 } from '../src/ui/components';
 import { useScaleTheme } from '../src/ui/theme';
 
-const QUICK_WORD: Readonly<Record<QuickAction, string>> = { fed: 'Fed', refused: 'Refused', shed: 'Shed' };
+const QUICK_SPOKEN: Readonly<Record<QuickAction, (name: string) => string>> = {
+  fed: t.logFedSpoken, refused: t.logRefusedSpoken, shed: t.logShedSpoken,
+};
+const QUICK_LOGGED: Readonly<Record<QuickAction, (name: string) => string>> = {
+  fed: t.fedLogged, refused: t.refusedLogged, shed: t.shedLogged,
+};
 const QUICK_ICON: Readonly<Record<QuickAction, IconName>> = { fed: 'feed', refused: 'refuse', shed: 'shed' };
 
 interface Undoable { readonly token: string; readonly eventId: string; readonly message: string; readonly feed: boolean }
 
 function subtitle(s: AnimalSummary): string {
   const a = s.animal;
-  return [a.species, a.morph, a.sex === 'unknown' ? '' : SEX_LABELS[a.sex]].filter(Boolean).join(' · ');
+  return [a.species, a.morph, a.sex === 'unknown' ? '' : t.sex[a.sex]].filter(Boolean).join(' · ');
 }
 
 function extraLine(s: AnimalSummary, today: string): string | null {
   const parts: string[] = [];
-  if (s.refusals > 0) parts.push(`Refused the last ${s.refusals === 1 ? 'offer' : `${s.refusals} offers`}`);
-  if (s.lastShed) parts.push(`Last shed ${formatDayRelative(s.lastShed.date, today)}`);
-  if (s.trend) parts.push(`Last weight ${formatGrams(s.trend.latest.grams)}`);
+  if (s.refusals > 0) parts.push(t.refusedLast(s.refusals));
+  if (s.lastShed) parts.push(t.lastShedWhen(dayRelative(s.lastShed.date, today, t, locale)));
+  if (s.trend) parts.push(t.lastWeightIs(grams(s.trend.latest.grams, t, locale)));
   return parts.length ? parts.join(' · ') : null;
 }
 
@@ -73,9 +77,9 @@ export default function Roster() {
     try {
       const event = await quickLog(s, action);
       countFeed(pending);
-      setPending({ token: event.id, eventId: event.id, message: `${QUICK_WORD[action]} logged for ${s.animal.name}`, feed: action !== 'shed' });
-    } catch (e: unknown) {
-      setMessage(e instanceof Error ? e.message : 'That entry could not be saved.');
+      setPending({ token: event.id, eventId: event.id, message: QUICK_LOGGED[action](s.animal.name), feed: action !== 'shed' });
+    } catch {
+      setMessage(t.entrySaveFailed);
     } finally {
       setBusy(false);
     }
@@ -87,24 +91,24 @@ export default function Roster() {
     setPending(null);
     try {
       await undo(current.eventId);
-    } catch (e: unknown) {
-      setMessage(e instanceof Error ? e.message : 'That entry could not be removed.');
+    } catch {
+      setMessage(t.entryRemoveFailed);
     }
   };
 
   const actionsFor = (s: AnimalSummary): QuickActionSpec[] => [
     ...(['fed', 'refused', 'shed'] as const).map((action) => ({
       key: action,
-      label: QUICK_WORD[action].toUpperCase(),
+      label: caps(t.quick[action]),
       icon: QUICK_ICON[action],
-      a11y: `Log ${QUICK_WORD[action].toLowerCase()} today for ${s.animal.name}`,
+      a11y: QUICK_SPOKEN[action](s.animal.name),
       onPress: () => void log(s, action),
     })),
     {
       key: 'weigh',
-      label: 'WEIGH',
+      label: caps(t.quick.weigh),
       icon: 'weight' as const,
-      a11y: `Log a weight for ${s.animal.name}`,
+      a11y: t.logWeightSpoken(s.animal.name),
       onPress: () => router.push({ pathname: '/event-form', params: { animalId: s.animal.id, kind: 'weight' } }),
     },
   ];
@@ -113,17 +117,17 @@ export default function Roster() {
   const feedToday = summaries.filter((s) => s.feedStatus === 'today').length;
   const tally = summaries.length
     ? [
-      `${summaries.length} animal${summaries.length === 1 ? '' : 's'}`,
-      feedToday ? `${feedToday} feeding day${feedToday === 1 ? '' : 's'} today` : '',
-      pastDay ? `${pastDay} past feeding day${pastDay === 1 ? "" : "s"}` : '',
+      t.animalsCount(summaries.length),
+      feedToday ? t.feedingToday(feedToday) : '',
+      pastDay ? t.pastFeeding(pastDay) : '',
     ].filter(Boolean).join(' · ')
     : undefined;
 
-  const settings = <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />;
+  const settings = <IconButton icon="settings" label={t.settings} onPress={() => router.push('/settings')} />;
 
   return (
     <Screen
-      footer={summaries.length ? <Button icon="add" label="Add animal" onPress={addAnimal} /> : undefined}
+      footer={summaries.length ? <Button icon="add" label={t.addAnimal} onPress={addAnimal} /> : undefined}
       overlay={pending ? (
         <UndoSnackbar token={pending.token} message={pending.message} onUndo={() => void undoPending()} onTimeout={() => {
           if (countFeed(pending)) review.atRest(() => here.current && calm.current);
@@ -131,15 +135,15 @@ export default function Roster() {
         }} />
       ) : null}
     >
-      <LampHeader icon="animal" kicker={`Roster · ${today}`} title="Your animals" note={tally} right={settings} />
-      {error ? <Banner tone="error" text={`Records could not be opened: ${error}`} /> : null}
+      <LampHeader icon="animal" kicker={t.rosterKicker(day(today, today, locale))} title={t.yourAnimals} note={tally} right={settings} />
+      {error ? <Banner tone="error" text={t.recordsOpenFailed(error)} /> : null}
       {message ? <Banner tone="error" text={message} onDismiss={() => setMessage(null)} /> : null}
-      {loading ? <ActivityIndicator accessibilityLabel="Loading records" color={p.accent} /> : null}
+      {loading ? <ActivityIndicator accessibilityLabel={t.loadingRecords} color={p.accent} /> : null}
 
       {!loading && summaries.length === 0 ? (
-        <EmptyState icon="animal" title="Label your first enclosure.">
-          <Body muted>Tap Fed, Refused, Shed or Weigh on a tile. On this device, no account.</Body>
-          <Button icon="add" label="Add animal" onPress={addAnimal} />
+        <EmptyState icon="animal" title={t.emptyTitle}>
+          <Body muted>{t.emptyBody}</Body>
+          <Button icon="add" label={t.addAnimal} onPress={addAnimal} />
         </EmptyState>
       ) : null}
 
@@ -149,13 +153,13 @@ export default function Roster() {
           <AnimalTile
             key={s.animal.id}
             name={s.animal.name}
-            code={s.animal.enclosure || s.animal.species || 'No enclosure label'}
+            code={s.animal.enclosure || s.animal.species || t.noEnclosure}
             subtitle={subtitle(s)}
             status={s.feedStatus}
-            mealFigure={d === null ? '—' : d < 0 ? '?' : `${d}d`}
-            mealCaption={d === null ? 'no meal logged' : 'since last meal'}
-            mealA11y={describeSinceMeal(s)}
-            feedLine={describeNextFeed(s)}
+            mealFigure={d === null ? '—' : d < 0 ? '?' : t.mealFigure(d)}
+            mealCaption={d === null ? t.noMealCaption : t.sinceMealCaption}
+            mealA11y={sinceMeal(s, t)}
+            feedLine={nextFeed(s, t)}
             extra={extraLine(s, today)}
             actions={actionsFor(s)}
             disabled={busy}
@@ -166,15 +170,13 @@ export default function Roster() {
 
       {summaries.length > 0 ? (
         <>
-          <SectionLabel icon="info">About these numbers</SectionLabel>
-          <Body muted>
-            Feeding days come only from your own intervals. ScaleRota doesn&apos;t assess health; if you&apos;re worried, contact a reptile vet.
-          </Body>
+          <SectionLabel icon="info">{t.aboutNumbers}</SectionLabel>
+          <Body muted>{t.aboutNumbersBody}</Body>
         </>
       ) : null}
 
       {!pro.isPro && summaries.length >= PRO_PLAN.freeAssetLimit ? (
-        <Body muted>Free covers one animal. Pro adds more animals, reminders, export and backup.</Body>
+        <Body muted>{t.freeLimitNote}</Body>
       ) : null}
     </Screen>
   );

@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require() (CommonJS). */
 // App Store listing draft. Not pushed to any store. Review contact name and phone come from env vars.
-// App Privacy answers, entered by hand (docs/TELEMETRY.md): Data Not Linked to You: Usage Data (Product Interaction)
-// and Identifiers (Device ID), both for Analytics. No tracking. The release is always automatic after approval:
+// Every build after 1.0.0 carries the anonymous usage statistics (owner, 2026-12-31). Before such a build is submitted,
+// App Privacy must say so: the answers are in docs/TELEMETRY.md. The 1.0.0 build sent on 2026-12-30 has none.
+// The release is always automatic after approval:
 // apple-store-metadata.cjs sets automaticRelease to true for every app; it is repeated here so that it can be read.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
@@ -10,6 +11,7 @@ module.exports = appleMetadata({
   slug: 'crateback',
   name: 'Crateback',
   free: true,
+  locales: require('./store-locales.cjs'),
   automaticRelease: true,
   reminders: true,
   title: 'Crateback: Crate Tracker',
@@ -38,9 +40,9 @@ module.exports = appleMetadata({
   audience:
     'owners and drivers of small wholesale rounds, such as dairies, bakeries, produce and drinks suppliers, who deliver in their own returnable crates.',
   services:
-    'Only our own anonymous usage statistics, described at the end of this answer. There is no account, login, advertising, AI service or payment processor. Optional local notifications are requested only after the first booked stop, or when the user turns one on in Settings. The system review prompt may appear after repeat use.',
+    'None. There is no account, login, advertising, AI service or payment processor. Optional local notifications are requested only after the first booked stop, or when the user turns one on in Settings. The system review prompt may appear after repeat use.',
   regulated:
     "not applicable. Crateback counts containers. An optional value per crate type is a reference figure on the user's own screen; the app takes no payments and issues no invoices.",
   description:
-    'At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and "Same as last" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer\'s balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. The app sends us anonymous usage statistics (app opens, session length, feature counts, never your entries) unless you switch that off in Settings.',
+    'At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and "Same as last" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer\'s balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. Anonymous usage statistics are on until you turn them off in Settings.',
 });

@@ -3,7 +3,9 @@ import { Alert } from 'react-native';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { canAddAsset } from '@foundry/pro-access';
 import { deleteSystem, saveSystem } from '../src/data/repository';
-import { makeSystem, MAX_INTERVAL_MONTHS, newId, SYSTEM_KINDS, SYSTEM_LABELS, type SystemKind } from '../src/domain/property';
+import { makeSystem, MAX_INTERVAL_MONTHS, newId, SYSTEM_KINDS, type SystemKind } from '../src/domain/property';
+import { locale, s as t } from '../src/i18n';
+import { inputMessage } from '../src/i18n/format';
 import { PRO_PLAN, usePro, useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, DateField, Field, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -32,9 +34,9 @@ export default function SystemForm() {
       repeat();
       return;
     }
-    Alert.alert('Discard changes?', 'Your edits on this screen have not been saved.', [
-      { text: 'Keep editing', style: 'cancel' },
-      { text: 'Discard', style: 'destructive', onPress: () => repeat() },
+    Alert.alert(t.discardTitle, t.discardBody, [
+      { text: t.keepEditing, style: 'cancel' },
+      { text: t.discard, style: 'destructive', onPress: () => repeat() },
     ]);
   });
 
@@ -42,7 +44,7 @@ export default function SystemForm() {
     setError(null);
     const months = interval.trim() ? Number(interval.trim()) : null;
     if (months !== null && (!Number.isInteger(months) || months < 1 || months > MAX_INTERVAL_MONTHS)) {
-      setError(`Repeat interval must be a whole number from 1 to ${MAX_INTERVAL_MONTHS}.`);
+      setError(t.errInterval(MAX_INTERVAL_MONTHS));
       return;
     }
     if (!existing && !canAddAsset(PRO_PLAN, systems.length, pro.isPro).allowed) {
@@ -59,7 +61,7 @@ export default function SystemForm() {
       doneRef.current = true;
       router.back();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'This system could not be saved.');
+      setError(inputMessage(e, t, locale) ?? t.systemSaveFailed);
     } finally {
       setSaving(false);
     }
@@ -69,19 +71,19 @@ export default function SystemForm() {
     if (!existing) return;
     const count = entries.filter((e) => e.systemId === existing.id).length;
     Alert.alert(
-      `Delete ${existing.name}?`,
-      count ? `This also deletes ${count} logged service${count === 1 ? '' : 's'}. This cannot be undone.` : 'This cannot be undone.',
+      t.deleteSystemTitle(existing.name),
+      count ? t.deleteSystemWithServices(count) : t.cannotUndo,
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Delete', style: 'destructive', onPress: async () => {
+          text: t.delete, style: 'destructive', onPress: async () => {
             try {
               await deleteSystem(existing.id);
               await refresh();
               doneRef.current = true;
               router.dismissTo('/');
-            } catch (e: unknown) {
-              setError(e instanceof Error ? e.message : 'This system could not be deleted.');
+            } catch {
+              setError(t.systemDeleteFailed);
             }
           },
         },
@@ -90,23 +92,23 @@ export default function SystemForm() {
   };
 
   return (
-    <Screen footer={<Button icon="save" label={existing ? 'Save' : 'Add system'} accessibilityLabel={existing ? 'Save changes' : undefined} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="save" label={existing ? t.save : t.addSystem} accessibilityLabel={existing ? t.saveChanges : undefined} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Field label="Name or location" value={name} onChangeText={setName} placeholder="e.g. Back field septic tank" maxLength={60} autoFocus={!existing} returnKeyType="done" />
-      <Choice label="System type" options={SYSTEM_KINDS} labels={SYSTEM_LABELS} value={kind} onChange={setKind} />
+      <Field label={t.nameLabel} value={name} onChangeText={setName} placeholder={t.namePlaceholder} maxLength={60} autoFocus={!existing} returnKeyType="done" />
+      <Choice label={t.systemType} options={SYSTEM_KINDS} labels={t.systemKind} value={kind} onChange={setKind} />
       <Field
-        label="Repeat every (months)"
+        label={t.repeatLabel}
         value={interval}
         onChangeText={(t) => setInterval(t.replace(/[^0-9]/g, ''))}
         keyboardType="number-pad"
-        placeholder="Optional"
-        help="Use your contractor's or manual's schedule. Acrefolio suggests none."
+        placeholder={t.optional}
+        help={t.repeatHelp}
         maxLength={3}
       />
-      <DateField label="Next due date (optional)" value={due} onChange={setDue} optional />
-      <Body muted>A set date applies until you log a service on or after it.</Body>
-      <Field label="Notes" value={notes} onChangeText={setNotes} placeholder="Tank size, lid location, permit number…" multiline maxLength={500} />
-      {existing ? <Button kind="danger" icon="delete" label="Delete system" accessibilityLabel="Delete system and its history" onPress={remove} /> : null}
+      <DateField label={t.dueLabel} value={due} onChange={setDue} optional />
+      <Body muted>{t.dueRule}</Body>
+      <Field label={t.notesLabel} value={notes} onChangeText={setNotes} placeholder={t.notesPlaceholder} multiline maxLength={500} />
+      {existing ? <Button kind="danger" icon="delete" label={t.deleteSystem} accessibilityLabel={t.deleteSystemSpoken} onPress={remove} /> : null}
     </Screen>
   );
 }

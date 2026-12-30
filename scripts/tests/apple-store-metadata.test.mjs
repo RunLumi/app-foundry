@@ -121,3 +121,24 @@ test('review notes item 5 names the languages a multilingual build ships', () =>
   assert.match(notes, /^5\. .*follows the device language \(3 languages;/m);
   assert.doesNotMatch(notes, /English only/);
 });
+
+test('no app can opt out of usage statistics, or say that it sends nothing', () => {
+  for (const statistics of [false, true]) {
+    assert.throws(() => appleMetadata(app({ free: true, statistics })), /remove "statistics"/);
+  }
+  assert.ok(appleMetadata(app({ free: true })).apple.review.notes.includes(USAGE_STATISTICS));
+  for (const description of [
+    'It sends us nothing.',
+    'It sends nothing to us.',
+    'Nothing is sent.',
+    'We collect nothing.',
+    'No usage statistics.',
+    'No account, no statistics.',
+    'Nothing leaves your phone.',
+  ]) {
+    assert.throws(() => appleMetadata(app({ free: true, description })), /usage statistics/);
+  }
+  for (const description of ['It sends nothing to any tax authority.', 'No charts, no statistics to learn.']) {
+    assert.doesNotThrow(() => appleMetadata(app({ free: true, description })));
+  }
+});

@@ -6,6 +6,7 @@ import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { open, store, useStore } from '../src/keep/roofs.ts';
 import { sweep } from '../src/phone/files.ts';
 import { noteVisit } from '../src/phone/nudges.ts';
@@ -36,6 +37,7 @@ export default function Layout() {
   const calm = useCalm();
   const path = usePathname();
   const { phase, prefsLost } = useStore();
+  useDemoRoute();
   const here = useRef(path);
   useEffect(() => {
     here.current = path;

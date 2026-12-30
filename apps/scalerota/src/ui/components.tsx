@@ -8,7 +8,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@foundry/icons';
 import { dateKey, fromDateKey, type FeedStatus } from '../domain/roster';
 import { hapticSelection } from './haptics';
-import { FEED_WORD, feedColor, fonts, MAX_WIDTH, MIN_TARGET, space, useReducedMotion, useScaleTheme } from './theme';
+import { caps, isRTL, locale, s as t } from '../i18n';
+import { fullDay } from '../i18n/format';
+import { feedColor, fonts, MAX_WIDTH, MIN_TARGET, space, useReducedMotion, useScaleTheme } from './theme';
 
 function ScreenFooter({ footer }: { footer: ReactNode }) {
   const { p } = useScaleTheme();
@@ -124,7 +126,7 @@ export function FeedTag({ status }: { status: FeedStatus }) {
   return (
     <View style={styles.tag}>
       <Icon name={FEED_ICON[status]} size={13} color={c} weight="bold" />
-      <Text style={[styles.tagText, { color: c }]}>{FEED_WORD[status]}</Text>
+      <Text style={[styles.tagText, { color: c }]}>{caps(t.feedWord[status])}</Text>
     </View>
   );
 }
@@ -175,8 +177,8 @@ export function AnimalTile(props: AnimalTileProps) {
     <View style={[styles.tile, { backgroundColor: p.tile, borderColor: p.rule }]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${props.name}${props.subtitle ? `, ${props.subtitle}` : ''}. ${FEED_WORD[props.status].toLowerCase()}. ${props.mealA11y}. ${props.feedLine}.${props.extra ? ` ${props.extra}.` : ''}`}
-        accessibilityHint="Opens the care log. Actions log fed, refused, shed or weight."
+        accessibilityLabel={`${props.name}${props.subtitle ? `, ${props.subtitle}` : ''}. ${t.feedWord[props.status]}. ${props.mealA11y}. ${props.feedLine}.${props.extra ? ` ${props.extra}.` : ''}`}
+        accessibilityHint={t.tileHint}
         accessibilityActions={[{ name: 'activate' }, ...props.actions.map((a) => ({ name: a.key, label: a.a11y }))]}
         onAccessibilityAction={(e: AccessibilityActionEvent) => {
           const name = e.nativeEvent.actionName;
@@ -194,7 +196,7 @@ export function AnimalTile(props: AnimalTileProps) {
         <View style={styles.tileBody}>
           <View style={styles.nameRow}>
             <Text style={[styles.tileName, { color: p.ink }]}>{props.name}</Text>
-            <Icon name="chevronRight" size={18} color={p.muted} weight="semibold" />
+            <Icon name={isRTL ? 'chevronLeft' : 'chevronRight'} size={18} color={p.muted} weight="semibold" />
           </View>
           {props.subtitle ? <Text style={[styles.tileSub, { color: p.muted }]}>{props.subtitle}</Text> : null}
           <View style={styles.statRow}>
@@ -364,15 +366,15 @@ export function DateField({ label, value, onChange, optional = false }: {
       <View style={styles.dateRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${value ?? 'not set'}`}
-          accessibilityHint="Opens a date picker"
+          accessibilityLabel={`${label}: ${value ? fullDay(value, locale) : t.notSet}`}
+          accessibilityHint={t.dateHint}
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.tile, borderColor: p.rule }]}
         >
           <Icon name="calendar" size={20} color={p.accent} weight="semibold" />
-          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose date'}</Text>
+          <Text style={[styles.dateText, { color: value ? p.ink : p.muted }]}>{value ? fullDay(value, locale) : t.chooseDate}</Text>
         </Pressable>
-        {optional && value ? <IconButton icon="close" label={`Clear ${label}`} onPress={() => onChange(null)} /> : null}
+        {optional && value ? <IconButton icon="close" label={t.clearField(label)} onPress={() => onChange(null)} /> : null}
       </View>
       {open ? (
         <DateTimePicker
@@ -396,7 +398,7 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
     <View accessibilityRole="alert" style={[styles.banner, { borderColor: c, backgroundColor: p.tint }]}>
       <Icon name={tone === 'error' ? 'overdue' : 'info'} size={20} color={c} />
       <Text style={[styles.bannerText, { color: c }]}>{text}</Text>
-      {onDismiss ? <IconButton icon="close" bare label="Dismiss message" onPress={onDismiss} /> : null}
+      {onDismiss ? <IconButton icon="close" bare label={t.dismiss} onPress={onDismiss} /> : null}
     </View>
   );
 }
@@ -423,14 +425,14 @@ export function UndoSnackbar({ token, message, onUndo, onTimeout }: {
   timeoutRef.current = onTimeout;
 
   useEffect(() => {
-    AccessibilityInfo.announceForAccessibility(`${message}. Undo available.`);
+    AccessibilityInfo.announceForAccessibility(t.undoAvailable(message));
     if (reduced) enter.setValue(1);
     else {
       enter.setValue(0);
       Animated.timing(enter, { toValue: 1, duration: 180, useNativeDriver: true }).start();
     }
-    const t = setTimeout(() => timeoutRef.current(), UNDO_MS);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => timeoutRef.current(), UNDO_MS);
+    return () => clearTimeout(timer);
   }, [token, message, reduced, enter]);
 
   const translateY = enter.interpolate({ inputRange: [0, 1], outputRange: [24, 0] });
@@ -441,9 +443,9 @@ export function UndoSnackbar({ token, message, onUndo, onTimeout }: {
     >
       <View style={[styles.snack, { backgroundColor: p.snack }]}>
         <Text style={[styles.snackText, { color: p.onSnack }]}>{message}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Undo: ${message}`} onPress={onUndo} style={styles.snackButton}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.undoSpoken(message)} onPress={onUndo} style={styles.snackButton}>
           <Icon name="undo" size={18} color={p.snackAction} weight="semibold" />
-          <Text style={[styles.snackAction, { color: p.snackAction }]}>UNDO</Text>
+          <Text style={[styles.snackAction, { color: p.snackAction }]}>{caps(t.undo)}</Text>
         </Pressable>
       </View>
     </Animated.View>

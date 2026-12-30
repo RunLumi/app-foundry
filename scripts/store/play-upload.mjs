@@ -21,6 +21,7 @@ import { readFileSync } from 'node:fs';
 import { existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { bundleHasTelemetry } from './telemetry-bundle.mjs';
 
 const API = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications';
 const UPLOAD = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications';
@@ -38,6 +39,12 @@ const track = trackIndex >= 0 ? rest[trackIndex + 1] : 'internal';
 if (!['internal', 'alpha', 'beta', 'production'].includes(track)) fail(`unknown track ${track}`);
 const commit = rest.includes('--commit');
 const status = rest.includes('--draft') ? 'draft' : 'completed';
+try {
+  if (!bundleHasTelemetry(aabPath))
+    fail(`${aabPath} was built without usage statistics (docs/TELEMETRY.md); build it again`);
+} catch (error) {
+  fail(error.message);
+}
 
 const root = new URL('../..', import.meta.url).pathname;
 const appJson = JSON.parse(readFileSync(join(root, 'apps', appId, 'app.json'), 'utf8')).expo;
@@ -54,6 +61,16 @@ for (const [field, max] of [
   if (listing[field].length > max)
     fail(`store/play.json: ${field} is ${listing[field].length} characters (max ${max})`);
 }
+
+const { refuseFalseClaims } = createRequire(import.meta.url)('../apple-store-metadata.cjs');
+function refuseClaims(where, texts) {
+  try {
+    for (const [field, text] of Object.entries(texts)) refuseFalseClaims(where, field, text);
+  } catch (error) {
+    fail(error.message);
+  }
+}
+refuseClaims('store/play.json', listing);
 
 /** App Store Connect locale → Google Play language code. */
 const PLAY_LANGUAGE = {
@@ -126,6 +143,7 @@ if (existsSync(localesFile)) {
       shortDescription: l.playShort,
       fullDescription: l.playFull,
     };
+    refuseClaims(`store-locales.cjs ${locale}`, entry);
     for (const [field, max] of [
       ['title', 30],
       ['shortDescription', 80],

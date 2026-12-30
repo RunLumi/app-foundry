@@ -269,7 +269,28 @@ export function weekly(now: number, history: number[]) {
     const date = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i - 6, 12);
     return {
       day: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][date.getDay()],
+      /** 0 = Sunday; screens name the day in the app language. */
+      weekday: date.getDay(),
       count: history.filter((t) => dayKey(new Date(t)) === dayKey(date)).length,
     };
   });
+}
+/**
+ * "Swap move": the other move of the same area, so the area shown in the header stays true.
+ * Moves come in pairs per area (indexes 2a and 2a + 1); swapping twice returns the first move.
+ */
+export function swapMove(index: number): number {
+  const m = moves[index];
+  if (!m) return 0;
+  const sibling = moves.findIndex((o, i) => i !== index && o.area === m.area);
+  return sibling < 0 ? index : sibling;
+}
+export type Cleared = { history: number[]; lastBreak: number };
+/** Clearing history keeps what it removed, so Undo can put back the same times and last break. */
+export function clearHistory(history: readonly number[], lastBreak: number) {
+  return {
+    history: [] as number[],
+    lastBreak: 0,
+    undo: { history: [...history], lastBreak } as Cleared,
+  };
 }
