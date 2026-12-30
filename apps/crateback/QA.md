@@ -41,7 +41,7 @@ A stop is booked in 8 touches or fewer when up to six crates move in total, or w
 1. **Look-alike risk (Apple 4.3), for a person to judge.** Screens, controls, listing and site pages were written for this app. These plumbing files still have the same structure as Shelfdue's: `app/_layout.tsx` (load, reminder taps, provider, stack), `src/act.ts`, `src/useToday.ts`, `src/services/files.ts`, `src/services/reminders.ts`, the `cell` function in `src/domain/csv.ts`, and the project files (`app.json`, `eas.json`, `package.json`, `tsconfig.json`). The site pages use the shared templates of the site. Only running builds side by side can settle how alike the apps look.
 2. One customer's records cannot be deleted, only retired. Removing data means deleting the app. The privacy page says so.
 3. Records that could not be read can be saved as a file, but the app cannot repair or restore that file.
-4. A half-counted slip is kept in memory only. It is lost if the system closes the app.
+4. ~~A half-counted slip is kept in memory only.~~ Since 2026-12-30 every change to a slip is saved as one row (`slips`) and brought back at the next start for customers and types that still exist, for up to 7 days (`src/domain/slipsave.ts`, 26 tests). Not seen on a device. If the first start shows the unreadable-book screen and Try again then works, saved slips are not brought back in that session.
 5. "Same as last" repeats the last stop on which something went out. A later stop that only collected crates is passed over.
 6. The search on the Round (from twelve customers) and "Same as last" were not in the first design brief.
 
@@ -51,3 +51,9 @@ A stop is booked in 8 touches or fewer when up to six crates move in total, or w
 - **Limit of the counts:** `csv_exported` and `backup_saved` are counted when the share sheet closes, also when it was cancelled. On Android the system does not report a cancelled text share, so `statement_shared` and `slip_shared` count those too. Read all four as "opened the share sheet".
 - Reminders: local only, asked after a booked stop until there is an answer, or when a kind is ticked in Settings. Nothing is scheduled before a yes. The planner's stop after two ignored reminders cannot normally trigger, because one reminder at most is pending and planning runs only while the app is open.
 - The site pages are not deployed. Merging to `main` deploys them.
+
+## 2026-12-30 app-improve run (20261230-2013)
+
+Added: All back on the door slip, saved half-counted slips, a "Nothing is sent" line in Settings for builds without
+statistics, 38 translated App Store listings, a Play listing. App tests 127/127, `check`, `lint`, `doctor` exit 0.
+Still never run on a simulator or device. See `docs/app-improve-runs/20261230-2013-crateback.md`.
