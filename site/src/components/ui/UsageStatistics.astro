@@ -25,7 +25,7 @@ const { appName } = Astro.props;
 <p>What is never sent:</p>
 <ul>
   <li>anything you enter, such as records, notes, names, amounts, dates or any other text;</li>
-  <li>hardware IDs, advertising IDs or your location;</li>
+  <li>hardware IDs, advertising IDs or your precise location;</li>
   <li>your contacts.</li>
 </ul>
 <p>
@@ -39,6 +39,10 @@ const { appName } = Astro.props;
   and the random install ID on your device. {appName} works the same with it off, and it still works offline.
 </p>
 <p>
-  App Store privacy answers: Data Not Linked to You: Usage Data and Identifiers. Data Used to Track You: none. Data
-  Linked to You: none.
+  In App Store terms, these statistics are Data Not Linked to You: Usage Data, Identifiers and Coarse Location (the
+  country). None of it is used to track you.
+</p>
+<p>
+  Some versions of {appName} may have been made without these statistics. If Settings in your copy has no switch called
+  Share anonymous usage statistics, that version sends us none.
 </p>

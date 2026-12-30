@@ -73,16 +73,6 @@ function screenshots(appDir) {
 const USAGE_STATISTICS =
   'Anonymous usage statistics: app opens, session length and feature counts, sent encrypted to our own server (telemetry.runlumi.app) with a random install ID. Not linked to the user, not used for tracking, never any content the user enters. On by default; Settings > Share anonymous usage statistics turns it off. The app works fully offline.';
 
-/**
- * For an app whose store builds are made with FOUNDRY_TELEMETRY=off (`statistics: false`), so App Privacy is
- * "Data Not Collected": the notes say the build sends nothing instead of USAGE_STATISTICS.
- */
-const NO_STATISTICS =
-  'Usage statistics: none. This build is made without usage statistics and sends nothing; Settings shows no statistics switch. The app works fully offline.';
-
-/** The closing sentence of the external-services answer for this app. */
-const statisticsNote = (app) => (app.statistics === false ? NO_STATISTICS : USAGE_STATISTICS);
-
 /** English claims that became false when usage statistics were turned on. */
 const FALSE_CLAIMS = [
   /no network requests/i,
@@ -90,6 +80,11 @@ const FALSE_CLAIMS = [
   /no network (access|calls)/i,
   /\bno\b(?![^.]{0,80}third[- ]party)[^.]{0,80}\banalytics\b/i,
   /\bno telemetry\b/i,
+  /\bno (anonymous |usage )+statistics\b/i,
+  /\bno (account|ads|advertising)\b[^.]*\bno statistics\b/i,
+  /sends (us )?nothing(?! to (?!us\b))/i,
+  /nothing is (ever )?(sent|collected)\b(?! to (?!us\b))/i,
+  /\bwe collect nothing\b/i,
   /data not collected/i,
   /collects no data/i,
   /does not collect (any )?data/i,
@@ -97,8 +92,8 @@ const FALSE_CLAIMS = [
   /no data leaves/i,
 ];
 
-function refuseFalseClaims(name, field, text, app) {
-  if (typeof text !== 'string' || app?.statistics === false) return;
+function refuseFalseClaims(name, field, text) {
+  if (typeof text !== 'string') return;
   for (const claim of FALSE_CLAIMS) {
     if (claim.test(text)) {
       throw new Error(`${name}: ${field} says "${text.match(claim)[0]}", but the app sends anonymous usage statistics (docs/TELEMETRY.md).`);
@@ -144,14 +139,14 @@ function regionalAnswer(app) {
  */
 function freeReviewNotes(app) {
   if (!app.audience) throw new Error(`${app.name}: set audience with purpose for the App Review notes.`);
-  refuseFalseClaims(app.name, 'services', app.services, app);
+  refuseFalseClaims(app.name, 'services', app.services);
   const services = [
     app.services ??
       [
         'There is no account, login, advertising, AI service or payment processor.',
         app.reminders ? 'Reminders are local notifications, requested only when the user turns a reminder on.' : 'The app uses no notifications.',
       ].join(' '),
-    statisticsNote(app),
+    USAGE_STATISTICS,
   ].join(' ');
   return [
     `2. Purpose and audience: ${app.purpose} Audience: ${app.audience}`,
@@ -172,7 +167,7 @@ function reviewNotes(app) {
       app.reminders
         ? 'Reminders are local notifications, requested only when the user turns a reminder on.'
         : 'The app uses no notifications.',
-      statisticsNote(app),
+      USAGE_STATISTICS,
     ].join('\n\n');
   }
   return [
@@ -180,7 +175,7 @@ function reviewNotes(app) {
     `To try it: ${app.tryIt}`,
     `The free plan keeps one ${app.assetNoun} with unlimited history. Adding a second ${app.assetNoun}, or opening Settings > See ${app.name} Pro, shows the paywall with the two auto-renewable subscriptions (${app.name} Pro monthly and annual) sold through StoreKit. Restore purchases, Terms of use (Apple standard EULA) and Privacy links are on that screen.`,
     'Reminders are local notifications requested only when the user turns on a reminder in Pro. Network use is limited to StoreKit and the usage statistics below.',
-    statisticsNote(app),
+    USAGE_STATISTICS,
   ].join('\n\n');
 }
 
@@ -260,9 +255,12 @@ function localizedInfo(app, base, update) {
 }
 
 function appleMetadata(app) {
-  for (const field of ['description', 'promoText', 'releaseNotes', 'purpose']) refuseFalseClaims(app.name, field, app[field], app);
+  if (app.statistics !== undefined) {
+    throw new Error(`${app.name}: remove "statistics". Every app sends anonymous usage statistics (docs/TELEMETRY.md).`);
+  }
+  for (const field of ['description', 'promoText', 'releaseNotes', 'purpose']) refuseFalseClaims(app.name, field, app[field]);
   for (const [locale, l] of Object.entries(app.locales ?? {})) {
-    for (const field of ['description', 'promoText', 'releaseNotes']) refuseFalseClaims(`${app.name} ${locale}`, field, l[field], app);
+    for (const field of ['description', 'promoText', 'releaseNotes']) refuseFalseClaims(`${app.name} ${locale}`, field, l[field]);
   }
   const keywords = app.keywords.join(',');
   if (keywords.length > 100) throw new Error(`${app.name}: keywords are ${keywords.length} characters (max 100).`);
@@ -303,4 +301,4 @@ function appleMetadata(app) {
   };
 }
 
-module.exports = { appleMetadata, ADVISORY_NONE, USAGE_STATISTICS, NO_STATISTICS, FALSE_CLAIMS };
+module.exports = { appleMetadata, ADVISORY_NONE, USAGE_STATISTICS, FALSE_CLAIMS, refuseFalseClaims };

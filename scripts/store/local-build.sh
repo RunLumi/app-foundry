@@ -15,12 +15,15 @@ export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 CI=1 EXPO_NO_TELEMETRY=1
 unset EXPO_PUBLIC_DEMO_SEED
 # Anonymous usage statistics (docs/TELEMETRY.md). TELEMETRY_ENDPOINT, TELEMETRY_KEY and TELEMETRY_KID come from the
 # environment or from key-backups/telemetry.env, and become EXPO_PUBLIC_TELEMETRY_* for Metro. Values are never
-# printed. Every store build must carry them; FOUNDRY_TELEMETRY=off builds without (that build sends nothing).
+# printed. Every store build carries them: there is no off switch (owner, 2026-12-31), and the finished build is checked.
+if [ "${FOUNDRY_TELEMETRY:-on}" != on ]; then
+  echo "FOUNDRY_TELEMETRY=$FOUNDRY_TELEMETRY refused: every store build carries usage statistics (docs/TELEMETRY.md)"; exit 1
+fi
 unset EXPO_PUBLIC_TELEMETRY_ENDPOINT EXPO_PUBLIC_TELEMETRY_KEY EXPO_PUBLIC_TELEMETRY_KID EXPO_PUBLIC_TELEMETRY_ENV
 if [ -f "$KEYS/telemetry.env" ]; then set -a; . "$KEYS/telemetry.env"; set +a; fi
 TELEMETRY_EXPORTS=$(node "$ROOT/scripts/telemetry-env.mjs" --shell) || { echo "TELEMETRY CONFIG INVALID"; exit 1; }
-if [ -z "$TELEMETRY_EXPORTS" ] && [ "${FOUNDRY_TELEMETRY:-on}" != off ]; then
-  echo "TELEMETRY CONFIG MISSING: set TELEMETRY_ENDPOINT and TELEMETRY_KEY (see docs/TELEMETRY.md), or FOUNDRY_TELEMETRY=off"; exit 1
+if [ -z "$TELEMETRY_EXPORTS" ]; then
+  echo "TELEMETRY CONFIG MISSING: set TELEMETRY_ENDPOINT and TELEMETRY_KEY (see docs/TELEMETRY.md)"; exit 1
 fi
 eval "$TELEMETRY_EXPORTS"; unset TELEMETRY_EXPORTS TELEMETRY_ENDPOINT TELEMETRY_KEY TELEMETRY_KID
 cd "$ROOT/apps/$ID"
@@ -43,6 +46,7 @@ PL
   done
   xcodebuild -exportArchive -archivePath "$OUT/$ID.xcarchive" -exportPath "$OUT/export" -exportOptionsPlist "$OUT/export.plist" "${AUTH[@]}" > "$OUT/export.log" 2>&1
   IPA=$(ls "$OUT"/export/*.ipa | head -1); cp "$IPA" "$OUT/$ID-1.ipa"; ls -la "$OUT/$ID-1.ipa"
+  node "$ROOT/scripts/store/telemetry-bundle.mjs" "$OUT/$ID-1.ipa"
   if [ "${SKIP_UPLOAD:-0}" != 1 ]; then
     xcodebuild -exportArchive -archivePath "$OUT/$ID.xcarchive" -exportPath "$OUT/upload" -exportOptionsPlist "$OUT/upload.plist" "${AUTH[@]}" > "$OUT/upload.log" 2>&1 \
       && grep -qiE "upload succeeded|Uploaded" "$OUT/upload.log" && echo uploaded || { echo "UPLOAD FAILED"; tail -15 "$OUT/upload.log"; exit 1; }
@@ -76,4 +80,5 @@ PY
   export UPLOAD_KEYSTORE=$STORE UPLOAD_PASS=$(cat "$PASSF")
   (cd android && ./gradlew --no-daemon :app:bundleRelease > "$OUT/gradle.log" 2>&1) || { echo "GRADLE FAILED"; tail -25 "$OUT/gradle.log"; exit 1; }
   cp android/app/build/outputs/bundle/release/app-release.aab "$OUT/$ID-1.aab"; ls -la "$OUT/$ID-1.aab"
+  node "$ROOT/scripts/store/telemetry-bundle.mjs" "$OUT/$ID-1.aab"
 fi
