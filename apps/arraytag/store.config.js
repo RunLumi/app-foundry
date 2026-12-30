@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata loads this file with require(). */
 // Listing draft for the App Store (en-US). It has been sent nowhere. The review contact comes from ASC_REVIEW_*.
-// Store builds are made with FOUNDRY_TELEMETRY=off (no usage statistics), so App Privacy is "Data Not Collected"
-// (2026-12-30). A build with statistics needs the label of docs/TELEMETRY.md first. The camera collects nothing.
+// Every build after 1.0.0 carries the anonymous usage statistics (owner, 2026-12-31). Before such a build is submitted,
+// App Privacy must say so: the answers are in docs/TELEMETRY.md. The 1.0.0 build sent on 2026-12-30 has none.
+// The camera collects nothing.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 module.exports = appleMetadata({
@@ -9,7 +10,6 @@ module.exports = appleMetadata({
   slug: 'arraytag',
   name: 'Arraytag',
   free: true,
-  statistics: false,
   reminders: true,
   // The shared script does this for every app. It stands here so that it can be read back.
   automaticRelease: true,

@@ -1,8 +1,8 @@
 // Translated App Store and Google Play listings for Leafcue, loaded by store.config.js. Written natively (not word for
 // word) on 2026-12-27 by the app-improve cycle and checked against the English listing for length, bullets and claims.
 // Native-speaker review is still pending. Same limits as English: schedules are the user's own reminders, not care
-// advice. Since 1.0.2 the listings no longer mention usage statistics: 1.0.2 is built without them, matching the
-// published App Privacy answer (Data Not Collected). Since 1.0.2 the app screens follow the
+// advice. The listings do not mention usage statistics; 1.0.2 was built without them. Later builds carry them, so
+// publish the App Privacy answers of docs/TELEMETRY.md first. Since 1.0.2 the app screens follow the
 // phone's language (34 languages). Play reuses the App Store title and description (TalkBack instead of VoiceOver);
 // only playShort is written separately.
 

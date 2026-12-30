@@ -1,8 +1,8 @@
 // Translated App Store listings for Acrefolio 1.0.1, loaded by store.config.js. Written natively (not word for word)
 // on 2026-12-27 by the app-improve cycle (four Sonnet writers, Opus review) and checked against the English listing for
 // length, bullets, claims and the subscription disclosure (both prices, Terms of Use and Privacy links). Native-speaker
-// review is still pending; keywords are unmeasured guesses. The listings say nothing about usage statistics: 1.0.1 is
-// built without them. No Play listing: Acrefolio has no Play Console app yet.
+// review is still pending; keywords are unmeasured guesses. The listings do not mention usage statistics; 1.0.1 was
+// built without them. Later builds carry them, so publish the App Privacy answers of docs/TELEMETRY.md first. No Play listing: Acrefolio has no Play Console app yet.
 
 module.exports = {
   "de-DE": {

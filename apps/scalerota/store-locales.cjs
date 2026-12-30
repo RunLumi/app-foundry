@@ -1,8 +1,8 @@
 // Translated App Store listings for ScaleRota, loaded by store.config.js. Written natively (not word for word) on
 // 2026-12-27 by the app-improve cycle and checked against the English listing for length, bullets, claims and the
 // subscription disclosure (both prices, Terms of Use and Privacy links). Native-speaker review is still pending.
-// Keywords are unmeasured guesses. The listings say nothing about usage statistics: 1.0.2 is built without them,
-// matching the published App Privacy answer (Data Not Collected). No Play listing yet: ScaleRota has no Play Console app.
+// Keywords are unmeasured guesses. The listings do not mention usage statistics; 1.0.2 was built without them.
+// Later builds carry them, so publish the App Privacy answers of docs/TELEMETRY.md first. No Play listing yet: ScaleRota has no Play Console app.
 
 module.exports = {
   "de-DE": {

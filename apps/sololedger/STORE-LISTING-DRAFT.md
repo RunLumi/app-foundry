@@ -50,12 +50,13 @@ notifications, no purchases.
 
 ## Privacy label draft (to verify with a human)
 
-First release 1.0.0 (build 3, 2026-12-30) is built without the statistics configuration (`FOUNDRY_TELEMETRY=off`):
+Only build 3 of 1.0.0 is without statistics; every later build carries them (owner, 2026-12-31).
+First release 1.0.0 (build 3, 2026-12-30) was built without the statistics configuration (`FOUNDRY_TELEMETRY=off`):
 it sends nothing, and Settings says "Nothing is sent".
 App Store: Data Not Collected. Google Play Data safety: no data collected or shared.
 Entries (dates, descriptions, categories, amounts, payment method labels and notes), tax rates and quarter history are
 stored only on the device. The share sheet is user-initiated.
-If a later build carries the anonymous usage statistics, change both labels first: App Store Data Not Linked to You:
+Before a later build is submitted, change both labels: App Store Data Not Linked to You:
 Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location), purpose Analytics; Play: App
 activity, Device or other IDs, Approximate location; and the privacy page.
 

@@ -15,7 +15,7 @@
       "store_id": "6851717563",
       "reason_code": null,
       "reason": "1.0.0 (2) from main 239303e9, built without usage statistics, submitted 2026-12-30 21:31 +07; state WAITING_FOR_REVIEW. App Privacy label over-states (declares Product Interaction and Device ID).",
-      "next_action": "Read Apple's answer. Founder: change App Privacy to Data Not Collected.",
+      "next_action": "Read Apple's answer. The next build carries usage statistics: founder adds Coarse Location to App Privacy before it is submitted (docs/TELEMETRY.md).",
       "owner_action_required": true,
       "retry_after": null,
       "checked_at": "2026-12-30T21:31:00+07:00"
@@ -26,7 +26,7 @@
       "store_id": null,
       "reason_code": "gate_failed",
       "reason": "No Play Console app. AAB versionCode 2 built from 239303e9 (no statistics), not uploaded. Play's weekly app-creation limit holds until 2027-01-02.",
-      "next_action": "From 2027-01-02: create the Play app, upload the AAB to internal, set Data safety (no data collected for this build), content rating, then production.",
+      "next_action": "From 2027-01-02: create the Play app, build a new AAB from main with usage statistics (versionCode 2 has none and play-upload refuses it), answer Data safety from docs/TELEMETRY.md, content rating, then production.",
       "owner_action_required": false,
       "retry_after": null,
       "checked_at": "2026-12-30T21:35:00+07:00"

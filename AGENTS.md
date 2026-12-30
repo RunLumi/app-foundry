@@ -232,6 +232,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 ### Policy
 
 - **On by default, with a Settings switch.** "Share anonymous usage statistics" is on until the person turns it off. Off wipes the queue and install ID, cancels sends and stays off. Never hide, bury or nag about the switch, and never re-enable it.
+- **Every store build carries it, for every app, new or old** (owner, 2026-12-31). If the store's privacy answers still say "Data Not Collected", update the answers first, then submit. Never build without telemetry to fit an old label; if nobody is signed in to change the label, upload the build, hold the submission and add a founder row to `docs/release-queue.md`.
 - **No configuration, no telemetry.** A build without endpoint and key reads, writes and sends nothing, and the switch is hidden. Only allowlisted lifecycle and coarse feature events leave the device, never content.
 
 ### Wire a new app (in `apps/` and `apps/ideas/`, before any other feature)
@@ -245,7 +246,7 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 ### Build configuration
 
 - Three variables carry it: `TELEMETRY_ENDPOINT` (origin only, `https://telemetry.runlumi.app`), `TELEMETRY_KEY` (shared ingestion key, base64url) and `TELEMETRY_KID` (default `v1`). Metro inlines `EXPO_PUBLIC_TELEMETRY_*` copies at bundle time. `scripts/telemetry-env.mjs` maps and validates them without printing (`--check`, `--shell`, `--github-env`). All unset means unconfigured; half-set or malformed fails.
-- **Local store builds** (`scripts/store/local-build.sh ios|android <app-id>`, how apps ship today) clear any `EXPO_PUBLIC_TELEMETRY_*`, load the git-ignored env file if there is one, then validate. With nothing set it stops with `TELEMETRY CONFIG MISSING`; with bad values, `TELEMETRY CONFIG INVALID`. `FOUNDRY_TELEMETRY=off` builds without configuration and that build sends nothing. Never use it for a store build.
+- **Local store builds** (`scripts/store/local-build.sh ios|android <app-id>`, how apps ship today) clear any `EXPO_PUBLIC_TELEMETRY_*`, load the git-ignored env file if there is one, then validate. With nothing set it stops with `TELEMETRY CONFIG MISSING`; with bad values, `TELEMETRY CONFIG INVALID`. There is no off switch: `FOUNDRY_TELEMETRY=off` is refused (owner, 2026-12-31). After the build, `scripts/store/telemetry-bundle.mjs` checks that the signed `.ipa` or `.aab` carries the configuration, and `play-upload.mjs` checks it again.
 - **EAS builds** read EAS environment variables named `EXPO_PUBLIC_TELEMETRY_ENDPOINT`, `_KEY` and `_KID` in the `production` environment only, not GitHub secrets.
 - **GitHub secrets** `TELEMETRY_*` feed only the CI step "Check telemetry build config" (`.github/workflows/ci.yml`), which validates them. No workflow builds store binaries, so a release build is always local or EAS.
 - Preview, emulator and test runs must not get the real key. `release:check` needs `telemetry` evidence: the signed build carries the configuration, and labels and text match `docs/TELEMETRY.md`.

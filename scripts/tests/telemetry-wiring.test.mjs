@@ -3,11 +3,14 @@
 // @foundry/telemetry, mount the provider, show the Settings switch, and declare the data it collects.
 // A new app fails here until `npm run telemetry:wire -- apps/<id>` has run and its code is wired.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { COLLECTED_DATA_TYPES, NATIVE_DEPS, appDirs } from '../telemetry-wire.mjs';
+import { TELEMETRY_HOST, bundleHasTelemetry } from '../store/telemetry-bundle.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const json = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));
@@ -70,6 +73,13 @@ const usesIdeaEngine = (text) => /<IdeaApp\b/.test(text) && /from '@foundry\/ide
 test('the app list covers the workspaces', () => {
   assert.ok(APPS.length >= 180, `found ${APPS.length} apps`);
   assert.ok(APPS.some((d) => d.startsWith('apps/ideas/')));
+  // appDirs() finds apps by app.json. An app without one would skip every check below.
+  for (const base of ['apps', 'apps/ideas']) {
+    for (const name of readdirSync(join(root, base))) {
+      const dir = join(base, name);
+      if (existsSync(join(root, dir, 'package.json'))) assert.ok(APPS.includes(dir), `${dir} needs an app.json`);
+    }
+  }
 });
 
 test('the shared Idea Lab renderer mounts the provider and the switch', () => {
@@ -142,4 +152,60 @@ test('the build configuration maps the CI secrets and never prints them', () => 
   }
   const build = readFileSync(join(root, 'scripts/store/local-build.sh'), 'utf8');
   assert.match(build, /telemetry-env\.mjs/);
+});
+
+test('a store build cannot be made without usage statistics', () => {
+  const script = join(root, 'scripts/store/local-build.sh');
+  for (const mode of ['off', 'OFF', '0']) {
+    const out = mkdtempSync(join(tmpdir(), 'telemetry-build-'));
+    const r = spawnSync('bash', [script, 'ios', 'no-such-app'], {
+      env: { PATH: process.env.PATH, FOUNDRY_BUILD_DIR: out, FOUNDRY_KEYS_DIR: out, FOUNDRY_TELEMETRY: mode },
+      encoding: 'utf8',
+    });
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stdout, /FOUNDRY_TELEMETRY=\S+ refused/);
+  }
+  const out = mkdtempSync(join(tmpdir(), 'telemetry-build-'));
+  const r = spawnSync('bash', [script, 'ios', 'no-such-app'], {
+    env: { PATH: process.env.PATH, FOUNDRY_BUILD_DIR: out, FOUNDRY_KEYS_DIR: out },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /TELEMETRY CONFIG MISSING/);
+});
+
+test('local builds check the finished iOS and Android bundles, iOS before the upload', () => {
+  const build = readFileSync(join(root, 'scripts/store/local-build.sh'), 'utf8');
+  const ipa = build.indexOf('telemetry-bundle.mjs" "$OUT/$ID-1.ipa"');
+  assert.ok(ipa > 0 && ipa < build.indexOf('SKIP_UPLOAD'));
+  assert.ok(build.includes('telemetry-bundle.mjs" "$OUT/$ID-1.aab"'));
+});
+
+test('the bundle check tells a build with telemetry from one without', () => {
+  const make = (entry, text) => {
+    const dir = mkdtempSync(join(tmpdir(), 'telemetry-bundle-'));
+    mkdirSync(join(dir, dirname(entry)), { recursive: true });
+    writeFileSync(join(dir, entry), text);
+    assert.equal(spawnSync('zip', ['-qr', 'app.zip', '.'], { cwd: dir }).status, 0);
+    return join(dir, 'app.zip');
+  };
+  for (const entry of ['Payload/App.app/main.jsbundle', 'base/assets/index.android.bundle']) {
+    assert.equal(bundleHasTelemetry(make(entry, `\0https://${TELEMETRY_HOST}\0`)), true);
+    assert.equal(bundleHasTelemetry(make(entry, 'an app')), false);
+  }
+  assert.throws(() => bundleHasTelemetry(make('readme.txt', TELEMETRY_HOST)), /no JavaScript bundle/);
+});
+
+test('a Play upload refuses a bundle without telemetry before it needs credentials', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'telemetry-play-'));
+  mkdirSync(join(dir, 'base/assets'), { recursive: true });
+  writeFileSync(join(dir, 'base/assets/index.android.bundle'), 'an app');
+  assert.equal(spawnSync('zip', ['-qr', 'app.aab', 'base'], { cwd: dir }).status, 0);
+  const r = spawnSync(
+    process.execPath,
+    [join(root, 'scripts/store/play-upload.mjs'), 'crateback', join(dir, 'app.aab')],
+    { env: { PATH: process.env.PATH }, encoding: 'utf8' },
+  );
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /built without usage statistics/);
 });

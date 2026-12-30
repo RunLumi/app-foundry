@@ -163,7 +163,7 @@ Closest files: `src/keep/review.ts` (67% to both, three lines around the shared 
 
 ## For the release
 
-- 1.0.0 is built with `FOUNDRY_TELEMETRY=off` (2026-12-30, as DeskBreak, Leafcue, ScaleRota, Acrefolio): it sends nothing, Settings
+- Only the 1.0.0 (1) build is without statistics; every later build carries them (owner, 2026-12-31). 1.0.0 (1) was built with `FOUNDRY_TELEMETRY=off` (2026-12-30, as DeskBreak, Leafcue, ScaleRota, Acrefolio): it sends nothing, Settings
   shows no statistics switch, and App Store App Privacy is Data Not Collected. A build with statistics needs this label first:
   Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), for Analytics. No
   tracking. Play: App interactions, Device or other IDs; collected, not shared, encrypted. On Android add what ML Kit sends (open point 3). The app keeps no camera picture.
