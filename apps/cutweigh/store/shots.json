@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-book",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every cutting test, yield at a glance" }
+  },
+  {
+    "name": "02-weigh",
+    "path": "/weigh?id=sample-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Weigh each cut with big keys" }
+  },
+  {
+    "name": "03-ticket",
+    "path": "/test?id=sample-1",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "The ticket always balances" }
+  },
+  {
+    "name": "04-costs",
+    "path": "/costs?id=sample-1",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "What each cut really costs" }
+  },
+  {
+    "name": "05-item",
+    "path": "/item?key=lamb%20shoulder",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Yield over time, supplier by supplier" }
+  },
+  {
+    "name": "06-settings",
+    "path": "/settings",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Kilos or pounds, CSV and backup" }
+  }
+]
