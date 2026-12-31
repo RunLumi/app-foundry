@@ -10,6 +10,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { setBackgroundColorAsync } from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { noteVisit } from '../src/shop/nudger.ts';
 import { sweep } from '../src/shop/papers.ts';
 import { now, open, useShop } from '../src/shop/store.ts';
@@ -34,6 +35,7 @@ function followNudge(tapped: NotificationResponse | null, from: string): void {
 }
 
 export default function Layout() {
+  useDemoRoute();
   const colors = useColors();
   const lessMotion = useLessMotion();
   const { phase } = useShop();

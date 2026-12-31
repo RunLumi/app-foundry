@@ -38,7 +38,8 @@ that no length can be typed that the app would have to refuse as unreadable.
 One stack, no tab bar.
 
 - **Jobs** (home). Each job is a strip: its length to order, its name and stage, its roll lying on its side. A switch
-  shows open jobs or cut ones.
+  shows open jobs or cut ones. From eight jobs a find field sits under the switch: every word typed must appear in the
+  job name, its note or its cloth name (case and accents ignored), and the order of the list is kept.
 - **New job.** Eight kinds of furniture, each drawn as the pieces it is made of, and an empty table. A preset fills in
   typical sizes, and every one of them says "typical" until it is changed or confirmed.
 - **Worksheet.** The length to order, the cost, the roll. The two runs side by side when the cloth allows both. Then the
@@ -106,7 +107,7 @@ when a job reaches a new stage. None on errors, none on the keys of the pad.
 
 ## Important states
 
-No jobs; none cut yet; a job without pieces; typical sizes; a piece too wide, one that cannot be centered, one that
+No jobs; none cut yet; no job matches the find field (with Clear); a job without pieces; typical sizes; a piece too wide, one that cannot be centered, one that
 cannot start on a repeat line; the other run is shorter; ordered, but the job has grown since; too many repeat lines to
 draw; cloth without a repeat; the most pieces a job can have; a job that cannot be read (the others open, the damaged one can be
 sent out as a file); storage that will not open; written by a newer version; a full phone; a refused backup; nudges

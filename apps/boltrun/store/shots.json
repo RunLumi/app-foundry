@@ -1,0 +1,56 @@
+[
+  {
+    "name": "01-jobs",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": {
+      "en": "Every job with the length to order"
+    }
+  },
+  {
+    "name": "02-worksheet",
+    "path": "/job?id=sample-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": {
+      "en": "Pieces in, yardage out"
+    }
+  },
+  {
+    "name": "03-roll",
+    "path": "/roll?id=sample-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": {
+      "en": "See every piece on the roll"
+    }
+  },
+  {
+    "name": "04-sheet",
+    "path": "/sheet?id=sample-0",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": {
+      "en": "A numbered cut sheet to share"
+    }
+  },
+  {
+    "name": "05-halfdrop",
+    "path": "/roll?id=sample-2",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": {
+      "en": "Half drop and repeat lines to scale"
+    }
+  },
+  {
+    "name": "06-settings",
+    "path": "/settings",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": {
+      "en": "Backup, units and gentle nudges"
+    }
+  }
+]
