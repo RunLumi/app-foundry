@@ -7,17 +7,18 @@
 - Publisher: Tini Apps
 - Home-screen name: HullLedger
 - App Store name: **Boat Maintenance: HullLedger** (28 characters)
-- Subtitle: Marine service & safety log (27 characters)
+- Subtitle: Engine hours, service & expiry (30 characters); from the next version, live until then: Marine service & safety log
 - Google Play short description: Boat service by months or engine hours, plus equipment expiry dates.
 - Bundle / package ID: `app.runlumi.tiniapps.hullledger` (availability not checked)
 - Category: Productivity (candidate; alternative Sports)
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
 - Privacy policy: <https://runlumi.app/apps/hullledger/privacy/>
 - Support: <https://runlumi.app/apps/hullledger/support/>
-- Keyword hypotheses (unverified volume): boat maintenance log, engine hours, marine service, flare expiry, boat log
+- Keyword hypotheses (unverified volume): boat maintenance log, engine hours, marine service, flare expiry, boat log.
+  The submitted keywords are in `store.config.js` and `store-locales.cjs`; they do not repeat title or subtitle words
 
-Note: "safety log" in the subtitle means a log of safety-equipment dates. The description keeps the
-"not a certification or compliance tool" sentence; a reviewer may still read "safety" as a claim — owner to decide.
+Note (2027-01-01): the English subtitle no longer says "safety", which could be read as a claim. The description keeps
+the "not a certification or compliance tool" sentence. The translated subtitles are unchanged and some still name safety.
 
 ## Description draft
 
@@ -31,6 +32,8 @@ meter, and the expiry dates on your flares, extinguisher, beacon battery and doc
 • Track the expiry dates you copy from flares, extinguishers, EPIRB/PLB batteries, life-jacket cartridges,
   registration and insurance.
 • Keep your own launch-prep list and clear the ticks each season.
+• Free for one boat, with no limit on service items, log entries, meter
+  readings or expiry dates.
 • No account. Your records stay on your device.
 
 HullLedger Pro adds more vessels, reminders before service and expiry dates, CSV export for a buyer, surveyor or
@@ -62,7 +65,7 @@ uses the first offer token returned). No free trial configured; add one delibera
 ## Outstanding before submission (owner)
 
 - [ ] Trademark / name search for "HullLedger" and store-name availability.
-- [ ] Decide on "safety log" in the subtitle (see note above).
+- [x] "Safety log" removed from the English subtitle on 2027-01-01 (see note above).
 - [ ] Add the workspace to `package-lock.json` with a root install; review the lockfile diff.
 - [x] Support contact set to hi@cjs.vn (`site/src/data/contact.json`) on 2026-12-04.
 - [ ] Deploy the HullLedger pages (`npm run site:deploy`).

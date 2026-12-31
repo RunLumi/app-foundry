@@ -26,11 +26,11 @@ function english(region) {
   const commonwealth = region !== 'CA';
   return {
     title: 'Boat Maintenance: HullLedger',
-    subtitle: 'Marine service & safety log',
+    subtitle: 'Engine hours, service & expiry',
     promoText: 'Service by months or engine hours, an honest hour meter, and the expiry dates on flares, extinguishers and beacon batteries.',
     keywords: commonwealth
-      ? ['engine hours', 'flare expiry', 'outboard', 'yacht', 'sailing', 'antifouling', 'impeller', 'anode', 'epirb', 'plb']
-      : ['engine hours', 'flare expiry', 'outboard', 'sailboat', 'yacht', 'impeller', 'anode', 'oil change', 'epirb'],
+      ? ['log', 'marine', 'outboard', 'yacht', 'sailing', 'logbook', 'tracker', 'checklist', 'antifouling', 'impeller', 'anode', 'flares', 'epirb']
+      : ['log', 'marine', 'outboard', 'sailboat', 'yacht', 'logbook', 'tracker', 'checklist', 'impeller', 'anode', 'oil change', 'flares', 'epirb'],
     description: [
       "HullLedger keeps your boat's upkeep in one ledger on your phone: service by months or engine hours, the hour meter, and the expiry dates on your flares, extinguisher, beacon battery and documents.",
       '',
@@ -39,6 +39,7 @@ function english(region) {
       "• Keep the hour meter honest: readings can't go backwards unless you confirm the meter was replaced.",
       `• Track the expiry dates you copy from flares, extinguishers, EPIRB/PLB batteries, ${commonwealth ? 'lifejacket' : 'life-jacket'} cartridges, registration and insurance.`,
       '• Keep your own launch-prep list and clear the ticks each season.',
+      '• Free for one boat, with no limit on service items, log entries, meter readings or expiry dates.',
       '• No account. Your records stay on your device.',
       '',
       'HullLedger Pro adds more vessels, reminders before service and expiry dates, CSV export for a buyer, surveyor or mechanic, and backup & restore.',
