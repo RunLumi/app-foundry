@@ -92,7 +92,7 @@
     "market:test": "node --test scripts/tests/competitor-scan.test.mjs"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/cloudflare": "14.4.11",
     "@eslint/js": "^9.0.0",
     "astro": "7.5.3",
     "eslint": "^9.0.0",

@@ -1,7 +1,9 @@
-import { View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform, View } from 'react-native';
 import { act } from '../act.ts';
 import { removePick } from '../domain/farm.ts';
 import { lotCode, pickNet } from '../domain/lots.ts';
+import { savedSentence } from '../domain/spoken.ts';
 import { formatWeight } from '../domain/weight.ts';
 import { markSaved, useFarm } from '../store.ts';
 import { IconButton } from './kit.tsx';
@@ -16,6 +18,13 @@ export function SavedBar() {
   const { farm, settings, justSaved } = useFarm();
   const pick = justSaved ? farm.picks.find((x) => x.id === justSaved) : undefined;
   const crop = pick ? farm.crops.find((c) => c.id === pick.cropId) : undefined;
+  // VoiceOver does not read live regions (TalkBack does), so iOS announces once per newly saved crate.
+  useEffect(() => {
+    if (Platform.OS !== 'ios' || !pick || !crop || Date.now() - pick.at > FRESH_MS) return;
+    AccessibilityInfo.announceForAccessibility(
+      savedSentence(lotCode(crop.code, pick.day), formatWeight(pickNet(pick), settings.weight)),
+    );
+  }, [pick?.id]);
   // Offered while the crate is still on the table, not for the rest of the day.
   if (!pick || !crop || Date.now() - pick.at > FRESH_MS) return null;
   const code = lotCode(crop.code, pick.day);

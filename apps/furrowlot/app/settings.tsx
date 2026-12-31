@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { Alert, Linking, ScrollView, Switch, View } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Alert, AppState, Linking, ScrollView, Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@foundry/icons';
@@ -10,9 +10,14 @@ import type { LengthUnit, WeightUnit } from '../src/domain/types.ts';
 import { LINKS } from '../src/links.ts';
 import { go } from '../src/nav.ts';
 import { clearExports } from '../src/services/files.ts';
-import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
+import {
+  clearDelivered,
+  notificationsBlocked,
+  refreshNudge,
+  requestNudgePermission,
+} from '../src/services/nudges.ts';
 import { eraseFarm, getSnapshot, setSettings, useFarm } from '../src/store.ts';
-import { ColumnHead, Line, Sheet, TagRow } from '../src/ui/kit.tsx';
+import { ColumnHead, Line, QuietAction, Sheet, TagRow } from '../src/ui/kit.tsx';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Text } from '../src/ui/type.tsx';
@@ -26,7 +31,25 @@ export default function SettingsScreen() {
   const inset = useSafeAreaInsets();
   const { farm, settings, blocked, aside } = useFarm();
   const [busy, setBusy] = useState(false);
+  const [phoneOff, setPhoneOff] = useState(false);
   const { nudges } = settings;
+
+  useEffect(() => {
+    let active = true;
+    const check = (): void => {
+      void notificationsBlocked().then((off) => {
+        if (active) setPhoneOff(off);
+      });
+    };
+    check();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
   const empty =
     farm.beds.length +
       farm.crops.length +
@@ -152,6 +175,27 @@ export default function SettingsScreen() {
             last
           />
         </Sheet>
+        {phoneOff && (nudges.unsent || nudges.bed || nudges.week) ? (
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <Glyph name="warning" size={19} color={p.tag} />
+            <Text style={{ flex: 1, minWidth: 180, color: p.ink, fontSize: 16 }}>
+              Notifications are off for Furrowlot in phone settings.
+            </Text>
+            <QuietAction
+              icon="settings"
+              label="Open settings"
+              spoken="Open phone settings for Furrowlot"
+              onPress={() => void Linking.openSettings()}
+            />
+          </View>
+        ) : null}
         {nudges.unsent || nudges.bed || nudges.week ? (
           <TagRow
             name="Time of day for notes"
