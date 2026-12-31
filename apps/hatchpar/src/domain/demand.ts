@@ -110,3 +110,22 @@ export function customersGuess(t: Truck, pitchId: string, date: string): number 
   const used = (same.length > 0 ? same : here).slice(0, 4).map((d) => d.actual!);
   return used.length > 0 ? median(used) : null;
 }
+
+/** The pitch usually worked on this weekday: most frequent among finished days in the 28 days before `date` on the same weekday (ties: most recent). Otherwise the pitch of the most recent finished day. Only pitches that still exist. Null when none. */
+export function usualPitch(t: Truck, date: string): string | null {
+  const existing = new Set(t.pitches.map((p) => p.id));
+  const sameWeekday = closedDays(t).filter((d) => {
+    const n = daysBetween(d.date, date);
+    return n >= 1 && n <= 28 && weekday(d.date) === weekday(date) && existing.has(d.pitchId);
+  });
+  // Map keeps first-seen order, and closedDays is newest first, so on a tie the pitch with the newest counted day wins.
+  const counts = new Map<string, number>();
+  for (const d of sameWeekday) counts.set(d.pitchId, (counts.get(d.pitchId) ?? 0) + 1);
+  let best: string | null = null;
+  let bestCount = 0;
+  for (const [pitchId, count] of counts) {
+    if (count > bestCount) { best = pitchId; bestCount = count; }
+  }
+  if (best !== null) return best;
+  return closedDays(t).find((d) => existing.has(d.pitchId))?.pitchId ?? null;
+}
