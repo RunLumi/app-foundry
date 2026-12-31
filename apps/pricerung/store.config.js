@@ -7,12 +7,14 @@ module.exports = appleMetadata({
   slug: 'pricerung',
   name: 'Pricerung',
   free: true,
+  locales: require('./store-locales.cjs'),
   reminders: true,
   title: 'Pricerung: Supplier Prices',
   subtitle: 'Compare case costs per pound',
   categories: ['BUSINESS', 'FOOD_AND_DRINK'],
   promoText: 'Type the pack as the invoice prints it and see which supplier is cheaper for the amount you need.',
   keywords: ['restaurant', 'unit', 'food', 'kitchen', 'chef', 'cafe', 'yield', 'order', 'offline', 'wholesale', 'vendor'],
+  releaseNotes: "• Find an item in the price book by its name or a supplier's name, once the book has eight items or more.\n• Settings says when the phone has turned notifications off for Pricerung, with a shortcut to turn them back on.",
   tryIt:
     'tap Add item, type "Chicken thighs" and Save. Tap Add price and enter supplier "North", pack "40 lb", case price 76. Add a second price: "South", "10 lb", 22. The ladder shows North as the lowest per pound. Type 12 in "Needed this order" and choose "For 12 lb": South is now the lowest because it needs only two small cases.',
   purpose:

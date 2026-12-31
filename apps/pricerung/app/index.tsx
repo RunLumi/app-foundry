@@ -1,12 +1,13 @@
-import { useCallback } from 'react';
-import { Alert, Pressable, View, useWindowDimensions } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Alert, Pressable, TextInput, View, useWindowDimensions } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useReviewAtRest } from '@foundry/review-request';
 import { ageDays, ageText } from '../src/domain/age.ts';
 import { rank } from '../src/domain/compare.ts';
-import { isLargeText } from '../src/domain/growth.ts';
+import { findItems, SEARCH_FROM } from '../src/domain/find.ts';
+import { isLargeText, textGrowth } from '../src/domain/growth.ts';
 import { rungTops } from '../src/domain/ladder.ts';
 import { currencyOf, unitMoney, type Currency } from '../src/domain/money.ts';
 import { UNITS } from '../src/domain/units.ts';
@@ -25,8 +26,11 @@ export default function Items() {
   const currency = currencyOf(code);
   const now = Date.now();
   useReviewAtRest(review, () => !blocked && unreadable === 0);
+  const [query, setQuery] = useState('');
   const renderItem = useCallback(({ item }: { item: Item }) => <Row item={item} currency={currency} staleDays={settings.staleDays} now={now} />, [currency, settings.staleDays, now]);
   const items = book.items;
+  const searchable = items.length >= SEARCH_FROM;
+  const shown = searchable ? findItems(items, query) : items;
   if (blocked) {
     const fresh = (): void => Alert.alert('Start a new price book?', 'The unreadable data stays on this device but the app cannot show it.', [
       { text: 'Cancel', style: 'cancel' },
@@ -58,8 +62,21 @@ export default function Items() {
           <Note tone="high">{`${unreadable} ${unreadable === 1 ? 'item' : 'items'} could not be read and ${unreadable === 1 ? 'is' : 'are'} kept aside.`}</Note>
         </View>
       ) : null}
-      <FlashList data={items} renderItem={renderItem} keyExtractor={(i) => i.id} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}
-        ListEmptyComponent={<EmptyState icon="scale" title="Which supplier is cheaper?"><Text style={{ color: p.muted, fontSize: 16, textAlign: 'center' }}>Add an item you buy by the case.</Text></EmptyState>} />
+      {searchable ? (
+        <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, marginHorizontal: 16, marginBottom: 10, paddingLeft: 12, gap: 8, borderWidth: EDGE, borderColor: p.ink, borderRadius: RADIUS, backgroundColor: p.label }}>
+          <Glyph name="search" size={18} color={p.muted} />
+          <TextInput value={query} onChangeText={setQuery} placeholder="Find an item" placeholderTextColor={p.muted} accessibilityLabel="Find an item" autoCorrect={false} clearButtonMode="never" returnKeyType="search" maxFontSizeMultiplier={textGrowth(19)}
+            style={{ flex: 1, color: p.ink, fontSize: 17, minHeight: 48 }} />
+          {query.length > 0 ? <IconButton icon="close" label="Clear search" onPress={() => setQuery('')} /> : null}
+        </View>
+      ) : null}
+      <FlashList data={shown} renderItem={renderItem} keyExtractor={(i) => i.id} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}
+        ListEmptyComponent={items.length > 0 && shown.length === 0 ? (
+          <EmptyState icon="search" title="No match">
+            <Text style={{ color: p.muted, fontSize: 16, textAlign: 'center' }}>{`Nothing matches "${query.trim()}".`}</Text>
+            <ActionButton kind="plain" icon="close" label="Clear search" onPress={() => setQuery('')} />
+          </EmptyState>
+        ) : <EmptyState icon="scale" title="Which supplier is cheaper?"><Text style={{ color: p.muted, fontSize: 16, textAlign: 'center' }}>Add an item you buy by the case.</Text></EmptyState>} />
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(inset.bottom, 14), borderTopWidth: EDGE, borderColor: p.ink }}>
         <ActionButton icon="add" label="Add item" onPress={() => router.push('/item-form')} />
       </View>

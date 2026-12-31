@@ -1,0 +1,9 @@
+Use your imagegen skill in its built-in image_gen mode to create TWO original images and save them as PNG files in the current directory with exactly these names: header-c.png (wide landscape, about 21:9, as large as the tool allows) and search-c.png (3:2 landscape). Do not write any code or other files, and do not change any other file.
+
+Absolutely no words, letters, numbers, logos, labels, barcodes, tape markings or price tags anywhere. The printed mark must NOT resemble any letter (no E, F, H or A shapes).
+
+The mark: a simple ladder drawn as a flat screen-printed graphic: TWO parallel vertical black rails (#1B1611), one wide deep green (#17613A) top rung that sticks out a little past both rails, and below it exactly two thinner black rungs between the rails, with a large gap under the green rung and a smaller gap between the two black rungs. Bold, geometric, flat ink printed on corrugated cardboard, like a shipping-carton stencil.
+
+header-c: a calm, warm back-of-house store room with soft morning daylight, plain kraft corrugated shipping cartons stacked and softly blurred on both sides, a steel shelf with pans far back in blur. In the exact centre, one plain carton facing the camera with the ladder mark printed large on its front. The printed mark must sit entirely inside the middle 30% of the image width and the middle 36% of the image height (between 32% and 68% from the top). Plenty of soft out-of-focus space left and right.
+
+search-c: one plain kraft corrugated carton in three-quarter view standing on a warm paper-coloured surface (#F2ECE1) with soft dappled window shadows, the ladder mark printed large on its front face. The whole carton sits inside the middle 50% of the width and between 26% and 74% of the height, with generous empty margins. Clean, iconic, readable at thumbnail size.
