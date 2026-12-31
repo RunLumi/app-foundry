@@ -7,18 +7,18 @@
   "commit": "9084f0d4",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-24T23:32:00+07:00",
+  "updated_at": "2027-01-01T01:29:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
-      "store_id": null,
+      "store_id": "6854800013",
       "reason_code": "gate_failed",
-      "reason": "Never seen running: the simulator tool refused this schedule-started session at about 22:32 (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). No native or signed build, no screenshots, no device QA, no scored QA checklist, no performance figures, no rival comparison on a phone, site pages not deployed, release:check not run, name not cleared. The fixes for the second code review were not reviewed again. No App Store Connect record was looked for or created.",
+      "reason": "Never seen running: the simulator tool refused this schedule-started session at about 22:32 (\"Mobile simulator tools require an attended session, and nobody is at this one.\"). No native or signed build, no screenshots, no device QA, no scored QA checklist, no performance figures, no rival comparison on a phone, site pages not deployed, release:check not run, name not cleared. The fixes for the second code review were not reviewed again. An empty App Store Connect record (Apple ID 6854800013) and the bundle ID exist since 2027-01-01; nothing was uploaded.",
       "next_action": "In a session the owner starts by hand, run Cutweigh on an iPhone simulator and go through apps/cutweigh/QA-checklist.md.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T01:29:00+07:00"
     },
     "google_play": {
       "status": "blocked",
