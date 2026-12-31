@@ -7,18 +7,18 @@
   "commit": "7b6fcdc0",
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2026-12-25T05:17:23+07:00",
+  "updated_at": "2027-01-01T01:29:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
-      "store_id": null,
+      "store_id": "6854800286",
       "reason_code": "gate_failed",
-      "reason": "No screen has been seen: the iOS Simulator tool refused this unattended run at about 04:40 on 2026-12-25 (\"Mobile simulator tools require an attended session, and nobody is at this one\"). No native build, no device QA, no screenshots, no release:check. No App Store record was looked for or created.",
+      "reason": "No screen has been seen: the iOS Simulator tool refused this unattended run at about 04:40 on 2026-12-25 (\"Mobile simulator tools require an attended session, and nobody is at this one\"). No native build, no device QA, no screenshots, no release:check. An empty App Store Connect record (Apple ID 6854800286) and the bundle ID exist since 2027-01-01; nothing was uploaded.",
       "next_action": "Run the app on a simulator and an iPhone in a session the owner starts by hand, then take screenshots.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T01:29:00+07:00"
     },
     "google_play": {
       "status": "blocked",
