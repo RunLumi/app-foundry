@@ -14,6 +14,17 @@ ColdHold is on the App Store since 13 December 2026 (App Store ID 6843360735). I
 - Category: Productivity, then Business. Free, no in-app purchases, no ads. Age rating 4+.
 - Privacy policy: <https://runlumi.app/apps/coldhold/privacy/>. Support: <https://runlumi.app/apps/coldhold/support/>.
 
+## English keywords (chosen 2026-12-31)
+
+- Added `safety`, `sheet`, `pdf` and `book` (also `hygiene` in en-GB, `record` in en-GB and en-AU). Google completes "food
+  temperature log" and "fridge temperature log" with "sheet", "sheet pdf" and "book", and the first also with "for food
+  safety" (US and UK, read 2026-12-31; no volumes). The app shares the log as a PDF.
+- Removed `thermometer`, `probe` and `chart` (`catering` too in en-GB and en-AU, for room). Searches with "thermometer" want a
+  device or a sensor app, and ColdHold reads no sensors.
+- Start values from the public iTunes Search API, US store, 2026-12-31 (it is not the ranking of the App Store app): third for
+  "food temperature log", 50th of 88 for "temperature log", not among the results for "food safety log" or "fridge temperature
+  log". Read the same terms again two weeks after the version with these keywords is live.
+
 ## What the text may say
 
 - It is a log of what the user enters. Limits are the user's; suggested values are common references to confirm with the local
