@@ -52,6 +52,11 @@ and a sitemap that lists exactly the indexable pages.
 
 ## Deploy
 
+The Worker's name, domain, routes and binding are in `cloudflare.config.ts`, and its entry is `src/worker.ts`, which
+redirects the old host `tiniapps.runlumi.app` and hands everything else to Astro. The build writes the site and the
+Worker to `.cloudflare/output/v1`. `cf deploy --prebuilt` sends exactly the build that `site:verify` has checked.
+Wrangler stays installed only for `site-tinigames/`.
+
 Pushes to `main` that touch `site/`, `package.json`, `package-lock.json` or the workflow deploy automatically:
 `.github/workflows/site-deploy.yml` runs `npm run site:deploy` on GitHub Actions, then smoke-tests the live hub,
 legal and app pages, the sitemap, `llms.txt`, a 404 and the `tiniapps.runlumi.app` redirect. It can also be
@@ -64,11 +69,11 @@ The Worker binds the custom domain `runlumi.app/apps`. The public privacy and
 support contact is committed in `src/data/contact.json`; set `PUBLIC_SUPPORT_EMAIL`
 only to override it for a build. The privacy page displays a pre-release notice if
 neither is set, and `site:deploy` refuses to run without a valid address. The compatibility date is pinned to the newest date supported by the
-age-eligible local Worker runtime. Update it after upgrading Wrangler and its
-runtime. Confirm the contact, policy text, and Cloudflare zone before running:
+age-eligible local Worker runtime. Update it in `cloudflare.config.ts` after upgrading
+`@astrojs/cloudflare` and `cf`. Confirm the contact, policy text, and Cloudflare zone before running:
 
 ```sh
-npx wrangler whoami
+npx --no-install cf auth whoami
 npm run site:deploy
 ```
 
@@ -87,5 +92,5 @@ keep it deployed, because IndexNow checks it on every request and it limits subm
 Google does not use IndexNow; the sitemap covers it. Security headers and image cache rules are in
 `public/_headers`.
 
-Do not put Cloudflare tokens in this repository. Use `wrangler login` for local
-authorization or a secured `CLOUDFLARE_API_TOKEN` in automation.
+Do not put Cloudflare tokens in this repository. Use `cf auth login` for local
+authorization (it does not reuse a Wrangler login) or a secured `CLOUDFLARE_API_TOKEN` in automation.

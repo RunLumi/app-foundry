@@ -75,6 +75,7 @@ node_modules/
 .expo-shared/
 .astro/
 **/.wrangler/
+**/.cloudflare/
 dist/
 dist-ios/
 dist-android/

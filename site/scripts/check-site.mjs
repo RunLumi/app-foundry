@@ -1,4 +1,4 @@
-// Post-build SEO and integrity checks for the built site in site/dist/client. Run after `npm run site:build`:
+// Post-build SEO and integrity checks for the built site (site/.cloudflare/output). Run after `npm run site:build`:
 //   node site/scripts/check-site.mjs
 // Fails (exit 1) on: missing or duplicate H1, title or description out of range, missing canonical, broken JSON-LD,
 // broken internal links or images, images without alt/size, pages that do not link the sister game sites, and
@@ -12,7 +12,7 @@ const ORIGIN = 'https://runlumi.app';
 const BASE = '/apps';
 /** Game catalogs on this origin that every page links, so people and crawlers can reach them from here. */
 const GAME_SITES = [`${ORIGIN}/webgames`, `${ORIGIN}/games/`];
-const root = fileURLToPath(new URL('../dist/client/', import.meta.url));
+const root = fileURLToPath(new URL('../.cloudflare/output/v1/workers/default/assets/', import.meta.url));
 const catalog = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/catalog.json', import.meta.url)), 'utf8'),
 );

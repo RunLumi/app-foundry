@@ -3,6 +3,7 @@ node_modules
 .astro
 .playwright-cli
 **/.wrangler
+**/.cloudflare
 coverage
 dist
 package-lock.json

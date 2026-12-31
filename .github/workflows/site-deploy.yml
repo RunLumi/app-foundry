@@ -2,8 +2,8 @@ name: Website deploy
 # Deploys runlumi.app/apps (Worker "tiniapps", also serving the legacy tiniapps.runlumi.app redirect)
 # from main whenever the site can have changed. Pull requests are already built and verified by ci.yml,
 # so this workflow runs only on main and by hand. It runs `npm run site:deploy`, the one definition of a
-# deploy (support-contact check, build with content checks, site:verify, worker wrap, IndexNow plan,
-# wrangler deploy, IndexNow send), then smoke-tests the live site.
+# deploy (support-contact check, build with content checks, site:verify, IndexNow plan,
+# cf deploy --prebuilt, IndexNow send), then smoke-tests the live site.
 on:
   push:
     branches: [main]
