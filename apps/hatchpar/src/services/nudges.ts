@@ -23,6 +23,16 @@ export async function requestNudgePermission(): Promise<boolean> {
   }
 }
 
+/** True when notifications are denied and the system will not ask again, so reminders cannot arrive. Never throws. */
+export async function notificationsBlocked(): Promise<boolean> {
+  try {
+    const permission = await Notifications.getPermissionsAsync();
+    return !permission.granted && !permission.canAskAgain;
+  } catch {
+    return false;
+  }
+}
+
 let queue: Promise<void> = Promise.resolve();
 
 /** Removes reminders already delivered. Used on opening, when they have done their job, and when the data is replaced. */

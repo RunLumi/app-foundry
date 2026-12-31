@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { carry, customersGuess, demandOf, learn, suggest } from '../src/domain/demand.ts';
+import { carry, customersGuess, demandOf, learn, suggest, usualPitch } from '../src/domain/demand.ts';
 import { startPlan } from '../src/domain/truck.ts';
-import { item, night, serve, truckOf } from './kit.mjs';
+import { item, market, night, serve, truckOf } from './kit.mjs';
 
 const line = (over) => ({ itemId: 'a', name: 'a', unit: 'kg', have: 0, counted: false, haveFrom: null, suggested: 10000, make: 10000, custom: false, done: true, out: { left: 0, soldAt: null, kept: false }, ...over });
 const day = (l, over = {}) => ({ id: 'd', date: '2026-06-01', pitchId: 'market', pitchName: 'M', start: 660, end: 900, expected: 100, actual: 100, closedAt: 1, lines: [l], ...over });
@@ -111,4 +111,43 @@ test('customers: the same weekday at this pitch, then the pitch, then nothing', 
   assert.equal(customersGuess(t, 'market', '2026-06-13'), 200);
   assert.equal(customersGuess(t, 'market', '2026-06-17'), 95);
   assert.equal(customersGuess(t, 'night', '2026-06-13'), null);
+});
+
+test('the usual pitch is the one most often worked on this weekday', () => {
+  // 2026-06-06 is a Saturday. Market has two Saturdays, night has one, and night is the most recent day.
+  let t = truckOf(item('a'));
+  t = serve(t, '2026-05-16', { pitch: market });
+  t = serve(t, '2026-05-23', { pitch: market });
+  t = serve(t, '2026-05-30', { pitch: night });
+  assert.equal(usualPitch(t, '2026-06-06'), 'market');
+});
+test('a tie goes to the pitch with the most recent counted day', () => {
+  let t = truckOf(item('a'));
+  t = serve(t, '2026-05-09', { pitch: market });
+  t = serve(t, '2026-05-16', { pitch: night });
+  t = serve(t, '2026-05-23', { pitch: market });
+  t = serve(t, '2026-05-30', { pitch: night });
+  assert.equal(usualPitch(t, '2026-06-06'), 'night');
+});
+test('days older than 28 days are ignored, and day 28 counts', () => {
+  let t = truckOf(item('a'));
+  t = serve(t, '2026-04-25', { pitch: night });
+  t = serve(t, '2026-05-02', { pitch: night });
+  t = serve(t, '2026-05-09', { pitch: market });
+  assert.equal(usualPitch(t, '2026-06-06'), 'market');
+});
+test('a deleted pitch is ignored', () => {
+  let t = truckOf(item('a'));
+  t = serve(t, '2026-05-16', { pitch: market });
+  t = serve(t, '2026-05-23', { pitch: night });
+  t = serve(t, '2026-05-30', { pitch: night });
+  const without = { ...t, pitches: t.pitches.filter((p) => p.id !== 'night') };
+  assert.equal(usualPitch(without, '2026-06-06'), 'market');
+});
+test('without a weekday match it falls back to the most recent finished day', () => {
+  let t = truckOf(item('a'));
+  t = serve(t, '2026-06-01', { pitch: night });
+  t = serve(t, '2026-06-03', { pitch: market });
+  assert.equal(usualPitch(t, '2026-06-06'), 'market');
+  assert.equal(usualPitch(truckOf(item('a')), '2026-06-06'), null, 'no finished days');
 });
