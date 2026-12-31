@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.arraytag",
   "version": "1.0.0",
   "build": "1",
-  "commit": "30a3f7723c4d13d3e50565bf2d7bb98970ae90df",
-  "stage": "building",
+  "commit": "bcb4ad55",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-25T09:21:29+07:00",
+  "updated_at": "2027-01-01T03:42:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "gate_failed",
-      "reason": "No screen check on a simulator or device was possible in an unattended session. No native build was made; only the JavaScript bundles were exported. There are no screenshots, no device QA, no performance figures, no scored checklist and no release:check. Scanning a barcode needs a real phone. App Store Connect: not checked, no record created.",
-      "next_action": "Make a native iOS build in a session the owner starts by hand, look at every screen, and scan real module labels on an iPhone.",
-      "owner_action_required": true,
+      "store_id": "6853750430",
+      "reason_code": null,
+      "reason": "1.0.0 (1) submitted on 2026-12-30 by another run (see docs/release-queue.md); the App Store Connect API read WAITING_FOR_REVIEW on 2027-01-01. Built from main bcb4ad55. Not live.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T03:42:00+07:00"
     },
     "google_play": {
       "status": "blocked",
