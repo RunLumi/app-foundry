@@ -1,6 +1,6 @@
 # Furrowlot — farm harvest log
 
-Launch-factory experiment, 2026-12-24. Queue entry Q26-A06, rank 23. **Unfinished, never run on a device, not submitted, demand not validated.** The name is a working name and has not been cleared.
+Launch-factory experiment, 2026-12-24. Queue entry Q26-A06, rank 23. **1.0.0 live on the App Store (READY_FOR_SALE, read 2026-12-31); 1.0.1 in preparation. Not on Google Play. Never run on a physical device; demand not validated.** The name is a working name and has not been cleared.
 
 Free, offline, no account. Brief: [BRIEF.md](BRIEF.md). Design: [DESIGN.md](DESIGN.md). What was and was not checked: [QA.md](QA.md). Store state: [publishing_status.json](publishing_status.json).
 

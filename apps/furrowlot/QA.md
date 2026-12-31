@@ -70,8 +70,15 @@ A separate agent, read-only, tried to break commit `970ec35c` and compared it wi
 
 **Left open (3, all low):**
 
-- 26: Weigh offers only today and yesterday, so older paper records cannot be typed in. Needs a date picker and a decision on how far back; not done in this run.
-- 27: VoiceOver is not told the lot code after Save (live regions are Android-only). Needs an announcement call tested on a device; nothing here can be checked without one.
+- 26: **Closed 2026-12-31 (app-improve run 20261231-1312):** Weigh offers today and the six days before it, plus the crate's own day when correcting an older crate (`src/domain/days.ts`, `tests/days.test.mjs`). Older than a week still needs a date picker. Not seen on a screen.
+- 27: **Closed in code 2026-12-31 (run 20261231-1312):** on iOS, `SavedBar` announces "Saved 11.2 kg. Write CAR-0715 on the crate." once per newly saved crate (`src/domain/spoken.ts`, tested); Android keeps its live region. Not heard with VoiceOver on a device.
 - 30: an unsent lot always outranks the bed and week notes. Left as designed until real use shows whether growers who never record sending want the other notes.
 
 **Not verified:** none of these fixes ran on a simulator or device. Finding 12's Restore, the folded line on Weigh, the search field and the Records rows are new screens or controls nobody has seen. Excel on Windows and a semicolon-locale spreadsheet were not opened.
+
+## App-improve run 2026-12-31 13:12 +07 (1.0.1)
+
+- Settings now says "Notifications are off for Furrowlot in phone settings." with a warning symbol and Open settings when a note switch is on and the phone has blocked notifications for good; re-checked when the app returns. Not seen with permission denied.
+- App Store listing in 38 locales (`store-locales.cjs`, with What's New) and a Play listing (`store/play.json`). Screens stay in English and every listing says so. Native review of translations: not checked.
+- App Store header and search banners from Codex image_gen in `store/banners/` (see `docs/improvements/art-log.md`).
+- Physical devices, independent review: not run (founder waiver 2026-12-12). No new simulator capture; the store pictures are the 2026-12-25 demo-build captures.

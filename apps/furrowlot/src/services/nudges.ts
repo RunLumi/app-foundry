@@ -31,6 +31,16 @@ export async function requestNudgePermission(): Promise<boolean> {
   }
 }
 
+/** True when the phone has turned notifications off for Furrowlot and will not ask again. */
+export async function notificationsBlocked(): Promise<boolean> {
+  try {
+    const permission = await Notifications.getPermissionsAsync();
+    return !permission.granted && !permission.canAskAgain;
+  } catch {
+    return false;
+  }
+}
+
 let queue: Promise<void> = Promise.resolve();
 
 /** Removes notes already delivered: on opening they have done their job, and after a restore they may be untrue. */

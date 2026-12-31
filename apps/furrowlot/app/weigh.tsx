@@ -4,8 +4,8 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTrack } from '@foundry/telemetry';
 import { act } from '../src/act.ts';
-import { addDays } from '../src/domain/dates.ts';
 import { MAX_COUNT, addPick, removePick, savePick } from '../src/domain/farm.ts';
+import { harvestDays } from '../src/domain/days.ts';
 import { firstCrate, lastBedFor, recentFirst } from '../src/domain/habits.ts';
 import { pressKey } from '../src/domain/keypad.ts';
 import type { Pick } from '../src/domain/types.ts';
@@ -147,8 +147,7 @@ export default function WeighScreen() {
     );
   };
 
-  const near = [today, addDays(today, -1)];
-  const days = [...near, ...(near.includes(day) ? [] : [day])];
+  const days = harvestDays(today, day);
   const short = height < 700;
   const packed = container ? `${boxes} × ${container.name}` : 'Loose';
   const summary = `${crop?.name ?? 'No crop'} · ${bed?.name ?? 'No bed'} · ${packed} · ${dayWords(day, today)}`;
