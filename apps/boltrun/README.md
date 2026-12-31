@@ -3,7 +3,7 @@
 Free and offline. Enter the pieces of a chair and the repeat of the cloth; the app lays them on the roll, shows the
 drawing, and gives the length to order and a numbered cut sheet.
 
-- **Status:** built in code, not released, not submitted. Never run on a simulator, an emulator or a device. Demand not
+- **Status:** first release in progress (2027-01-01). Seen in a Release simulator build with sample data only; never run on an emulator or a device. Demand not
   validated. See `BRIEF.md`, `DESIGN.md` and `QA.md`.
 - **Identifier:** `app.runlumi.tiniapps.boltrun`. Boltrun is a working name and not cleared.
 - **Language:** English only, like its sibling apps on `main`. All words are in `src/words.ts`, `src/core/sheet.ts` and

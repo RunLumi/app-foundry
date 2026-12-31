@@ -1,16 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 import { Icon } from '@foundry/icons';
 import { useReviewAtRest } from '@foundry/review-request';
 import { sayOrder } from '../src/core/grain.ts';
+import { FIND_FROM, findJobs } from '../src/core/find.ts';
 import { compare, typicalCount, type Job } from '../src/core/job.ts';
 import { pieceNames } from '../src/core/sheet.ts';
 import { review } from '../src/shop/review.ts';
 import { useShop } from '../src/shop/store.ts';
 import { LyingRoll } from '../src/ui/ClothPicture.tsx';
-import { Choices, IconButton, TapeButton } from '../src/ui/Controls.tsx';
+import { ChalkButton, Choices, IconButton, TapeButton } from '../src/ui/Controls.tsx';
 import { EmptyRoll } from '../src/ui/EmptyRoll.tsx';
 import { useColors, useSides } from '../src/ui/looks.ts';
 import { Print, Reading } from '../src/ui/Print.tsx';
@@ -27,9 +28,16 @@ export default function Jobs() {
   const { top } = useSafeAreaInsets();
   const { jobs, unread } = useShop();
   const [shown, setShown] = useState<'open' | 'cut'>('open');
+  const [query, setQuery] = useState('');
+  // The field only exists for a long list, so a query left over from a short one is ignored.
+  const finding = jobs.length >= FIND_FROM ? query : '';
   const list = useMemo(
-    () => jobs.filter((j) => (j.stage === 'cut') === (shown === 'cut')),
-    [jobs, shown],
+    () =>
+      findJobs(
+        jobs.filter((j) => (j.stage === 'cut') === (shown === 'cut')),
+        finding,
+      ),
+    [jobs, shown, finding],
   );
   useReviewAtRest(review);
   return (
@@ -60,6 +68,45 @@ export default function Jobs() {
             ]}
           />
         ) : null}
+        {jobs.length >= FIND_FROM ? (
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 10,
+              minHeight: 44,
+              paddingStart: 12,
+              paddingEnd: 4,
+              borderWidth: 1,
+              borderColor: colors.line,
+              borderRadius: 2,
+              backgroundColor: colors.cloth,
+            }}
+          >
+            <Icon name="search" size={18} color={colors.chalk} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder={JOBS.find}
+              accessibilityLabel={JOBS.find}
+              placeholderTextColor={colors.chalk}
+              autoCorrect={false}
+              autoCapitalize="none"
+              clearButtonMode="never"
+              returnKeyType="search"
+              style={{
+                flex: 1,
+                minHeight: 44,
+                paddingVertical: 10,
+                fontSize: 17,
+                color: colors.ink,
+              }}
+            />
+            {query.length > 0 ? (
+              <IconButton icon="close" label={JOBS.clearFind} onPress={() => setQuery('')} />
+            ) : null}
+          </View>
+        ) : null}
         {unread.length > 0 ? (
           <Notice icon="warning" tone="stop">
             {JOBS.unread(unread.length)}
@@ -72,7 +119,11 @@ export default function Jobs() {
         renderItem={({ item }) => <JobStrip job={item} />}
         ListEmptyComponent={
           <View style={sides}>
-            {shown === 'cut' && jobs.length > 0 ? (
+            {finding.length > 0 ? (
+              <EmptyRoll icon="search" words={JOBS.noMatch}>
+                <ChalkButton icon="close" label={JOBS.clearFind} onPress={() => setQuery('')} />
+              </EmptyRoll>
+            ) : shown === 'cut' && jobs.length > 0 ? (
               <EmptyRoll icon="scissors" words={JOBS.noneCut} />
             ) : (
               <EmptyRoll icon="ruler" words={JOBS.empty} />

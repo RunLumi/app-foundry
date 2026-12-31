@@ -192,3 +192,5 @@ This app's own risks. Every case is open: nothing here has been run on a device,
 - [ ] BR-40 A cloth where two pieces are turned alone: the arrow on the drawing, the list, the sheet and the PDF agree with the cloth on the table.
 - [ ] BR-41 Double-tap every Save, Duplicate, New job and list row as fast as possible: one result, one page.
 - [ ] BR-38 Beside Skeinlot, Crateback and the rivals of BRIEF.md, with names and colors hidden: a reviewer tells it apart by layout and behavior.
+- [ ] BR-42 Find field (2027-01-01): hidden under 8 jobs; from 8 jobs it finds by name, note and cloth name, ignores case and accents, keeps the order; "No job matches" shows Clear; VoiceOver reads "Find a job"; largest text size keeps the field and its Clear button usable.
+- [ ] BR-43 Screenshot build (2027-01-01): a store build ignores `-DemoRoute`; a build with `EXPO_PUBLIC_DEMO_SEED=1` opens each screen named in `store/shots.json`.
