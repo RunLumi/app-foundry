@@ -65,3 +65,20 @@ The final code was run as a new JavaScript bundle inside the Release app built m
 - [ ] Five target users, and the comparison with rivals on the same invoices
 - [ ] Human review of the nudge lines
 - [ ] Store screenshots: none taken. The phone used is not a size the App Store asks for
+
+## 1.0.1 changes, 2026-12-31 (app-improve run 20261231-2313)
+
+- Find field in the price book from 8 items: `src/domain/find.ts`, 8 headless tests (`tests/find.test.mjs`). Not seen on a
+  simulator or device.
+- Settings note when notifications are blocked while a price check is on, re-checked on return to the app. Not seen with
+  permission denied.
+- App Store listing in 38 more locales, Play listing, App Store header and search banners. Native-speaker review of the
+  listings: not done.
+- Four initial banner concepts were compared. Refined exports are `store/banners/header.png` (3840 x 1646) and
+  `store/banners/search.png` (3840 x 2560), with source images and selection notes under `store/banners/`. Full-size
+  focal crops and 480-pixel previews were inspected. App Store Connect preview and upload: not checked; browser host
+  unavailable. See `store/banners/art-log.md`.
+- `npm test -w @foundry/pricerung`: 104 passed. `npm run typecheck -w @foundry/pricerung`: passed.
+- `npm run doctor -w @foundry/pricerung`: dependencies reported up to date using the local Expo map; the versions
+  endpoint could not be reached because networking is disabled.
+- Physical-device QA and independent review: not run (founder waiver 2026-12-12).

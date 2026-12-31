@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { Alert, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Alert, AppState, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@foundry/icons';
@@ -8,7 +8,7 @@ import { CURRENCIES, currencyOf } from '../src/domain/money.ts';
 import { STALE_CHOICES } from '../src/domain/settings.ts';
 import { LINKS } from '../src/links.ts';
 import { clearExports, pickBackup, shareBackup, shareCSV } from '../src/services/files.ts';
-import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
+import { clearDelivered, notificationsBlocked, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
 import { eraseBook, getSnapshot, setBook, setSettings, useBook } from '../src/store.ts';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { Glyph, Text } from '../src/ui/type.tsx';
@@ -23,7 +23,26 @@ export default function SettingsScreen() {
   const inset = useSafeAreaInsets();
   const { book, currency, settings, blocked, unreadable, aside } = useBook();
   const [busy, setBusy] = useState(false);
+  // Named apart from the store's `blocked` flag (storage), which this screen already reads.
+  const [phoneOff, setPhoneOff] = useState(false);
   const priced = book.items.some((i) => i.quotes.length > 0);
+
+  useEffect(() => {
+    let active = true;
+    const check = (): void => {
+      void notificationsBlocked().then((off) => {
+        if (active) setPhoneOff(off);
+      });
+    };
+    check();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
 
   const run = async (work: () => Promise<void>): Promise<void> => {
     if (busy) return;
@@ -31,13 +50,17 @@ export default function SettingsScreen() {
     try { await work(); } catch (e) { Alert.alert('That did not work', e instanceof Error ? e.message : 'Try again.'); } finally { setBusy(false); }
   };
   const nudge = async (key: 'stale' | 'close', on: boolean): Promise<void> => {
-    if (on && !(await requestNudgePermission())) {
-      Alert.alert('Notifications are off', 'Allow them for Pricerung in system settings.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Open settings', onPress: () => void Linking.openSettings() }]);
-      return;
+    try {
+      if (on && !(await requestNudgePermission())) {
+        Alert.alert('Notifications are off', 'Allow them for Pricerung in system settings.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Open settings', onPress: () => void Linking.openSettings() }]);
+        return;
+      }
+      const s = getSnapshot().settings;
+      setSettings({ ...s, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
+      refreshNudge();
+    } finally {
+      setPhoneOff(await notificationsBlocked());
     }
-    const s = getSnapshot().settings;
-    setSettings({ ...s, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
-    refreshNudge();
   };
   const restore = (): Promise<void> => run(async () => {
     const file = await pickBackup();
@@ -70,6 +93,14 @@ export default function SettingsScreen() {
           <Toggle icon="clock" label="A winning price is old" value={settings.nudges.stale} onChange={(v) => void nudge('stale', v)} />
           <Toggle icon="scale" label="Two suppliers nearly tie" value={settings.nudges.close} onChange={(v) => void nudge('close', v)} />
         </LabelCard>
+        {phoneOff && (settings.nudges.stale || settings.nudges.close) ? (
+          <>
+            <Note tone="high">Notifications are off for Pricerung on this phone, so price checks cannot arrive.</Note>
+            <LabelCard style={{ paddingVertical: 2 }}>
+              <Row icon="settings" label="Open settings" onPress={() => void Linking.openSettings()} link last />
+            </LabelCard>
+          </>
+        ) : null}
         {settings.nudges.stale || settings.nudges.close ? <Stamps name="Time of day" value={settings.nudges.hour} onChange={(hour) => { setSettings({ ...settings, nudges: { ...settings.nudges, hour } }); refreshNudge(); }} choices={HOURS.map((h) => ({ value: h as number, label: hourLabel(h) }))} /> : null}
       </Section>
       <Section title="Your data">

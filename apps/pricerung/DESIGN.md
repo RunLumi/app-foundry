@@ -10,7 +10,7 @@
 
 **Design thesis:** *A ladder drawn to scale.* Suppliers hang on one rail with the cheapest at the top. The drop to the next rung is proportional to the price difference, so a near tie looks like a near tie. Every item uses the same scale, up to 25%; a ladder with a wider gap is squeezed to fit. The proportional ladder should endure; colors and type may change.
 
-**Hierarchy / flow:** 1. Price book: item, mini ladder, winner, unit price. 2. Item: full ladder, "per lb" or "for 12 lb", amount needed. 3. Price sheet: supplier, pack as printed, case price, usable share, with the result live above Save. 4. Order: whole cases by supplier, total, and the saving against buying everything from one supplier.
+**Hierarchy / flow:** 1. Price book: item, mini ladder, winner, unit price. From 8 items a find field above the list matches item and supplier names (accents and case ignored, `src/domain/find.ts`), with a designed no-match state. 2. Item: full ladder, "per lb" or "for 12 lb", amount needed. 3. Price sheet: supplier, pack as printed, case price, usable share, with the result live above Save. 4. Order: whole cases by supplier, total, and the saving against buying everything from one supplier.
 
 **Unconventional choice:** The pack is typed as printed (`6/5 lb`) and echoed back in words. Text with two common readings (`9/1/2 gal`, `1,250 kg`) is refused with the fix, because a wrong pack corrupts every later number.
 
@@ -26,16 +26,16 @@
 
 **Motion:** System transitions only, so reduced motion needs no alternative.
 
-**States:** Empty book, no prices, old price, risen price, tie, need that flips the answer, no supplier with everything, unreadable item (kept on disk and counted), failed save (refused with an alert, so the screen always shows what is saved), unreadable book (nothing is overwritten until the owner starts a new one).
+**States:** Empty book, no search match, no prices, old price, risen price, tie, need that flips the answer, no supplier with everything, unreadable item (kept on disk and counted), failed save (refused with an alert, so the screen always shows what is saved), unreadable book (nothing is overwritten until the owner starts a new one).
 
 **Return nudges.** Off until the owner accepts an offer shown after the first two-supplier comparison. Voice: a dry, observant buyer; no exclamation marks.
 - *Old winner:* the lowest price has not been confirmed for the chosen number of days. "Check the case, not just the price. Chicken thighs from Harbor Provisions: packs shrink more quietly than prices rise."
 - *Near tie:* two suppliers within 2%. "Chicken thighs: barely apart. That is a phone call, not a gap." This is the unusual one: it gives the owner something to negotiate with.
-- A tapped reminder over a half-filled form asks before leaving it. Nothing is shown while the app is open (one that falls due then is planned again), a shortened item name is given in full in the text, and opening the app clears what was delivered. Only one is ever pending. At least three days apart, the same reminder about the same item at most every 14 days, the two kinds taking turns when both are due, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. A reminder that is already scheduled keeps its time while it is still true, so opening the app daily does not put it off. Copy is an agent draft: **human review pending**.
+- A tapped reminder over a half-filled form asks before leaving it. Nothing is shown while the app is open (one that falls due then is planned again), a shortened item name is given in full in the text, and opening the app clears what was delivered. Only one is ever pending. While a price check is on and the phone has blocked notifications, Settings says so, with Open settings. At least three days apart, the same reminder about the same item at most every 14 days, the two kinds taking turns when both are due, 8:00 to 20:00, nothing after 21 days of silence, paused after two ignored. A reminder that is already scheduled keeps its time while it is still true, so opening the app daily does not put it off. Copy is an agent draft: **human review pending**.
 
 **Platform differences:** iOS form sheets; Android modals.
 
-**Localization:** English only in 1.0. Other languages and RTL are not done.
+**Localization:** Screens in English only. App Store listing in English and 38 more locales since 1.0.1 (`store-locales.cjs`, model-written, native review pending), each saying the screens are English. In-app languages and RTL are not done.
 
 **Usability targets:** First comparison (one item, two prices) under 90 seconds unaided. Correct supplier named in 5 of 5 whole-case tasks. Not yet measured.
 

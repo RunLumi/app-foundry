@@ -22,6 +22,16 @@ export async function requestNudgePermission(): Promise<boolean> {
   }
 }
 
+/** True when the phone has turned notifications off for the app and will not ask again. Never throws. */
+export async function notificationsBlocked(): Promise<boolean> {
+  try {
+    const permission = await Notifications.getPermissionsAsync();
+    return !permission.granted && !permission.canAskAgain;
+  } catch {
+    return false;
+  }
+}
+
 let queue: Promise<void> = Promise.resolve();
 
 /** Removes price checks already delivered. Used on opening, when they have done their job, and when the book is replaced. */
