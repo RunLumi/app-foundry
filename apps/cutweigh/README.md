@@ -3,7 +3,8 @@
 A free, offline book of cutting tests for butchers. Weigh the piece that came in, weigh every cut, by-product and waste
 that leaves it, and read the yield, what each cut really cost and which shelf price is too low.
 
-**Status:** building. Never run on a simulator, an emulator or a device; not submitted. Demand not validated. "Cutweigh" is
+**Status:** first release in progress (2027-01-01). Seen in a Release simulator build with sample data only; never run
+on an emulator or a device; not submitted. Demand not validated. "Cutweigh" is
 a working name and is not cleared. See `BRIEF.md`, `DESIGN.md` and `QA.md`.
 
 Identifier: `app.runlumi.tiniapps.cutweigh`, version 1.0.0, build 1.

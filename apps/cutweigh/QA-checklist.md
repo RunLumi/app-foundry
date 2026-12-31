@@ -185,6 +185,8 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] CW-36 (FUNC) Change line: the first figure replaces the old weight, the clear key empties it, and leaving with a typed figure asks.
 - [ ] CW-37 (NAT) The calendar on Test details opens and closes on both systems, and no day after today can be chosen.
 - [ ] CW-38 (NAT) Say yes to nudges and no to the phone: the ticket says what happened and leads to the phone settings.
+- [ ] CW-39 (NAT) Status bar (2027-01-01): clock and battery are dark on butcher paper and light on the slate board, on every page including the book. Seen light on the slate board in a Release simulator build (iPhone 17 Pro Max, Item page); other pages and Android not checked.
+- [ ] CW-40 (FUNC) Screenshot build (2027-01-01): a store build ignores `-DemoRoute`; a build with `EXPO_PUBLIC_DEMO_SEED=1` opens each screen named in `store/shots.json`.
 
 ## App-specific evidence and notes
 
