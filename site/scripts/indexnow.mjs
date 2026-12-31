@@ -30,7 +30,10 @@ const BASE = 'https://runlumi.app/apps';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 const site = new URL('../', import.meta.url);
 const PENDING = new URL('.indexnow-pending.json', site);
-const BUILT_SITEMAP = new URL('dist/client/apps/sitemap.xml', site);
+const BUILT_SITEMAP = new URL(
+  '.cloudflare/output/v1/workers/default/assets/apps/sitemap.xml',
+  site,
+);
 const PENDING_NAME = 'site/.indexnow-pending.json';
 const FLAGS = new Set(['--plan', '--after-deploy', '--all', '--force', '--dry-run']);
 const LIVE_CHECKS = 12;

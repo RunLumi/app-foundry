@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/.expo/**',
       '**/.astro/**',
       '**/.wrangler/**',
+      '**/.cloudflare/**',
       '**/dist/**',
       '**/ios/**',
       '**/android/**',
