@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Alert, Linking, ScrollView } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, AppState, Linking, ScrollView } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TelemetryConsentToggle } from '@foundry/telemetry';
@@ -10,7 +10,7 @@ import { counted } from '../src/core/words.ts';
 import { notSaved, succeeded } from '../src/feedback.ts';
 import { LINKS } from '../src/links.ts';
 import { clearCopies, pickBackup, shareAllText, shareBackup } from '../src/services/files.ts';
-import { allowNudges, refreshNudges } from '../src/services/nudges.ts';
+import { allowNudges, notificationsBlocked, refreshNudges } from '../src/services/nudges.ts';
 import {
   addPlans,
   deleteAll,
@@ -49,6 +49,25 @@ export default function SettingsScreen() {
   const { plans, unreadable, blocked, settings, settingsReadable } = useStore();
   const [busy, setBusy] = useState(false);
   const { nudges } = settings;
+  // Named apart from the store's `blocked` flag (storage), which this screen already reads.
+  const [phoneOff, setPhoneOff] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const check = (): void => {
+      void notificationsBlocked().then((off) => {
+        if (active) setPhoneOff(off);
+      });
+    };
+    check();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
 
   const run = async (work: () => Promise<void>): Promise<void> => {
     if (busy) return;
@@ -158,6 +177,21 @@ export default function SettingsScreen() {
           </Panel>
           <Panel style={{ gap: 8 }}>
             <Heading>Reminders</Heading>
+            {phoneOff && (nudges.cut || nudges.shop) ? (
+              <>
+                <Note icon="warning" tone="alert">
+                  Notifications are off for Patchyard in phone settings.
+                </Note>
+                <ActionButton
+                  icon="settings"
+                  label="Open settings"
+                  onPress={() => {
+                    Linking.openSettings().catch(() => undefined);
+                  }}
+                  style={{ backgroundColor: p.ground, alignSelf: 'flex-start' }}
+                />
+              </>
+            ) : null}
             <SwitchRow
               icon="cut"
               label="The next cut on a quilt I started"

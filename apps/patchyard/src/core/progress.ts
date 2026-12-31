@@ -1,5 +1,7 @@
 import { workOut, type CutLine, type CutPlan } from './cutlist.ts';
+import type { System } from './measure.ts';
 import type { Fabric, Plan } from './plan.ts';
+import { cutTitle } from './words.ts';
 
 export interface NextCut {
   readonly fabric: Fabric;
@@ -28,6 +30,45 @@ export interface Tally {
 export function tallyOf(plan: Plan, result: CutPlan = workOut(plan)): Tally {
   const keys = result.fabrics.flatMap((f) => f.lines.map((l) => l.key));
   return { cut: keys.filter((k) => plan.cut.includes(k)).length, total: keys.length };
+}
+
+export interface RowStatus {
+  readonly text: string;
+  readonly next: string | null;
+  readonly done: boolean;
+  readonly share: number;
+}
+
+/** What the plans list shows for one plan. `share` is the cut part, 0 to 1, never NaN. */
+export function rowStatus(
+  plan: Plan,
+  result: CutPlan = workOut(plan),
+  system: System = plan.system,
+): RowStatus {
+  const { cut, total } = tallyOf(plan, result);
+  if (total === 0) return { text: 'Nothing to cut', next: null, done: false, share: 0 };
+  if (cut === total) return { text: 'All cut', next: null, done: true, share: 1 };
+  const upcoming = nextCut(result, plan.cut);
+  const next = upcoming
+    ? `Next: ${upcoming.fabric.name}, ${cutTitle(upcoming.line, system)}`
+    : null;
+  if (cut === 0) return { text: 'Not cut yet', next, done: false, share: 0 };
+  return { text: `${cut} of ${total} cut`, next, done: false, share: cut / total };
+}
+
+/** Lower rank comes first: work under way, not started, nothing to cut, all cut. */
+const listRank = ({ cut, total }: Tally): number => {
+  if (total === 0) return 2;
+  if (cut === total) return 3;
+  return cut === 0 ? 1 : 0;
+};
+
+/** A new array in list order. Plans keep their input order within each group. */
+export function planOrder(plans: readonly Plan[]): Plan[] {
+  return plans
+    .map((plan, index) => ({ plan, index, rank: listRank(tallyOf(plan)) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((x) => x.plan);
 }
 
 /** Ticks or unticks a line. `finishedFabric` is true only the first time all lines of a fabric are cut. */
