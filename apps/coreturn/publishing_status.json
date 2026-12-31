@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.coreturn",
   "version": "1.0.0",
   "build": "1",
-  "commit": "93b4f679",
-  "stage": "ready_in_code",
+  "commit": "2d8d1573",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-31T02:10:00+07:00",
+  "updated_at": "2026-12-31T18:02:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
       "store_id": "6851992339",
-      "reason_code": "needs_owner",
-      "reason": "App Store Connect app 6851992339 exists (1.0, Prepare for Submission); listing, 38 locales and 12 screenshots are in the repo; Privacy Policy URL set. No build: local-build.sh needs the usage-statistics configuration (TELEMETRY CONFIG MISSING), which only the owner can supply. App Privacy was published as Data Not Collected on 2026-12-31 00:50 +07 for a build without statistics; under the owner's same-day rule it must be changed to the docs/TELEMETRY.md answers before submission. Screen check, device QA and rubric scores: not checked.",
-      "next_action": "Owner adds key-backups/telemetry.env and changes App Privacy (or allows agents to); then build 1.0.0 (1), push the listing and submit.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.0.0 (1) from main 2d8d1573 was submitted on 2026-12-31 at 18:01 with both App Store banners in the version (submission 4060a46d); read back WAITING_FOR_REVIEW, automatic release. App Privacy was changed and read back the same day: Product Interaction, Device ID, Coarse Location, Analytics, not linked, no tracking. Not checked: any phone, accessibility, a rival comparison.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-31T02:05:00+07:00"
+      "checked_at": "2026-12-31T18:02:00+07:00"
     },
     "google_play": {
       "status": "blocked",
@@ -26,7 +26,7 @@
       "store_id": null,
       "reason_code": "gate_failed",
       "reason": "No Play Console app; Play's weekly app-creation limit holds until 2027-01-02. store/play.json is ready. Not checked on Android.",
-      "next_action": "From 2027-01-02: create the Play app, build the bundle (needs telemetry.env), answer Data safety from docs/TELEMETRY.md.",
+      "next_action": "From 2027-01-02: create the Play app, build the bundle, answer Data safety from docs/TELEMETRY.md.",
       "owner_action_required": false,
       "retry_after": null,
       "checked_at": "2026-12-31T02:05:00+07:00"
