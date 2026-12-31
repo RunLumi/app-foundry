@@ -35,6 +35,14 @@ Second pass, on those fixes: 16 confirmed fixed, 5 in part, 10 new defects. All 
 
 Left as they are: the pitch or date of a finished day cannot be changed (delete it and plan again), and a correction left by swiping back is dropped.
 
+## 1.0.1, 2026-12-31 (improve run 20261231-1815)
+
+- Plan form starts at the usual pitch for the weekday (`usualPitch`, 5 new tests). Seen in code and tests only.
+- Settings says "Notifications are off for Hatchpar in phone settings." with "Open settings" when a reminder is on and the
+  phone has blocked notifications for good; re-checked when the app comes back. Not seen on a screen with permission denied.
+- App Store listing in 38 more locales; Play listing in `store/play.json`; header and search banners in `store/banners/`.
+- Not checked (owner rule 2026-12-25): simulator or device screens of these changes, VoiceOver, native review of translations.
+
 ## Not done, blocks release
 
 - [ ] Any run on an iOS simulator, an Android emulator or a device

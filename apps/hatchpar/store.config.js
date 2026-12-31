@@ -7,12 +7,14 @@ module.exports = appleMetadata({
   slug: 'hatchpar',
   name: 'Hatchpar',
   free: true,
+  locales: require('./store-locales.cjs'),
   reminders: true,
   title: 'Hatchpar: Food Truck Prep List',
   subtitle: 'How much to make tomorrow',
   categories: ['BUSINESS', 'FOOD_AND_DRINK'],
   promoText: 'A prep list that works out how much to make from your own days, including the days something ran out.',
   keywords: ['par', 'kitchen', 'market', 'stall', 'catering', 'leftovers', 'waste', 'sold', 'out', 'offline', 'batch', 'chef'],
+  releaseNotes: '• Plan a day now starts at the pitch you usually work on that weekday, with its hours and customers filled in.\n• Settings says when the phone has turned notifications off for Hatchpar, with a shortcut to turn them back on.',
   tryIt:
     'tap Add item, type "Chili", choose kg, batches of 2.5, guess 6 per 100 customers, leftovers 1 day, Save. Tap Plan a day, name the pitch "Dock", enter 100 customers and tap Make list: it asks for 7.5 kg. Tap the pan to tick it, then Close day. Enter 110 customers, choose "Ran out", set 2:00 pm and close. Plan tomorrow: the list now asks for 12.5 kg, because the last hour is counted as demand too.',
   purpose:

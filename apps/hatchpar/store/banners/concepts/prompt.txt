@@ -1,0 +1,10 @@
+Use your imagegen skill in its built-in image_gen mode to create FOUR original images for App Store banners, and save them as PNG files in the current directory with exactly these names: header-a.png, header-b.png (wide, about 21:9 landscape), search-a.png, search-b.png (3:2 landscape). Do not write any code or other files.
+
+Absolutely no words, letters, numbers, logos, labels, signage or app interface anywhere in any image.
+
+Subject and style for all four: the inside of a small food truck kitchen at golden early-morning prep time. Hero subject: stainless steel hotel pans (deep rectangular gastronorm pans) seen from the side or three-quarter view, standing on a brushed steel counter. Color story taken from the brand: cool steel grey and deep navy ink (#12202B) shadows, with warm orange (#F07A2B) for food still being prepared and a fresh deep teal green (#0B6656) for finished, ready food. Clean, calm, premium, editorial food photography look with crisp light, shallow depth of field, slight steam. No people, no hands, no brand marks.
+
+header-a: a neat row of five hotel pans across the CENTRAL third of the frame, filled to different levels (some with orange chili/sauce, some with green salsa verde/herbs, one nearly empty), the rest of the wide frame is softly blurred steel counter and warm window light. The key subject must sit in the middle 45% of width and vertical middle 40%.
+header-b: one single hero hotel pan, half full of orange stew, centred, a ladle resting across it, soft steam, wide blurred navy-and-steel background.
+search-a: three hotel pans in a tidy diagonal composition, centered, levels rising left to right (low orange, middle orange, full green), seen from slight side angle so the fill levels read clearly like a bar chart.
+search-b: overhead top-down view of a steel counter with a grid of six hotel pans, four filled orange, two filled green, one empty steel pan, centered.

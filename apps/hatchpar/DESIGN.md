@@ -10,7 +10,7 @@
 
 **Design thesis:** *The pans on the counter.* Each item is a hotel pan seen from the side, filled to scale: steel is on hand, orange is still to make, green is made. Ticking a pan fills it. The pan should endure; colors and type may change.
 
-**Hierarchy / flow:** 1. Prep: the day, how many are left to make, a board of pans. 2. Pan: on hand, how much to make, and why this much. 3. Plan: where, when, how many customers. 4. Close: customers served and what became of each item. 5. Menu, History, Settings.
+**Hierarchy / flow:** 1. Prep: the day, how many are left to make, a board of pans. 2. Pan: on hand, how much to make, and why this much. 3. Plan: where, when, how many customers. A new plan starts at the pitch most often worked on that weekday in the last four weeks (else the latest pitch) and follows the date chip until the owner picks a pitch. 4. Close: customers served and what became of each item. 5. Menu, History, Settings.
 
 **Unconventional choice:** "Ran out" asks for a time. A bar for a day that ran out is drawn hollow, because its height is an estimate.
 
@@ -22,7 +22,7 @@
 
 **Icons and controls:** `@foundry/icons`, semibold. One filled button per screen.
 
-**Art direction:** Original vector icon (`assets/icon.svg`): one pan, part full. No photographs or generated art.
+**Art direction:** Original vector icon (`assets/icon.svg`): one pan, part full. No photographs or generated art in the app. App Store banners (header and search) are Codex image_gen photographs of hotel pans at different fill levels on a steel counter, no words; see `docs/improvements/art-log.md`.
 
 **Motion:** System transitions only, so reduced motion needs no alternative.
 
@@ -40,7 +40,7 @@
 
 **Platform differences:** iOS form sheets; Android modals.
 
-**Localization:** English only in 1.0. Other languages and RTL are not done.
+**Localization:** screens English only. The App Store listing has 38 more locales (`store-locales.cjs`, model-written 2026-12-31, native review pending), each saying the screens are in English. In-app languages and RTL are not done.
 
 **Usability targets:** First list (three items, one pitch) under three minutes unaided. A six-item day closed in under 90 seconds. Not yet measured.
 

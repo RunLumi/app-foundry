@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { Alert, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Alert, AppState, Linking, Pressable, ScrollView, Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { IconName } from '@foundry/icons';
@@ -12,9 +12,9 @@ import { CUSHIONS, setCushion } from '../src/domain/truck.ts';
 import { LINKS } from '../src/links.ts';
 import { go } from '../src/nav.ts';
 import { clearExports, pickBackup, shareBackup, shareCSV } from '../src/services/files.ts';
-import { clearDelivered, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
+import { clearDelivered, notificationsBlocked, refreshNudge, requestNudgePermission } from '../src/services/nudges.ts';
 import { eraseTruck, getSnapshot, saveDraft, setSettings, setTruck, useTruck } from '../src/store.ts';
-import { Card, Chips, Heading, Label } from '../src/ui/kit.tsx';
+import { Button, Card, Chips, Heading, Label, Note } from '../src/ui/kit.tsx';
 import { notSaved } from '../src/ui/notSaved.ts';
 import { sides, useInk } from '../src/ui/theme.ts';
 import { Glyph, Text } from '../src/ui/type.tsx';
@@ -27,8 +27,27 @@ export default function SettingsScreen() {
   const inset = useSafeAreaInsets();
   const { truck, settings, blocked, unreadable, aside } = useTruck();
   const [busy, setBusy] = useState(false);
+  // Named apart from the store's `blocked` flag (storage), which this screen already reads.
+  const [phoneOff, setPhoneOff] = useState(false);
   const empty = truck.items.length + truck.pitches.length + truck.days.length === 0;
   const { nudges } = settings;
+
+  useEffect(() => {
+    let active = true;
+    const check = (): void => {
+      void notificationsBlocked().then((off) => {
+        if (active) setPhoneOff(off);
+      });
+    };
+    check();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => {
+      active = false;
+      subscription.remove();
+    };
+  }, []);
 
   const run = async (work: () => Promise<void>): Promise<void> => {
     if (busy) return;
@@ -36,13 +55,17 @@ export default function SettingsScreen() {
     try { await work(); } catch (e) { Alert.alert('That did not work', e instanceof Error ? e.message : 'Try again.'); } finally { setBusy(false); }
   };
   const nudge = async (key: NudgeKind, on: boolean): Promise<void> => {
-    if (on && !(await requestNudgePermission())) {
-      Alert.alert('Notifications are off', 'Allow them for Hatchpar in system settings.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Open settings', onPress: () => void Linking.openSettings() }]);
-      return;
+    try {
+      if (on && !(await requestNudgePermission())) {
+        Alert.alert('Notifications are off', 'Allow them for Hatchpar in system settings.', [{ text: 'Cancel', style: 'cancel' }, { text: 'Open settings', onPress: () => void Linking.openSettings() }]);
+        return;
+      }
+      const s = getSnapshot().settings;
+      setSettings({ ...s, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
+      refreshNudge();
+    } finally {
+      setPhoneOff(await notificationsBlocked());
     }
-    const s = getSnapshot().settings;
-    setSettings({ ...s, nudgeAsked: true, nudges: { ...s.nudges, [key]: on } });
-    refreshNudge();
   };
   const spare = (cushion: number): void => { if (act((t) => setCushion(t, cushion))) setSettings({ ...getSnapshot().settings, cushion }); };
   const restore = (): Promise<void> => run(async () => {
@@ -81,6 +104,12 @@ export default function SettingsScreen() {
           <Toggle icon="calendar" label="Plan a usual day" value={nudges.plan} onChange={(v) => void nudge('plan', v)} />
           <Toggle icon="empty" label="Ran out twice running" value={nudges.short} onChange={(v) => void nudge('short', v)} />
         </Card>
+        {phoneOff && (nudges.close || nudges.plan || nudges.short) ? (
+          <View style={{ gap: 8 }}>
+            <Note tone="out" icon="warning">Notifications are off for Hatchpar in phone settings.</Note>
+            <Button kind="soft" icon="settings" label="Open settings" onPress={() => void Linking.openSettings()} />
+          </View>
+        ) : null}
         {nudges.plan || nudges.short ? (
           <View style={{ gap: 8 }}>
             <Label>Time for the last two</Label>

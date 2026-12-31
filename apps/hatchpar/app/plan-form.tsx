@@ -7,7 +7,7 @@ import { useTrack } from '@foundry/telemetry';
 import { act } from '../src/act.ts';
 import { parseCount } from '../src/domain/amount.ts';
 import { addDays, dateOf, dateText } from '../src/domain/dates.ts';
-import { closedDays, customersGuess } from '../src/domain/demand.ts';
+import { closedDays, customersGuess, usualPitch } from '../src/domain/demand.ts';
 import { MAX_NAME, editPlan, openDay, removeDay, savePitch, startPlan } from '../src/domain/truck.ts';
 import { saved } from '../src/haptics.ts';
 import { saveDraft, useTruck } from '../src/store.ts';
@@ -24,18 +24,23 @@ export default function PlanForm() {
   const { truck, settings } = useTruck();
   const [day] = useState(() => openDay(truck));
   const [today] = useState(() => dateOf(Date.now()));
-  const usual = closedDays(truck).find((d) => truck.pitches.some((x) => x.id === d.pitchId))?.pitchId ?? truck.pitches[0]?.id ?? NEW;
-  const [pitchId, setPitchId] = useState(day?.pitchId ?? usual);
+  const recent = closedDays(truck).find((d) => truck.pitches.some((x) => x.id === d.pitchId))?.pitchId ?? truck.pitches[0]?.id ?? NEW;
+  // A new plan starts on the date chosen from the recent pitch, then at the pitch usually worked on that weekday.
+  const [initial] = useState(() => {
+    if (day) return { date: day.date, pitchId: day.pitchId };
+    const recentPitch = truck.pitches.find((x) => x.id === recent);
+    // After closing time, or once today is done, the next list is for tomorrow.
+    const now = new Date();
+    const over = recentPitch !== undefined && recentPitch.end > recentPitch.start && now.getHours() * 60 + now.getMinutes() >= recentPitch.end;
+    const initialDate = over || truck.days.some((d) => d.closedAt !== null && d.date === today) ? addDays(today, 1) : today;
+    return { date: initialDate, pitchId: usualPitch(truck, initialDate) ?? recent };
+  });
+  const [pitchId, setPitchId] = useState(initial.pitchId);
   const [name, setName] = useState('');
   const [typed, setTyped] = useState(day ? String(day.expected) : null);
   const pitch = truck.pitches.find((x) => x.id === pitchId);
-  // After closing time, or once today is done, the next list is for tomorrow.
-  const [date, setDate] = useState(() => {
-    if (day) return day.date;
-    const now = new Date();
-    const over = pitch !== undefined && pitch.end > pitch.start && now.getHours() * 60 + now.getMinutes() >= pitch.end;
-    return over || truck.days.some((d) => d.closedAt !== null && d.date === today) ? addDays(today, 1) : today;
-  });
+  const [date, setDate] = useState(initial.date);
+  const [picked, setPicked] = useState(Boolean(day));
   const [start, setStart] = useState(day?.start ?? pitch?.start ?? 11 * 60);
   const [end, setEnd] = useState(day?.end ?? pitch?.end ?? 15 * 60);
   const [tried, setTried] = useState(false);
@@ -45,9 +50,22 @@ export default function PlanForm() {
   const customers = typed ?? (guess === null ? '' : String(guess));
   const expected = parseCount(customers);
   const choose = (id: string): void => {
+    setPicked(true);
     setPitchId(id);
     const next = truck.pitches.find((x) => x.id === id);
     if (next) { setStart(next.start); setEnd(next.end); }
+  };
+  // Until the owner picks a pitch, the one usually worked on the chosen weekday follows the date.
+  const pickDate = (d: string): void => {
+    setDate(d);
+    if (!picked) {
+      const usual = usualPitch(truck, d);
+      if (usual && usual !== pitchId) {
+        setPitchId(usual);
+        const next = truck.pitches.find((x) => x.id === usual);
+        if (next) { setStart(next.start); setEnd(next.end); }
+      }
+    }
   };
   const dates = [...new Set([...(day ? [day.date] : []), ...Array.from({ length: 7 }, (_, n) => addDays(today, n))])];
 
@@ -82,7 +100,7 @@ export default function PlanForm() {
         </View>
         <View style={{ gap: 8 }}>
           <Label>When</Label>
-          <Chips name="When" value={date} onChange={setDate} choices={dates.map((d) => ({ value: d, label: dateText(d, today) }))} />
+          <Chips name="When" value={date} onChange={pickDate} choices={dates.map((d) => ({ value: d, label: dateText(d, today) }))} />
         </View>
         <View style={{ gap: 6 }}>
           <Field big label="Customers expected" value={customers} onChangeText={(v) => { setTried(false); setTyped(v); }} keyboardType="number-pad" maxLength={5} placeholder="0" error={expected === null ? 'Enter a whole number, like 120.' : null} showError={tried} />
