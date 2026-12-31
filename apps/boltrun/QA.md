@@ -3,6 +3,18 @@
 2026-12-25, launch-factory run, branch `launch/20261225-boltrun`, base `4d3db7da`. **Built in code. Not release-ready.**
 `QA-checklist.md` is the master plus BR-01 to BR-41. No case is ticked and no rubric has a score.
 
+## 2027-01-01, app-improve run 20270101-0151
+
+- First screens ever seen: a Release simulator build with `EXPO_PUBLIC_DEMO_SEED=1`
+  (`app-foundry-builds/boltrun/sim/`, BUILD SUCCEEDED), captured by `capture-screenshots.mjs` on its own iPhone 17 Pro
+  Max and iPad Pro 13 simulators: Jobs, worksheet, roll (light), cut sheet, half-drop roll (dark), Settings (dark). Looked
+  at by the run's commander: no clipped text, overlap or empty screen in these six. That is a simulator with sample data,
+  not device QA.
+- New: a find field on the Jobs page from 8 jobs (`src/core/find.ts`, 10 tests), `-DemoRoute` for screenshot builds
+  (`src/demoRoute.ts`, 6 tests), 38 translated App Store listings, the Play listing, both App Store banners.
+- `npm test -w @foundry/boltrun` 160/160, typecheck, lint, doctor, `ui:copy`, `release:test`: exit 0.
+- Not seen: the find field (the sample has four jobs), any screen with VoiceOver, large text, right to left or Android.
+
 ## Ran on the final tree
 
 - App tests: 144, all pass. They cover lengths and the pad, the layout (2,000 random jobs in both runs against a checker,

@@ -15,6 +15,7 @@ module.exports = appleMetadata({
   subtitle: 'Yardage calculator with layout',
   categories: ['BUSINESS', 'UTILITIES'],
   free: true,
+  locales: require('./store-locales.cjs'),
   reminders: true,
   // Released by itself once approved; the shared script does this for every app.
   automaticRelease: true,
