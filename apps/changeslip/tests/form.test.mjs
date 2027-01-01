@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createChangeOrder, parseChangeOrderFields, previewLineTotal, previewTotals } from '../src/domain/index.ts';
+import {
+  approveChangeOrder, copyFields, createChangeOrder, parseChangeOrderFields, previewLineTotal, previewTotals, sendChangeOrder, totalsOf,
+} from '../src/domain/index.ts';
 import { project, TODAY } from './helpers.mjs';
 
 const fields = (extra = {}) => ({
@@ -46,4 +48,39 @@ test('live preview matches the stored totals and is null until valid', () => {
   assert.equal(previewTotals(fields({ isCredit: true })).signed, -33_016);
   assert.equal(previewTotals(fields({ lines: [] })), null);
   assert.equal(previewTotals(fields({ taxPercent: 'x' })), null);
+});
+
+test('copying a slip gives new-draft fields with fresh line keys and the same totals', () => {
+  const made = createChangeOrder(project(), { id: 'src', ...parseChangeOrderFields(fields({ isCredit: true })) }, TODAY);
+  const source = Object.freeze({ ...made.co, lines: Object.freeze(made.co.lines.map((l) => Object.freeze({ ...l }))) });
+  let n = 0;
+  const copy = copyFields(source, () => `k${++n}`);
+  assert.deepEqual(copy.lines.map((l) => l.key), ['k1', 'k2']);
+  assert.equal(copy.title, source.title);
+  assert.equal(copy.isCredit, true);
+  assert.equal(copy.timeDays, '2');
+  assert.equal(copy.taxPercent, '8.25');
+  const reparsed = parseChangeOrderFields(copy);
+  assert.deepEqual(totalsOf(reparsed), totalsOf(source));
+  assert.deepEqual(reparsed.lines.map((l) => [l.description, l.qtyHundredths, l.unit, l.unitPriceMinor]),
+    source.lines.map((l) => [l.description, l.qtyHundredths, l.unit, l.unitPriceMinor]));
+});
+
+test('copying uses the device decimal separator and leaves an untaxed slip untaxed', () => {
+  const made = createChangeOrder(project(), { id: 'src', ...parseChangeOrderFields(fields({ taxPercent: '' })) }, TODAY);
+  const copy = copyFields(made.co, () => 'k', ',');
+  assert.equal(copy.taxPercent, '');
+  assert.deepEqual(copy.lines.map((l) => [l.qty, l.price]), [['2,5', '120,00'], ['1,5', '3,33']]);
+});
+
+test('an approved slip copies only its content: no number, status or records', () => {
+  const made = createChangeOrder(project(), { id: 'src', ...parseChangeOrderFields(fields()) }, TODAY);
+  const approved = approveChangeOrder(sendChangeOrder(made.co, TODAY), { approverName: 'Dana', approvedOn: TODAY, method: 'inPerson', note: '' });
+  let n = 0;
+  const copy = copyFields(approved, () => `k${++n}`);
+  assert.deepEqual(Object.keys(copy).sort(), ['description', 'isCredit', 'lines', 'reason', 'taxPercent', 'timeDays', 'title']);
+  const next = createChangeOrder(made.project, { id: 'copy', ...parseChangeOrderFields(copy) }, TODAY);
+  assert.equal(next.co.number, approved.number + 1);
+  assert.equal(next.co.status, 'draft');
+  assert.equal(approved.status, 'approved');
 });

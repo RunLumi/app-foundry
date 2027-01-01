@@ -3,7 +3,7 @@ import { Switch, View, Text, StyleSheet } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { createChangeOrder, saveChangeOrder } from '../src/data/repository';
 import {
-  editDraft, formatCoNumber, formatQuantity, formatRatePercent, newId, parseChangeOrderFields, previewLineTotal, previewTotals,
+  copyFields, editDraft, formatCoNumber, formatQuantity, formatRatePercent, newId, parseChangeOrderFields, previewLineTotal, previewTotals,
   REASON_LABELS, REASONS, deviceDecimalSeparator, formatMinorForEdit, type ChangeOrder, type ChangeOrderFields, type LineFields, type Project,
 } from '../src/domain/index.ts';
 import { useRecords } from '../src/state/AppState';
@@ -78,7 +78,7 @@ function LinesSection({ fields, set, currency }: { fields: ChangeOrderFields; se
           />
         );
       })}
-      <Button kind="quiet" label="Add a line" onPress={() => set({ lines: [...fields.lines, blankLine()] })} />
+      <Button kind="quiet" icon="add" label="Add a line" onPress={() => set({ lines: [...fields.lines, blankLine()] })} />
     </>
   );
 }
@@ -90,12 +90,15 @@ async function persist(existing: ChangeOrder | undefined, projectId: string, fie
 }
 
 export default function ChangeOrderForm() {
-  const { id, projectId } = useLocalSearchParams<{ id?: string; projectId?: string }>();
+  const { id, projectId, copyOf } = useLocalSearchParams<{ id?: string; projectId?: string; copyOf?: string }>();
   const { projects, changeOrders, summaries, settings, today, refresh } = useRecords();
   const { p } = useSlipTheme();
   const existing = id ? changeOrders.find((c) => c.id === id) : undefined;
-  const project = projects.find((x) => x.id === (existing?.projectId ?? projectId));
-  const [fields, setFields] = useState<ChangeOrderFields>(() => fieldsFrom(existing, settings.defaultTaxBps));
+  // A copy never edits its source: it is a new draft in the same project, prefilled from the source slip.
+  const source = !existing && copyOf ? changeOrders.find((c) => c.id === copyOf) : undefined;
+  const project = projects.find((x) => x.id === (existing?.projectId ?? source?.projectId ?? projectId));
+  const [fields, setFields] = useState<ChangeOrderFields>(() =>
+    source ? copyFields(source, () => newId('ln'), SEP) : fieldsFrom(existing, settings.defaultTaxBps));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const set = (patch: Partial<ChangeOrderFields>) => setFields((f) => ({ ...f, ...patch }));
@@ -122,10 +125,12 @@ export default function ChangeOrderForm() {
 
   const number = existing ? existing.number : project.nextNumber;
   return (
-    <Screen footer={<Button label={existing ? 'Save draft' : `Save as ${formatCoNumber(number)}`} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button icon="check" label={existing ? 'Save draft' : `Save as ${formatCoNumber(number)}`} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Text accessibilityRole="header" style={[styles.number, { color: p.ink }]}>{formatCoNumber(number)}</Text>
-      <Body muted>{`${project.name}. The number is ${existing ? 'fixed' : 'assigned when you save'} and is never reused, even if you delete the draft.`}</Body>
+      <Body muted>{source
+        ? `${project.name}. Copied from ${formatCoNumber(source.number)}, which stays as it is. Check every line before saving.`
+        : `${project.name}. The number is ${existing ? 'fixed' : 'assigned when you save'} and is never reused, even if you delete the draft.`}</Body>
       <Field label="Title" value={fields.title} onChangeText={(title) => set({ title })} placeholder="e.g. Add two outlets in pantry" maxLength={100} autoFocus={!existing} />
       <Field label="Description of the change" value={fields.description} onChangeText={(description) => set({ description })} placeholder="What changed and why" multiline maxLength={1000} />
       <Choice label="Reason" options={REASONS} value={fields.reason} onChange={(reason) => set({ reason })} labels={REASON_LABELS} />

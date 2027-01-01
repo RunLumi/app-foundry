@@ -14,11 +14,11 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 
 ### First run and empty states
 
-- [ ] Clean install: home shows "Add a project with its original contract amount" and the button "Add your first project".
+- [ ] Clean install: home shows the empty state (symbol, "No projects yet", "Add a project with its original contract amount.") and the button "Add first project".
 - [ ] Add a project with an empty or invalid amount ("-5", "1.234", "abc"): rejected with a clear message, nothing saved.
 - [ ] Add a project (name, client, amount 250,000.00, USD). Home shows the revised sum 250,000.00 and "No pending change orders".
 - [ ] Home Search/Filtered: search project name, client, address and notes; filter All, Pending COs and Changed; live "Showing X of Y projects" count updates; Clear resets; no matches shows No matching projects with Clear search; selected/active key state is announced; deleted/draft flow unaffected.
-- [ ] Open the project: ledger reads "No change orders yet".
+- [ ] Open the project: the ledger shows the empty state "No change orders yet" with its symbol.
 
 ### Writing and numbering
 
@@ -28,6 +28,10 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 - [ ] Credit toggle: the total shows as negative and the revised sum falls when approved.
 - [ ] Line with quantity 0, price "-1" or "1.234": rejected with the line number.
 - [ ] Time impact "1.5" rejected; "0" accepted.
+- [ ] Copy as new (1.0.1): on a draft, sent, approved, rejected and void slip, Copy as new opens the form with the next
+      number, "Copied from CO-00N", the same lines, tax, credit and time impact; Save creates a draft; the source slip
+      and its status are unchanged; Cancel saves nothing and takes no number.
+- [ ] Icons (1.0.1): every button shows its symbol; each status stamp shows a symbol and the word, in light and dark.
 
 ### Status machine
 
@@ -75,4 +79,5 @@ Record only what was actually run. Screenshots go in `qa/`. All steps on iOS and
 | ---------- | --------------------------------------------- | ------ | ---------------------------------------- |
 | 2026-12-05 | JS bundle only (`expo export --platform ios`) | none   | Bundles. No device or simulator run yet. |
 
+| 2027-01-01 | 1.0.1 (4) source, automated only | none | `copyFields` tests added (68/68 pass). No simulator or device run of the icons, empty states or Copy as new. |
 | 2026-12-16 | Release simulator build (`xcodebuild`, JS entry-09f6e6a0…) | iPhone 17 Pro simulator, iOS 26.5 | Fresh build succeeded after `pod update --no-repo-update`; seeded 4 projects (one approved+one pending, one pending, one approved, one empty). Captured home light/dark and filtered-search light/dark with query "oak" + Pending COs showing "Showing 1 of 4 projects" to `/Volumes/SANDISK-Data/app-foundry-builds/changeslip/qa/`. Filtered state used a temporary initial-state change for headless capture; source restored and final build rebuilt. No physical device, Android emulator, VoiceOver/TalkBack, large-text or 150-project performance run yet. |

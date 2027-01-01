@@ -12,6 +12,7 @@ export default function PickProject() {
         <Button
           key={s.project.id}
           kind="quiet"
+          icon="work"
           label={`${s.project.name}, revised ${money(s.revisedMinor, s.project.currency)}`}
           onPress={() => router.replace({ pathname: '/co-form', params: { projectId: s.project.id } })}
         />

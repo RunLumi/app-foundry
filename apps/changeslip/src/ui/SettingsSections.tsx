@@ -36,7 +36,7 @@ export function DetailsSection({ settings, run, busy, refresh }: { settings: Set
       <Field label="Contact details" value={contact} onChangeText={setContact} placeholder="Phone, email, licence number if you wish" multiline maxLength={1000} />
       <Field label="Default tax rate (%)" value={tax} onChangeText={setTax} keyboardType="decimal-pad" placeholder={localizeNumberText('Optional, e.g. 8.25', deviceDecimalSeparator())}
         help="Offered on new change orders. You can change it on each one." maxLength={6} />
-      <Button label="Save details" onPress={save} disabled={busy} />
+      <Button label="Save details" icon="check" onPress={save} disabled={busy} />
     </>
   );
 }
@@ -64,11 +64,11 @@ export function RecordsSection({ run, busy, refresh }: { run: Run; busy: boolean
     <>
       <SectionLabel>Your records</SectionLabel>
       <Body muted>Your records stay on this device and are not uploaded unless you choose where to send a file. Anonymous usage statistics are on until you turn them off in Settings.</Body>
-      <Button kind="quiet" label="Export CSV" hint="Saves all change orders as a CSV file" disabled={busy}
+      <Button kind="quiet" label="Export CSV" icon="exportTable" hint="Saves all change orders as a CSV file" disabled={busy}
         onPress={() => void run(async () => `Exported ${plural(await shareChangeOrdersCSV(), 'change order', 'change orders')}.`)} />
-      <Button kind="quiet" label="Save a backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
-      <Button kind="quiet" label="Restore from backup" disabled={busy} onPress={restore} />
-      <Button kind="danger" label="Delete all records" disabled={busy} onPress={deleteAll} />
+      <Button kind="quiet" label="Save a backup" icon="backup" disabled={busy} onPress={() => void run(async () => { await shareBackup(); return null; })} />
+      <Button kind="quiet" label="Restore from backup" icon="restore" disabled={busy} onPress={restore} />
+      <Button kind="danger" label="Delete all records" icon="delete" disabled={busy} onPress={deleteAll} />
     </>
   );
 }

@@ -26,8 +26,8 @@ export default function Settings() {
         has no legal effect of its own. Check your contract for how changes must be agreed.
       </Body>
       <TelemetryConsentToggle p={{ ink: p.ink, muted: p.muted, accent: p.accent, border: p.rule, surface: p.panel }} />
-      <Button kind="quiet" label="Privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
-      <Button kind="quiet" label="Support" onPress={() => void Linking.openURL(LINKS.support)} />
+      <Button kind="quiet" label="Privacy" icon="privacy" onPress={() => void Linking.openURL(LINKS.privacy)} />
+      <Button kind="quiet" label="Support" icon="link" onPress={() => void Linking.openURL(LINKS.support)} />
       <Text style={[styles.version, { color: p.muted }]}>{`Version ${Constants.expoConfig?.version ?? 'unknown'}`}</Text>
     </Screen>
   );

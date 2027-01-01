@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
+import { type IconName } from '@foundry/icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { saveChangeOrder } from '../src/data/repository';
 import {
@@ -13,10 +14,10 @@ import { hapticSuccess } from '../src/ui/haptics';
 
 type Mode = 'approve' | 'reject' | 'void';
 
-const COPY: Record<Mode, { button: string; confirm: string; destructive: boolean }> = {
-  approve: { button: 'Record approval', confirm: 'Record approval', destructive: false },
-  reject: { button: 'Record rejection', confirm: 'Record rejection', destructive: false },
-  void: { button: 'Void change order', confirm: 'Void', destructive: true },
+const COPY: Record<Mode, { button: string; icon: IconName; confirm: string; destructive: boolean }> = {
+  approve: { button: 'Record approval', icon: 'done', confirm: 'Record approval', destructive: false },
+  reject: { button: 'Record rejection', icon: 'close', confirm: 'Record rejection', destructive: false },
+  void: { button: 'Void change order', icon: 'void', confirm: 'Void', destructive: true },
 };
 
 const ask = (title: string, message: string, confirm: string, destructive: boolean) => new Promise<boolean>((resolve) => Alert.alert(
@@ -103,7 +104,7 @@ export default function Decision() {
   };
 
   return (
-    <Screen footer={<Button kind={COPY[mode].destructive ? 'danger' : 'primary'} label={COPY[mode].button} onPress={submit} disabled={saving} />}>
+    <Screen footer={<Button kind={COPY[mode].destructive ? 'danger' : 'primary'} label={COPY[mode].button} icon={COPY[mode].icon} onPress={submit} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{`${label}, ${co.title}`}</Body>
       <DecisionFields mode={mode} form={form} set={(patch) => setForm((f) => ({ ...f, ...patch }))} />

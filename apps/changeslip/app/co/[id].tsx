@@ -13,13 +13,14 @@ function Actions({ co, onSend, onDelete, onShare }: { co: ChangeOrder; onSend: (
   const go = (pathname: '/co-form' | '/co-decision', params: Record<string, string>) => router.push({ pathname, params });
   return (
     <>
-      {co.status === 'draft' ? <Button label="Mark as sent" onPress={onSend} hint="Locks the slip so it can no longer be edited" /> : null}
-      {co.status === 'draft' ? <Button kind="quiet" label="Edit draft" onPress={() => go('/co-form', { id: co.id })} /> : null}
-      {co.status === 'sent' ? <Button label="Record approval" onPress={() => go('/co-decision', { id: co.id, mode: 'approve' })} /> : null}
-      {co.status === 'sent' ? <Button kind="quiet" label="Record rejection" onPress={() => go('/co-decision', { id: co.id, mode: 'reject' })} /> : null}
-      <Button kind="quiet" label="Share PDF" hint="Shares this slip as a PDF" onPress={onShare} />
-      {co.status !== 'void' ? <Button kind="quiet" label="Void change order" onPress={() => go('/co-decision', { id: co.id, mode: 'void' })} /> : null}
-      {co.status === 'draft' ? <Button kind="danger" label="Delete draft" onPress={onDelete} /> : null}
+      {co.status === 'draft' ? <Button icon="outbound" label="Mark as sent" onPress={onSend} hint="Locks the slip so it can no longer be edited" /> : null}
+      {co.status === 'draft' ? <Button kind="quiet" icon="edit" label="Edit draft" onPress={() => go('/co-form', { id: co.id })} /> : null}
+      {co.status === 'sent' ? <Button icon="done" label="Record approval" onPress={() => go('/co-decision', { id: co.id, mode: 'approve' })} /> : null}
+      {co.status === 'sent' ? <Button kind="quiet" icon="close" label="Record rejection" onPress={() => go('/co-decision', { id: co.id, mode: 'reject' })} /> : null}
+      <Button kind="quiet" icon="pdf" label="Share PDF" hint="Shares this slip as a PDF" onPress={onShare} />
+      <Button kind="quiet" icon="duplicate" label="Copy as new" hint="Opens a new change order prefilled from this slip. This slip does not change." onPress={() => go('/co-form', { copyOf: co.id })} />
+      {co.status !== 'void' ? <Button kind="quiet" icon="void" label="Void change order" onPress={() => go('/co-decision', { id: co.id, mode: 'void' })} /> : null}
+      {co.status === 'draft' ? <Button kind="danger" icon="delete" label="Delete draft" onPress={onDelete} /> : null}
     </>
   );
 }

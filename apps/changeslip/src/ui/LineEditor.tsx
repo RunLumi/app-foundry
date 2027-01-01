@@ -37,7 +37,7 @@ export function LineEditor({ index, line, onChange, onRemove, total }: {
       <Field label={`Line ${n} unit price`} value={line.price} keyboardType="decimal-pad" maxLength={14} placeholder={localizeNumberText('0.00', SEP)}
         help={total ? `Line total ${total}` : 'Quantity in hundredths, price in cents, rounded half up.'}
         onChangeText={(price) => onChange({ ...line, price })} />
-      <Button kind="quiet" label={`Remove line ${n}`} onPress={onRemove} />
+      <Button kind="quiet" label={`Remove line ${n}`} icon="delete" onPress={onRemove} />
     </View>
   );
 }
