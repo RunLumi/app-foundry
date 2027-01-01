@@ -49,7 +49,9 @@ function Pages() {
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="walk" options={{ headerShown: false }} />
+        {/* The native stack owns the status bar on iOS and ignores expo-status-bar, so in light mode the clock was
+            black on the black finder. */}
+        <Stack.Screen name="walk" options={{ headerShown: false, statusBarStyle: 'light' }} />
       </Stack>
     </>
   );

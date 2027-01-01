@@ -201,3 +201,4 @@ Added for this app's own risks. All are open: no build has been run anywhere.
 - [ ] HS-48 Share a report, and a backup of 60 hires started right after it, on Android: the receiving app gets both files whole.
 - [ ] HS-49 Reopen a walk-round, change a mark and retake a picture: the report prints when, on both systems.
 - [ ] HS-50 Finder in the light theme: the button of the camera question and "Picture not on this phone" are easy to read in sunlight.
+- [ ] HS-51 (NAT) Status bar (2027-01-01): clock and battery are light on the black finder in light and dark, and follow the theme on every other page. Before the fix, a Release simulator build (iPhone 17 Pro, iOS 26.5, light, finder of a return) showed them black on black. Android not checked.
