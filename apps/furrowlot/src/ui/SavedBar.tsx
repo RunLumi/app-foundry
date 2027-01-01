@@ -10,6 +10,7 @@ import { markSaved, useFarm } from '../store.ts';
 import { IconButton } from './kit.tsx';
 import { CORNER, usePaint } from './theme.ts';
 import { Glyph, Stamp, Text } from './type.tsx';
+import { t } from '../i18n/index.ts';
 
 const FRESH_MS = 10 * 60_000;
 
@@ -23,7 +24,7 @@ export function SavedBar() {
   useEffect(() => {
     if (Platform.OS !== 'ios' || !pick || !crop || Date.now() - pick.at > FRESH_MS) return;
     AccessibilityInfo.announceForAccessibility(
-      savedSentence(lotCode(crop.code, pick.day), formatWeight(pickNet(pick), settings.weight)),
+      savedSentence(lotCode(crop.code, pick.day), formatWeight(pickNet(pick), settings.weight), t),
     );
   }, [pick?.id]);
   // Offered while the crate is still on the table, not for the rest of the day.
@@ -31,7 +32,7 @@ export function SavedBar() {
   const code = lotCode(crop.code, pick.day);
   const net = formatWeight(pickNet(pick), settings.weight);
   const undo = (): void => {
-    if (act((f) => removePick(f, pick.id))) markSaved(null);
+    if (act((f) => removePick(f, pick.id, t))) markSaved(null);
   };
   return (
     <View
@@ -50,11 +51,11 @@ export function SavedBar() {
       <Pressable
         onPress={() => go({ pathname: '/tag', params: { code, crop: crop.name, net } })}
         accessibilityRole="button"
-        accessibilityLabel={`Saved ${net} to lot ${code.split('').join(' ')}`}
-        accessibilityHint="Shows the code large"
+        accessibilityLabel={t.savedToLotSpoken(net, code.split('').join(' '))}
+        accessibilityHint={t.showsCodeLarge}
         style={({ pressed }) => ({ flex: 1, paddingVertical: 6, opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ color: p.ink, fontSize: 14 }}>{`Saved ${net} · write on the crate`}</Text>
+        <Text style={{ color: p.ink, fontSize: 14 }}>{t.savedWriteOnCrate(net)}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Stamp size={20} color={p.ink}>
             {code}
@@ -62,7 +63,7 @@ export function SavedBar() {
           <Glyph name="zoomIn" size={16} color={p.faded} />
         </View>
       </Pressable>
-      <IconButton icon="undo" label="Undo this crate" onPress={undo} />
+      <IconButton icon="undo" label={t.undoCrate} onPress={undo} />
     </View>
   );
 }

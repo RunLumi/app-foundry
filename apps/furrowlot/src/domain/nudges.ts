@@ -1,3 +1,5 @@
+import { en } from '../i18n/locales/en.ts';
+import type { Strings } from '../i18n/types.ts';
 import { addDays, atHour, dayOf, daysBetween, weekStart, weekdayOf } from './dates.ts';
 import { overdueBeds } from './habits.ts';
 import { lotCode, pickNet, unsentLots } from './lots.ts';
@@ -43,44 +45,12 @@ const LOOK_AHEAD_DAYS = 14;
 const STALE_AFTER_DAYS = 14;
 const ANSWERED_WITHIN_MS = 48 * 3_600_000;
 
-/**
- * Written by hand, in the voice of someone at the wash table with a clipboard: dry, exact, never cheering.
- * Each line names something that is in the log. Blanks in braces are filled from it.
- */
+/** The English lines with sample values filled in; every language has as many lines per trigger. */
 export const LINES: Readonly<Record<NudgeKind, readonly string[]>> = {
-  unsent: [
-    '{code} still has {left} with nowhere to go.',
-    '{left} of {code} is sitting in the cooler. On paper, at least.',
-    'Somebody took {code} or nobody did. {left} is unaccounted for.',
-    '{code}: {left} still on the table. The compost heap counts too.',
-    'The log says {left} of {code} never left the table.',
-    '{left} of {code} wants a destination before you forget who had it.',
-  ],
-  bed: [
-    '{bed} has gone {days} days unpicked. You usually come by {usual}.',
-    'Nothing from {bed} in {days} days. Last time it gave {last}.',
-    '{bed} has been quiet for {days} days. Either it is done or it is bolting.',
-    'You pick {bed} {usual} or so. It has been {days} days.',
-    '{days} days since {bed} saw a crate. Worth a walk past.',
-    '{bed} last gave {last}. That was {days} days ago.',
-  ],
-  week: [
-    'Last week: {total} over the table. {crop} carried it with {cropTotal}.',
-    '{total} weighed last week, {cropTotal} of it {crop}.',
-    'The week came to {total}. {crop} did the heavy lifting: {cropTotal}.',
-    'Seven days, {total}. {crop} led at {cropTotal}.',
-    'Last week added up to {total}. Most of that weight was {crop}.',
-    '{total} last week. If it felt like more, blame the {crop}: {cropTotal}.',
-  ],
+  unsent: en.nudgeLines.unsent.map((line) => line('{code}', '{left}')),
+  bed: en.nudgeLines.bed.map((line) => line('{bed}', 7, 3, '{last}')),
+  week: en.nudgeLines.week.map((line) => line('{total}', '{crop}', '{cropTotal}')),
 };
-const TITLES: Readonly<Record<NudgeKind, string>> = {
-  unsent: '{code} is not all sent',
-  bed: '{bed} is waiting',
-  week: 'Last week at the table',
-};
-
-const fill = (text: string, blanks: Readonly<Record<string, string>>): string =>
-  text.replace(/\{(\w+)\}/g, (_, key: string) => blanks[key] ?? '');
 
 /** The hour notes go out: whatever was saved, never in the quiet hours. */
 export const clampHour = (hour: number): number =>
@@ -96,11 +66,14 @@ interface Input {
   readonly lastOpenAt: number;
   readonly log: NudgeLog;
   readonly units: Units;
+  /** The words of the note; English when left out. */
+  readonly strings?: Strings;
 }
 interface Candidate {
   readonly kind: NudgeKind;
   readonly day: string;
-  readonly blanks: Readonly<Record<string, string>>;
+  readonly title: string;
+  readonly body: (line: number) => string;
 }
 
 function nextLine(kind: NudgeKind, history: readonly Sent[]): number {
@@ -109,6 +82,7 @@ function nextLine(kind: NudgeKind, history: readonly Sent[]): number {
 }
 
 function unsentOn(input: Input, first: string): Candidate | null {
+  const s = input.strings ?? en;
   // Past two weeks a lot is history: whatever happened to it, a note would only nag.
   const lot = unsentLots(input.farm).find((l) => daysBetween(l.day, first) <= STALE_AFTER_DAYS);
   if (!lot) return null;
@@ -116,32 +90,30 @@ function unsentOn(input: Input, first: string): Candidate | null {
   if (!crop) return null;
   // The morning after the harvest at the earliest: the same evening is still packing time.
   const day = lot.day >= first ? addDays(lot.day, 1) : first;
+  const code = lotCode(crop.code, lot.day);
+  const left = formatWeight(lot.leftG, input.units.weight);
   return {
     kind: 'unsent',
     day,
-    blanks: {
-      code: lotCode(crop.code, lot.day),
-      left: formatWeight(lot.leftG, input.units.weight),
-    },
+    title: s.nudgeUnsentTitle(code),
+    body: (line) => s.nudgeLines.unsent[line]!(code, left),
   };
 }
 
 function bedOn(input: Input, first: string): Candidate | null {
+  const s = input.strings ?? en;
   for (let i = 0; i <= LOOK_AHEAD_DAYS; i += 1) {
     const day = addDays(first, i);
     const late = overdueBeds(input.farm, day)[0];
     if (!late) continue;
     const bed = input.farm.beds.find((b) => b.id === late.bedId);
     if (!bed) return null;
+    const last = formatWeight(late.lastG, input.units.weight);
     return {
       kind: 'bed',
       day,
-      blanks: {
-        bed: bed.name,
-        days: String(late.days),
-        usual: late.usual === 1 ? 'every day' : `every ${late.usual} days`,
-        last: formatWeight(late.lastG, input.units.weight),
-      },
+      title: s.nudgeBedTitle(bed.name),
+      body: (line) => s.nudgeLines.bed[line]!(bed.name, late.days, late.usual, last),
     };
   }
   return null;
@@ -159,15 +131,14 @@ function weekOn(input: Input, first: string): Candidate | null {
   const crop = lead && input.farm.crops.find((c) => c.id === lead[0]);
   if (!lead || !crop) return null;
   const total = [...crops.values()].reduce((sum, g) => sum + g, 0);
-  const { weight } = input.units;
+  const s = input.strings ?? en;
+  const all = formatWeight(total, input.units.weight);
+  const most = formatWeight(lead[1], input.units.weight);
   return {
     kind: 'week',
     day,
-    blanks: {
-      total: formatWeight(total, weight),
-      crop: crop.name,
-      cropTotal: formatWeight(lead[1], weight),
-    },
+    title: s.nudgeWeekTitle,
+    body: (line) => s.nudgeLines.week[line]!(all, crop.name, most),
   };
 }
 
@@ -203,8 +174,8 @@ export function planNudge(input: Input): Planned | null {
     kind: pick.kind,
     line,
     at,
-    title: fill(TITLES[pick.kind], pick.blanks),
-    body: fill(LINES[pick.kind][line]!, pick.blanks),
+    title: pick.title,
+    body: pick.body(line),
   };
 }
 

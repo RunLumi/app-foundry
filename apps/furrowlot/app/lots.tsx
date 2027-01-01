@@ -11,7 +11,8 @@ import { LotTag } from '../src/ui/LotTag.tsx';
 import { CORNER, sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
-import { KINDS, dayWords, plural } from '../src/words.ts';
+import { KINDS, dayWords } from '../src/words.ts';
+import { t } from '../src/i18n/index.ts';
 
 const ANY = '';
 
@@ -40,7 +41,7 @@ export default function LotsScreen() {
         <LotTag
           lot={item}
           code={lotLabel(crop?.code ?? '???', item.day, today)}
-          crop={crop?.name ?? 'Unknown crop'}
+          crop={crop?.name ?? t.unknownCrop}
           when={dayWords(item.day, today)}
           unit={settings.weight}
           onPress={() => go({ pathname: '/lot', params: { crop: item.cropId, day: item.day } })}
@@ -67,8 +68,8 @@ export default function LotsScreen() {
         >
           <Glyph name="search" size={18} color={p.soil} />
           <TextInput
-            accessibilityLabel="Find a lot by code, crop, bed or date"
-            placeholder="CAR-0715, carrots, North 1"
+            accessibilityLabel={t.searchLabel}
+            placeholder={t.searchPlaceholder}
             placeholderTextColor={p.faded}
             defaultValue={query}
             onChangeText={setQuery}
@@ -81,36 +82,32 @@ export default function LotsScreen() {
         </View>
         {outlets.length > 0 ? (
           <TagRow
-            name="Sent to"
+            name={t.sentTo}
             value={outletId}
             onChange={setOutletId}
             choices={[
-              { value: ANY, label: 'Anywhere', spoken: 'Sent anywhere or not at all' },
+              { value: ANY, label: t.anywhere, spoken: t.anywhereSpoken },
               ...outlets.map((o) => ({
                 value: o.id,
                 label: o.name,
                 icon: KINDS[o.kind].icon,
-                spoken: `Sent to ${o.name}`,
+                spoken: t.sentToSpoken(o.name),
               })),
             ]}
           />
         ) : null}
         {all ? (
           <Text accessibilityLiveRegion="polite" style={{ color: p.faded, fontSize: 14 }}>
-            {plural(found.length, 'lot')}
+            {t.lotCount(found.length)}
           </Text>
         ) : null}
       </View>
       {found.length === 0 ? (
         all ? (
-          <Empty
-            icon="search"
-            title="No lot matches"
-            hint="Try the three letters of the crop, or the month and day."
-          />
+          <Empty icon="search" title={t.noMatchTitle} hint={t.noMatchHint} />
         ) : (
-          <Empty icon="tag" title="No lots yet" hint="The first crate you weigh starts one.">
-            <QuietAction label="Weigh crate" icon="scale" onPress={() => go('/weigh')} />
+          <Empty icon="tag" title={t.noLotsTitle} hint={t.noLotsHint}>
+            <QuietAction label={t.weighCrate} icon="scale" onPress={() => go('/weigh')} />
           </Empty>
         )
       ) : (

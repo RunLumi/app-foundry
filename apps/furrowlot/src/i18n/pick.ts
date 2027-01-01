@@ -37,7 +37,7 @@ export const LOCALES = [
 ] as const;
 export type LocaleId = (typeof LOCALES)[number];
 
-/** Languages written right to left. The grid and number pad stay left to right in these too. */
+/** Languages written right to left. The keypad and weights stay left to right in these too. */
 export const RTL_LOCALES: ReadonlySet<LocaleId> = new Set<LocaleId>(['ar', 'he']);
 
 const ALIASES: Readonly<Record<string, LocaleId>> = {
@@ -76,3 +76,7 @@ export function pickLocale(tags: readonly string[]): LocaleId {
   }
   return 'en';
 }
+
+/** The tag to format dates with: the app's language, in the phone's region unless the language names its own. */
+export const dateTag = (id: LocaleId, region: string | null): string =>
+  region === null || id === 'pt-BR' || id === 'pt-PT' ? id : `${id}-${region}`;

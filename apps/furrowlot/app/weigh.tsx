@@ -28,6 +28,7 @@ import { CORNER, TARGET, sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Stamp, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
 import { dayWords } from '../src/words.ts';
+import { t } from '../src/i18n/index.ts';
 
 const LOOSE = '';
 
@@ -125,7 +126,7 @@ export default function WeighScreen() {
       // The bed as long as it was when weighed; a corrected crate that stays on its bed keeps what it had.
       bedCm: editing && editing.bedId === bed.id ? (editing.bedCm ?? bed.lengthCm) : bed.lengthCm,
     };
-    if (!act((f) => (editing ? savePick(f, pick) : addPick(f, pick)))) return;
+    if (!act((f) => (editing ? savePick(f, pick, t) : addPick(f, pick, t)))) return;
     saved();
     if (editing) {
       back();
@@ -141,15 +142,15 @@ export default function WeighScreen() {
   const remove = (): void => {
     if (!editing) return;
     Alert.alert(
-      'Delete this crate?',
-      `${formatWeight(netGrams(editing.grossG, editing.tareG, editing.count), unit)} leaves its lot.`,
+      t.deleteCrateTitle,
+      t.leavesLot(formatWeight(netGrams(editing.grossG, editing.tareG, editing.count), unit)),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Delete',
+          text: t.delete,
           style: 'destructive',
           onPress: () => {
-            if (act((f) => removePick(f, editing.id))) back();
+            if (act((f) => removePick(f, editing.id, t))) back();
           },
         },
       ],
@@ -158,17 +159,17 @@ export default function WeighScreen() {
 
   const days = harvestWeek(today, day, weeksBack);
   const short = height < 700;
-  const packed = container ? `${boxes} × ${container.name}` : 'Loose';
-  const summary = `${crop?.name ?? 'No crop'} · ${bed?.name ?? 'No bed'} · ${packed} · ${dayWords(day, today)}`;
+  const packed = container ? `${boxes} × ${container.name}` : t.loose;
+  const summary = `${crop?.name ?? t.noCrop} · ${bed?.name ?? t.noBed} · ${packed} · ${dayWords(day, today)}`;
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
       <Stack.Screen
         options={{
-          title: editing ? 'Correct crate' : 'Weigh',
+          title: editing ? t.correctCrate : t.titleWeigh,
           headerRight: editing
             ? () => (
-                <IconButton icon="delete" label="Delete crate" color={p.cull} onPress={remove} />
+                <IconButton icon="delete" label={t.deleteCrate} color={p.cull} onPress={remove} />
               )
             : undefined,
         }}
@@ -183,7 +184,7 @@ export default function WeighScreen() {
           <Pressable
             onPress={() => setFolded(false)}
             accessibilityRole="button"
-            accessibilityLabel={`Next crate: ${summary.split(' · ').join(', ')}. Change`}
+            accessibilityLabel={t.nextCrateSpoken(summary.split(' · ').join(', '))}
             style={({ pressed }) => ({
               minHeight: TARGET + 8,
               flexDirection: 'row',
@@ -206,59 +207,59 @@ export default function WeighScreen() {
         ) : (
           <>
             <View style={{ gap: 6 }}>
-              <ColumnHead>Crop</ColumnHead>
+              <ColumnHead>{t.crop}</ColumnHead>
               <TagRow
-                name="Crop"
+                name={t.crop}
                 value={cropId}
                 onChange={chooseCrop}
                 choices={crops.map((c) => ({ value: c.id, label: c.name }))}
                 trailing={
                   <IconButton
                     icon="add"
-                    label="Add crop"
+                    label={t.addCrop}
                     onPress={() => go({ pathname: '/entry', params: { kind: 'crop' } })}
                   />
                 }
               />
             </View>
             <View style={{ gap: 6 }}>
-              <ColumnHead>Bed</ColumnHead>
+              <ColumnHead>{t.bed}</ColumnHead>
               <TagRow
-                name="Bed"
+                name={t.bed}
                 value={bedId}
                 onChange={setBedId}
                 choices={beds.map((b) => ({ value: b.id, label: b.name }))}
                 trailing={
                   <IconButton
                     icon="add"
-                    label="Add bed"
+                    label={t.addBed}
                     onPress={() => go({ pathname: '/entry', params: { kind: 'bed' } })}
                   />
                 }
               />
             </View>
             <View style={{ gap: 6 }}>
-              <ColumnHead>In</ColumnHead>
+              <ColumnHead>{t.inColumn}</ColumnHead>
               <View
                 style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}
               >
                 <View style={{ flexShrink: 1 }}>
                   <TagRow
-                    name="Container"
+                    name={t.container}
                     value={containerId}
                     onChange={setContainerId}
                     choices={[
-                      { value: LOOSE, label: 'Loose', spoken: 'Loose, no container' },
+                      { value: LOOSE, label: t.loose, spoken: t.looseSpoken },
                       ...containers.map((c) => ({
                         value: c.id,
                         label: c.name,
-                        spoken: `${c.name}, ${formatWeight(c.tareG, unit)} each`,
+                        spoken: t.containerEachSpoken(c.name, formatWeight(c.tareG, unit)),
                       })),
                     ]}
                     trailing={
                       <IconButton
                         icon="add"
-                        label="Add container"
+                        label={t.addContainer}
                         onPress={() => go({ pathname: '/entry', params: { kind: 'container' } })}
                       />
                     }
@@ -266,7 +267,9 @@ export default function WeighScreen() {
                 </View>
                 {container ? (
                   <Stepper
-                    name="containers"
+                    name={t.containersStepper}
+                    fewer={t.fewerContainers}
+                    more={t.moreContainers}
                     value={boxes}
                     min={1}
                     max={MAX_COUNT}
@@ -276,9 +279,9 @@ export default function WeighScreen() {
               </View>
             </View>
             <View style={{ gap: 6 }}>
-              <ColumnHead>Harvested</ColumnHead>
+              <ColumnHead>{t.harvested}</ColumnHead>
               <TagRow
-                name="Harvest day"
+                name={t.harvestDay}
                 value={day}
                 onChange={(d) => setChosenDay(d === today && !editing ? null : d)}
                 choices={days.map((d) => ({ value: d, label: dayWords(d, today) }))}
@@ -286,15 +289,15 @@ export default function WeighScreen() {
                   <>
                     <QuietAction
                       icon="chevronLeft"
-                      label="Earlier"
-                      spoken="Show the week before"
+                      label={t.earlier}
+                      spoken={t.earlierSpoken}
                       onPress={() => setWeeksBack((w) => w + 1)}
                     />
                     {weeksBack > 0 ? (
                       <QuietAction
                         icon="chevronRight"
-                        label="Later"
-                        spoken="Show the week after"
+                        label={t.later}
+                        spoken={t.laterSpoken}
                         onPress={() => setWeeksBack((w) => w - 1)}
                       />
                     ) : null}
@@ -320,7 +323,11 @@ export default function WeighScreen() {
         <View
           accessible
           accessibilityLiveRegion="polite"
-          accessibilityLabel={`Scale shows ${text === '' ? 'nothing yet' : `${text} ${unit}`}. Net ${formatWeight(netG, unit)}`}
+          accessibilityLabel={
+            text === ''
+              ? t.scaleNothingSpoken(formatWeight(netG, unit))
+              : t.scaleShowsSpoken(`${text} ${unit}`, formatWeight(netG, unit))
+          }
           style={{
             backgroundColor: p.sheet,
             borderWidth: 1,
@@ -332,7 +339,7 @@ export default function WeighScreen() {
           }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
-            <Text style={{ color: p.faded, fontSize: 14, paddingBottom: 8 }}>Scale</Text>
+            <Text style={{ color: p.faded, fontSize: 14, paddingBottom: 8 }}>{t.scale}</Text>
             <Stamp
               size={short ? 36 : 46}
               color={text === '' ? p.faded : p.ink}
@@ -358,27 +365,27 @@ export default function WeighScreen() {
             }}
           >
             <Text style={{ color: p.faded, fontSize: 15 }}>
-              {container ? `less ${boxes} × ${formatWeight(tareG, unit)}` : 'nothing to take off'}
+              {container ? t.less(boxes, formatWeight(tareG, unit)) : t.nothingToTakeOff}
             </Text>
             <Text style={{ color: p.faded, fontSize: 15 }}>=</Text>
             <Stamp size={20} color={netG > 0 ? p.leaf : p.faded}>
               {formatWeight(netG, unit)}
             </Stamp>
-            <Text style={{ color: p.faded, fontSize: 15 }}>net</Text>
+            <Text style={{ color: p.faded, fontSize: 15 }}>{t.net}</Text>
           </View>
           {tooHeavy ? (
             <Text style={{ color: p.cull, fontSize: 15, fontWeight: '600' }}>
-              {`More than ${formatWeight(MAX_GRAMS, unit)}. Check the decimal point.`}
+              {t.tooHeavy(formatWeight(MAX_GRAMS, unit))}
             </Text>
           ) : grossG !== null && grossG > 0 && netG === 0 ? (
             <Text style={{ color: p.cull, fontSize: 15, fontWeight: '600' }}>
-              The containers weigh as much as that. Check the count.
+              {t.containersTooHeavy}
             </Text>
           ) : null}
         </View>
-        <Keypad onKey={(key) => setText((t) => pressKey(t, key))} keyHeight={short ? 48 : 54} />
+        <Keypad onKey={(key) => setText((was) => pressKey(was, key))} keyHeight={short ? 48 : 54} />
         <MainAction
-          label={editing ? 'Save' : 'Save crate'}
+          label={editing ? t.save : t.saveCrate}
           icon="check"
           onPress={save}
           disabled={!valid}

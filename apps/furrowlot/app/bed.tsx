@@ -14,6 +14,7 @@ import { sides, usePaint } from '../src/ui/theme.ts';
 import { Stamp, Text, Title } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
 import { dayWords } from '../src/words.ts';
+import { t } from '../src/i18n/index.ts';
 
 /** Crates are shown a page at a time; every one can be reached. */
 const PAGE = 30;
@@ -30,10 +31,7 @@ export default function BedScreen() {
   const season = Number(asked) || seasonOf(today);
   const bed = farm.beds.find((b) => b.id === id);
   const strip = fieldStrips(farm, season).find((s) => s.bedId === id);
-  if (!bed)
-    return (
-      <Empty icon="area" title="This bed is gone" hint="It was deleted from the farm setup." />
-    );
+  if (!bed) return <Empty icon="area" title={t.bedGoneTitle} hint={t.bedGoneHint} />;
 
   const grams = strip?.grams ?? 0;
   // The bed as long as it was in the season shown.
@@ -60,7 +58,7 @@ export default function BedScreen() {
           headerRight: () => (
             <IconButton
               icon="edit"
-              label="Edit bed"
+              label={t.editBed}
               onPress={() => go({ pathname: '/entry', params: { kind: 'bed', id } })}
             />
           ),
@@ -73,24 +71,20 @@ export default function BedScreen() {
           <Stamp size={30} color={p.ink}>
             {formatPerLength(grams, lengthCm, weight, length)}
           </Stamp>
-          <Text
-            style={{ color: p.faded, fontSize: 16 }}
-          >{`${formatWeight(grams, weight)} from ${formatLength(lengthCm, length)}`}</Text>
+          <Text style={{ color: p.faded, fontSize: 16 }}>
+            {t.fromLength(formatWeight(grams, weight), formatLength(lengthCm, length))}
+          </Text>
         </View>
       </View>
 
       {byCrop.length === 0 ? (
-        <Empty
-          icon="leaf"
-          title="Nothing picked here"
-          hint={`No crate from this bed in ${season}.`}
-        />
+        <Empty icon="leaf" title={t.nothingPickedTitle} hint={t.noCrateIn(season)} />
       ) : (
         <>
           <View style={{ gap: 10 }}>
-            <ColumnHead>By crop</ColumnHead>
+            <ColumnHead>{t.byCrop}</ColumnHead>
             {byCrop.map((c) => {
-              const name = farm.crops.find((x) => x.id === c.cropId)?.name ?? 'Unknown crop';
+              const name = farm.crops.find((x) => x.id === c.cropId)?.name ?? t.unknownCrop;
               return (
                 <View
                   key={c.cropId}
@@ -123,7 +117,7 @@ export default function BedScreen() {
           </View>
           <View style={{ gap: 6 }}>
             <ColumnHead>
-              {picks.length > shown ? `Crates, newest ${shown} of ${picks.length}` : 'Crates'}
+              {picks.length > shown ? t.cratesNewest(shown, picks.length) : t.crates}
             </ColumnHead>
             <Sheet>
               {picks.slice(0, shown).map((x, i, page) => {
@@ -133,7 +127,7 @@ export default function BedScreen() {
                   <Line
                     key={x.id}
                     icon="tag"
-                    title={crop?.name ?? 'Unknown crop'}
+                    title={crop?.name ?? t.unknownCrop}
                     note={`${dayWords(x.day, today)} · ${crop ? lotLabel(crop.code, x.day, today) : ''}`}
                     end={
                       <Stamp size={17} color={p.ink}>
@@ -141,7 +135,11 @@ export default function BedScreen() {
                       </Stamp>
                     }
                     onPress={() => go({ pathname: '/lot', params: { crop: x.cropId, day: x.day } })}
-                    spoken={`${crop?.name ?? 'Unknown crop'}, ${dayWords(x.day, today)}, ${net}, open lot`}
+                    spoken={t.openLotSpoken(
+                      crop?.name ?? t.unknownCrop,
+                      dayWords(x.day, today),
+                      net,
+                    )}
                     last={i === page.length - 1}
                   />
                 );
@@ -149,9 +147,9 @@ export default function BedScreen() {
             </Sheet>
             {picks.length > shown ? (
               <QuietAction
-                label="Show older"
+                label={t.showOlder}
                 icon="chevronDown"
-                spoken={`Show ${Math.min(PAGE, picks.length - shown)} older crates`}
+                spoken={t.showOlderSpoken(Math.min(PAGE, picks.length - shown))}
                 onPress={() => setShown((n) => n + PAGE)}
               />
             ) : null}

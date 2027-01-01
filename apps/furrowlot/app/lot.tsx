@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { dayOf } from '../src/domain/dates.ts';
+import { addDays, dayOf } from '../src/domain/dates.ts';
 import { lotLabel, lotOf, pickNet } from '../src/domain/lots.ts';
 import { formatLength, formatWeight } from '../src/domain/weight.ts';
 import { go } from '../src/nav.ts';
@@ -10,7 +10,8 @@ import { ColumnHead, Empty, Hint, Line, MainAction, Mark, Sheet } from '../src/u
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Stamp, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
-import { KINDS, clockWords, dayInSentence, dayWords, plural } from '../src/words.ts';
+import { KINDS, clockWords, dayWords } from '../src/words.ts';
+import { t } from '../src/i18n/index.ts';
 
 /** One lot: where it came from, what was weighed, where each part went and what is left. */
 export default function LotScreen() {
@@ -24,13 +25,7 @@ export default function LotScreen() {
   const crop = farm.crops.find((c) => c.id === cropId);
 
   if (!lot || !crop) {
-    return (
-      <Empty
-        icon="tag"
-        title="This lot is empty"
-        hint="Its crates were deleted or moved to another lot."
-      />
-    );
+    return <Empty icon="tag" title={t.emptyLotTitle} hint={t.emptyLotHint} />;
   }
   const code = lotLabel(crop.code, lot.day, today);
   const sentShare = lot.netG > 0 ? lot.sentG / lot.netG : 0;
@@ -42,6 +37,12 @@ export default function LotScreen() {
   );
   const picks = [...lot.picks].sort((a, b) => a.at - b.at);
   const sent = [...lot.dispatches].sort((a, b) => a.at - b.at);
+  const harvested =
+    lot.day === today
+      ? t.harvestedToday(crop.name)
+      : lot.day === addDays(today, -1)
+        ? t.harvestedYesterday(crop.name)
+        : t.harvestedOn(crop.name, dayWords(lot.day, today));
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
@@ -56,8 +57,8 @@ export default function LotScreen() {
             })
           }
           accessibilityRole="button"
-          accessibilityLabel={`Lot ${code.split('').join(' ')}`}
-          accessibilityHint="Shows the code large"
+          accessibilityLabel={t.lotSpoken(code.split('').join(' '))}
+          accessibilityHint={t.showsCodeLarge}
           style={({ pressed }) => ({ gap: 6, opacity: pressed ? 0.7 : 1 })}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -66,14 +67,16 @@ export default function LotScreen() {
             </Stamp>
             <Glyph name="zoomIn" size={22} color={p.faded} />
           </View>
-          <Text
-            style={{ color: p.faded, fontSize: 17 }}
-          >{`${crop.name} · harvested ${dayInSentence(lot.day, today)}`}</Text>
+          <Text style={{ color: p.faded, fontSize: 17 }}>{harvested}</Text>
         </Pressable>
 
         <View
           accessible
-          accessibilityLabel={`${formatWeight(lot.netG, unit)} weighed, ${formatWeight(lot.sentG, unit)} sent, ${formatWeight(lot.leftG, unit)} left`}
+          accessibilityLabel={t.lotTotalsSpoken(
+            formatWeight(lot.netG, unit),
+            formatWeight(lot.sentG, unit),
+            formatWeight(lot.leftG, unit),
+          )}
           style={{ gap: 8 }}
         >
           <View
@@ -94,17 +97,19 @@ export default function LotScreen() {
               {formatWeight(lot.netG, unit)}
             </Stamp>
             {lot.leftG > 0 ? (
-              <Mark tone="tag" icon="clock">{`${formatWeight(lot.leftG, unit)} left`}</Mark>
+              <Mark tone="tag" icon="clock">
+                {t.leftWeight(formatWeight(lot.leftG, unit))}
+              </Mark>
             ) : (
               <Mark tone="leaf" icon="done">
-                All sent
+                {t.allSent}
               </Mark>
             )}
           </View>
         </View>
 
         <View style={{ gap: 8 }}>
-          <ColumnHead>{lot.bedIds.length === 1 ? 'From this bed' : 'From these beds'}</ColumnHead>
+          <ColumnHead>{t.fromBeds(lot.bedIds.length)}</ColumnHead>
           {lot.bedIds.map((id) => {
             const bed = farm.beds.find((b) => b.id === id);
             const grams = lot.picks.reduce(
@@ -115,12 +120,12 @@ export default function LotScreen() {
               <View
                 key={id}
                 accessible
-                accessibilityLabel={`${bed?.name ?? 'Unknown bed'}, ${formatWeight(grams, unit)}`}
+                accessibilityLabel={`${bed?.name ?? t.unknownBed}, ${formatWeight(grams, unit)}`}
                 style={{ gap: 4 }}
               >
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
                   <Text style={{ color: p.ink, fontSize: 17, fontWeight: '600', flexShrink: 1 }}>
-                    {bed?.name ?? 'Unknown bed'}
+                    {bed?.name ?? t.unknownBed}
                   </Text>
                   <Stamp size={16} color={p.ink}>
                     {formatWeight(grams, unit)}
@@ -137,7 +142,7 @@ export default function LotScreen() {
                 />
                 {bed ? (
                   <Text style={{ color: p.faded, fontSize: 13 }}>
-                    {`${formatLength(bed.lengthCm, settings.length)} bed`}
+                    {t.bedLength(formatLength(bed.lengthCm, settings.length))}
                   </Text>
                 ) : null}
               </View>
@@ -146,24 +151,24 @@ export default function LotScreen() {
         </View>
 
         <View style={{ gap: 6 }}>
-          <ColumnHead>{plural(picks.length, 'crate entry', 'crate entries')}</ColumnHead>
+          <ColumnHead>{t.crateEntries(picks.length)}</ColumnHead>
           <Sheet>
             {picks.map((x, i) => {
-              const bed = farm.beds.find((b) => b.id === x.bedId)?.name ?? 'Unknown bed';
+              const bed = farm.beds.find((b) => b.id === x.bedId)?.name ?? t.unknownBed;
               const net = formatWeight(pickNet(x), unit);
               return (
                 <Line
                   key={x.id}
                   icon="scale"
                   title={bed}
-                  note={`${clockWords(x.at)} · ${x.containerId === null ? 'loose' : plural(x.count, 'container')}`}
+                  note={`${clockWords(x.at)} · ${x.containerId === null ? t.looseLower : t.containers(x.count)}`}
                   end={
                     <Stamp size={17} color={p.ink}>
                       {net}
                     </Stamp>
                   }
                   onPress={() => go({ pathname: '/weigh', params: { id: x.id } })}
-                  spoken={`${bed}, ${net}, correct this crate`}
+                  spoken={t.correctCrateSpoken(bed, net)}
                   last={i === picks.length - 1}
                 />
               );
@@ -172,9 +177,9 @@ export default function LotScreen() {
         </View>
 
         <View style={{ gap: 6 }}>
-          <ColumnHead>Went to</ColumnHead>
+          <ColumnHead>{t.wentTo}</ColumnHead>
           {sent.length === 0 ? (
-            <Hint icon="truck">Nowhere yet. Send says where it went.</Hint>
+            <Hint icon="truck">{t.nowhereYet}</Hint>
           ) : (
             <Sheet>
               {sent.map((d, i) => {
@@ -185,7 +190,7 @@ export default function LotScreen() {
                   <Line
                     key={d.id}
                     icon={kind?.icon ?? 'truck'}
-                    title={outlet?.name ?? 'Unknown'}
+                    title={outlet?.name ?? t.unknown}
                     note={`${kind?.label ?? ''} · ${dayWords(dayOf(d.at), today)}`}
                     end={
                       <Stamp size={17} color={p.ink}>
@@ -198,7 +203,7 @@ export default function LotScreen() {
                         params: { crop: lot.cropId, day: lot.day, id: d.id },
                       })
                     }
-                    spoken={`${outlet?.name ?? 'Unknown'}, ${grams}, correct this entry`}
+                    spoken={t.correctEntrySpoken(outlet?.name ?? t.unknown, grams)}
                     last={i === sent.length - 1}
                   />
                 );
@@ -218,9 +223,9 @@ export default function LotScreen() {
         }}
       >
         <MainAction
-          label="Send"
+          label={t.send}
           icon="truck"
-          spoken={`Send part of lot ${code}`}
+          spoken={t.sendPartSpoken(code)}
           onPress={() => go({ pathname: '/send', params: { crop: lot.cropId, day: lot.day } })}
           disabled={lot.leftG <= 0}
         />

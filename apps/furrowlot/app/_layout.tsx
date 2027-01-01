@@ -11,6 +11,7 @@ import { clearDelivered, refreshNudge } from '../src/services/nudges.ts';
 import { load } from '../src/store.ts';
 import { setBackdrop } from '../src/ui/backdrop.ts';
 import { ledgerTitle, usePaint } from '../src/ui/theme.ts';
+import { t } from '../src/i18n/index.ts';
 
 /** Coarse feature events (docs/TELEMETRY.md): constant names, never content. */
 const APP_EVENTS = ['feature_used'] as const;
@@ -71,17 +72,17 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Furrowlot' }} />
-        <Stack.Screen name="weigh" options={{ title: 'Weigh' }} />
-        <Stack.Screen name="lot" options={{ title: 'Lot' }} />
-        <Stack.Screen name="lots" options={{ title: 'All lots' }} />
-        <Stack.Screen name="send" options={{ title: 'Send' }} />
-        <Stack.Screen name="bed" options={{ title: 'Bed' }} />
-        <Stack.Screen name="setup" options={{ title: 'Farm setup' }} />
+        <Stack.Screen name="weigh" options={{ title: t.titleWeigh }} />
+        <Stack.Screen name="lot" options={{ title: t.titleLot }} />
+        <Stack.Screen name="lots" options={{ title: t.titleAllLots }} />
+        <Stack.Screen name="send" options={{ title: t.send }} />
+        <Stack.Screen name="bed" options={{ title: t.titleBed }} />
+        <Stack.Screen name="setup" options={{ title: t.titleFarmSetup }} />
         <Stack.Screen name="entry" options={{ title: '' }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="settings" options={{ title: t.titleSettings }} />
         <Stack.Screen
           name="tag"
-          options={{ title: 'Crate tag', presentation: 'fullScreenModal' }}
+          options={{ title: t.titleCrateTag, presentation: 'fullScreenModal' }}
         />
       </Stack>
       <StatusBar style="auto" />

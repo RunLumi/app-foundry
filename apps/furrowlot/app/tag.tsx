@@ -5,6 +5,7 @@ import { tagFontSize } from '../src/domain/tagSize.ts';
 import { MainAction } from '../src/ui/kit.tsx';
 import { CORNER, sides, usePaint } from '../src/ui/theme.ts';
 import { Stamp, Text } from '../src/ui/type.tsx';
+import { t } from '../src/i18n/index.ts';
 
 /** The lot code as it is written on a crate, large enough to read across a table. */
 export default function TagScreen() {
@@ -65,7 +66,7 @@ export default function TagScreen() {
             numberOfLines={1}
             adjustsFontSizeToFit
             style={{ writingDirection: 'ltr' }}
-            accessibilityLabel={`Lot ${code.split('').join(' ')}`}
+            accessibilityLabel={t.lotSpoken(code.split('').join(' '))}
           >
             {code}
           </Stamp>
@@ -76,7 +77,7 @@ export default function TagScreen() {
         </View>
       ) : null}
       <View style={{ paddingTop: 32, paddingBottom: inset.bottom + 10 }}>
-        <MainAction label="Done" icon="done" onPress={() => router.back()} />
+        <MainAction label={t.done} icon="done" onPress={() => router.back()} />
       </View>
     </View>
   );

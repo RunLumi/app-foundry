@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Icon, type IconName } from '@foundry/icons';
 import { usePaint } from '../../src/ui/theme.ts';
+import { t } from '../../src/i18n/index.ts';
 
 /** Three standing views of the same log: the table today, the field from above, the season so far. */
 export default function TabsLayout() {
@@ -27,9 +28,9 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: p.paper },
       }}
     >
-      <Tabs.Screen name="index" options={tab('Today', 'scale')} />
-      <Tabs.Screen name="field" options={tab('Field', 'area')} />
-      <Tabs.Screen name="season" options={tab('Season', 'chart')} />
+      <Tabs.Screen name="index" options={tab(t.today, 'scale')} />
+      <Tabs.Screen name="field" options={tab(t.field, 'area')} />
+      <Tabs.Screen name="season" options={tab(t.season, 'chart')} />
     </Tabs>
   );
 }
