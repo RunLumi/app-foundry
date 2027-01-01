@@ -254,12 +254,17 @@ export function TagRow<T extends string | number>({
 /** A whole number moved one step at a time. */
 export function Stepper({
   name,
+  fewer,
+  more,
   value,
   min,
   max,
   onChange,
 }: {
   name: string;
+  /** Spoken on the two step buttons. */
+  fewer: string;
+  more: string;
   value: number;
   min: number;
   max: number;
@@ -290,12 +295,7 @@ export function Stepper({
         backgroundColor: p.sheet,
       }}
     >
-      <IconButton
-        icon="decrement"
-        label={`Fewer ${name}`}
-        onPress={() => step(-1)}
-        disabled={value <= min}
-      />
+      <IconButton icon="decrement" label={fewer} onPress={() => step(-1)} disabled={value <= min} />
       <Text
         style={{
           minWidth: 34,
@@ -308,12 +308,7 @@ export function Stepper({
       >
         {value}
       </Text>
-      <IconButton
-        icon="increment"
-        label={`More ${name}`}
-        onPress={() => step(1)}
-        disabled={value >= max}
-      />
+      <IconButton icon="increment" label={more} onPress={() => step(1)} disabled={value >= max} />
     </View>
   );
 }

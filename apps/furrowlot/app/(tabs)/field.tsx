@@ -12,6 +12,7 @@ import { Empty, IconButton, QuietAction, TagRow } from '../../src/ui/kit.tsx';
 import { sides, usePaint } from '../../src/ui/theme.ts';
 import { Glyph, Stamp, Text, Title } from '../../src/ui/type.tsx';
 import { useToday } from '../../src/useToday.ts';
+import { t } from '../../src/i18n/index.ts';
 
 /** The field from above: every bed a strip, as long as it is on the ground, as green as it has yielded. */
 export default function FieldScreen() {
@@ -38,33 +39,27 @@ export default function FieldScreen() {
     >
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ flex: 1 }}>
-          <Title color={p.ink}>Field</Title>
-          <Text
-            style={{ color: p.faded, fontSize: 15 }}
-          >{`Green is ${weight} per ${length}, against your best bed.`}</Text>
+          <Title color={p.ink}>{t.field}</Title>
+          <Text style={{ color: p.faded, fontSize: 15 }}>{t.fieldCaption(weight, length)}</Text>
         </View>
         <IconButton
           icon="add"
-          label="Add bed"
+          label={t.addBed}
           onPress={() => go({ pathname: '/entry', params: { kind: 'bed' } })}
         />
       </View>
       {seasons.length > 1 ? (
         <TagRow
-          name="Season"
+          name={t.season}
           value={season}
           onChange={setChosen}
           choices={seasons.map((s) => ({ value: s, label: String(s) }))}
         />
       ) : null}
       {strips.length === 0 ? (
-        <Empty
-          icon="area"
-          title="No beds drawn yet"
-          hint="Add a bed with its length. It appears here to scale."
-        >
+        <Empty icon="area" title={t.noBedsDrawnTitle} hint={t.noBedsDrawnHint}>
           <QuietAction
-            label="Add bed"
+            label={t.addBed}
             icon="add"
             onPress={() => go({ pathname: '/entry', params: { kind: 'bed' } })}
           />
@@ -85,7 +80,16 @@ export default function FieldScreen() {
                   go({ pathname: '/bed', params: { id: s.bedId, season: String(season) } })
                 }
                 accessibilityRole="button"
-                accessibilityLabel={`${bed.name}, ${formatLength(s.lengthCm, length)}, ${s.grams > 0 ? `${formatWeight(s.grams, weight)} this season, ${per}` : 'nothing picked this season'}`}
+                accessibilityLabel={
+                  s.grams > 0
+                    ? t.bedRowPickedSpoken(
+                        bed.name,
+                        formatLength(s.lengthCm, length),
+                        formatWeight(s.grams, weight),
+                        per,
+                      )
+                    : t.bedRowEmptySpoken(bed.name, formatLength(s.lengthCm, length))
+                }
                 style={({ pressed }) => ({
                   gap: 5,
                   paddingVertical: 10,
@@ -110,7 +114,7 @@ export default function FieldScreen() {
                       {per}
                     </Stamp>
                   ) : (
-                    <Text style={{ color: p.faded, fontSize: 14 }}>not picked</Text>
+                    <Text style={{ color: p.faded, fontSize: 14 }}>{t.notPicked}</Text>
                   )}
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -120,10 +124,11 @@ export default function FieldScreen() {
                   <Glyph name="chevronRight" size={14} color={p.faded} />
                 </View>
                 {s.grams > 0 ? (
-                  <Text
-                    numberOfLines={1}
-                    style={{ color: p.faded, fontSize: 14 }}
-                  >{`${formatWeight(s.grams, weight)}${top ? ` · mostly ${top}` : ''}`}</Text>
+                  <Text numberOfLines={1} style={{ color: p.faded, fontSize: 14 }}>
+                    {top
+                      ? t.mostly(formatWeight(s.grams, weight), top)
+                      : formatWeight(s.grams, weight)}
+                  </Text>
                 ) : null}
               </Pressable>
             );

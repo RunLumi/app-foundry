@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useTrack } from '@foundry/telemetry';
+import { copyAge, copyAgeWords } from '../domain/copyAge.ts';
 import { pickBackup, shareBackup, shareDispatches, sharePicks } from '../services/files.ts';
 import { clearDelivered, refreshNudge } from '../services/nudges.ts';
-import { setFarm, useFarm } from '../store.ts';
-import { plural } from '../words.ts';
+import { getSnapshot, setFarm, setSettings, useFarm } from '../store.ts';
 import { ColumnHead, Line, Sheet } from './kit.tsx';
 import { notSaved } from './notSaved.ts';
 import { usePaint } from './theme.ts';
-import { Text } from './type.tsx';
+import { Glyph, Text } from './type.tsx';
+import { t } from '../i18n/index.ts';
 
 /**
  * The season's paperwork: the two sheets a buyer, an inspector or a spreadsheet may ask for, and the whole log as
@@ -27,13 +28,16 @@ export function Records() {
       farm.picks.length ===
     0;
 
+  const age = copyAge(settings.lastCopyAt, Date.now());
+  const copyWords = copyAgeWords(age, t);
+
   const run = async (work: () => Promise<void>): Promise<void> => {
     if (busy) return;
     setBusy(true);
     try {
       await work();
     } catch (e) {
-      Alert.alert('That did not work', e instanceof Error ? e.message : 'Try again.');
+      Alert.alert(t.didNotWork, e instanceof Error ? e.message : t.tryAgain);
     } finally {
       setBusy(false);
     }
@@ -43,6 +47,13 @@ export function Records() {
     run(async () => {
       await work();
       track('feature_used', { feature: 'csv_sheet_made' });
+    });
+  // Stamped once the file was written and the share sheet opened; a failed write throws before this. The share
+  // sheet does not report a cancel, so the words say a copy was made, not where it went.
+  const keep = (): Promise<void> =>
+    run(async () => {
+      await shareBackup(farm);
+      setSettings({ ...getSnapshot().settings, lastCopyAt: Date.now() });
     });
   const load = (): Promise<void> =>
     run(async () => {
@@ -55,64 +66,73 @@ export function Records() {
         }
         clearDelivered();
         refreshNudge();
-        Alert.alert(
-          'Loaded',
-          `${plural(file.picks.length, 'crate entry', 'crate entries')} on ${plural(file.beds.length, 'bed')}.`,
-        );
+        Alert.alert(t.loadedTitle, t.loadedBody(file.picks.length, file.beds.length));
       };
       if (empty) {
         apply();
         return;
       }
-      Alert.alert(
-        'Replace this log?',
-        `The copy has ${plural(file.picks.length, 'crate entry', 'crate entries')}. The ${plural(farm.picks.length, 'crate entry', 'crate entries')} on this phone will be removed.`,
-        [
-          { text: 'Cancel', style: 'cancel' },
-          { text: 'Replace', style: 'destructive', onPress: apply },
-        ],
-      );
+      Alert.alert(t.replaceTitle, t.replaceBody(file.picks.length, farm.picks.length), [
+        { text: t.cancel, style: 'cancel' },
+        { text: t.replace, style: 'destructive', onPress: apply },
+      ]);
     });
 
   return (
     <View style={{ gap: 6 }}>
-      <ColumnHead>Records</ColumnHead>
+      <ColumnHead>{t.records}</ColumnHead>
       <Sheet>
         <Line
           icon="exportTable"
-          title="Harvest sheet"
-          note={`${plural(farm.picks.length, 'crate')} · CSV, every season`}
+          title={t.harvestSheet}
+          note={t.harvestSheetNote(farm.picks.length)}
           onPress={() => void sheet(() => sharePicks(farm, settings.weight))}
           disabled={busy || farm.picks.length === 0}
-          spoken={`Harvest sheet, ${plural(farm.picks.length, 'crate')}, share as CSV`}
+          spoken={t.harvestSheetSpoken(farm.picks.length)}
         />
         <Line
           icon="exportTable"
-          title="Sent sheet"
-          note={`${plural(farm.dispatches.length, 'entry', 'entries')} · CSV, every season`}
+          title={t.sentSheet}
+          note={t.sentSheetNote(farm.dispatches.length)}
           onPress={() => void sheet(() => shareDispatches(farm, settings.weight))}
           disabled={busy || farm.dispatches.length === 0}
-          spoken={`Sent sheet, ${plural(farm.dispatches.length, 'entry', 'entries')}, share as CSV`}
+          spoken={t.sentSheetSpoken(farm.dispatches.length)}
         />
         <Line
           icon="archive"
-          title="Keep a copy"
-          note="The whole log as one file"
-          onPress={() => void run(() => shareBackup(farm))}
+          title={t.keepCopy}
+          note={t.keepCopyNote}
+          onPress={() => void keep()}
           disabled={busy || empty}
-          spoken="Keep a copy of the whole log as one file"
+          spoken={t.keepCopySpoken}
         />
         <Line
           icon="restore"
-          title="Load a copy"
-          note="Replaces the log on this phone"
+          title={t.loadCopy}
+          note={t.loadCopyNote}
           onPress={() => void load()}
           disabled={busy || blocked}
-          spoken="Load a copy. Replaces the log on this phone"
+          spoken={t.loadCopySpoken}
           last
         />
       </Sheet>
-      <Text style={{ color: p.faded, fontSize: 14 }}>A file goes only where you send it.</Text>
+      {empty ? null : (
+        <View
+          accessible
+          accessibilityLabel={copyWords}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+        >
+          <Glyph
+            name={age.state === 'fresh' ? 'clock' : 'warning'}
+            size={17}
+            color={age.state === 'fresh' ? p.faded : p.tag}
+          />
+          <Text style={{ flex: 1, color: age.state === 'fresh' ? p.faded : p.tag, fontSize: 14 }}>
+            {copyWords}
+          </Text>
+        </View>
+      )}
+      <Text style={{ color: p.faded, fontSize: 14 }}>{t.fileGoes}</Text>
     </View>
   );
 }

@@ -5,6 +5,7 @@ import { MAX_BACKUP_BYTES, backupText, parseBackup } from '../domain/backup.ts';
 import { dispatchesCSV, picksCSV } from '../domain/csv.ts';
 import { dayOf } from '../domain/dates.ts';
 import type { Farm, WeightUnit } from '../domain/types.ts';
+import { t } from '../i18n/index.ts';
 
 const EXPORT = 'furrowlot-';
 const stamp = (): string => dayOf(Date.now());
@@ -22,8 +23,7 @@ async function shareFile(
   content: string,
   UTI: string,
 ): Promise<void> {
-  if (!(await Sharing.isAvailableAsync()))
-    throw new Error('File sharing is not available on this device.');
+  if (!(await Sharing.isAvailableAsync())) throw new Error(t.sharingUnavailable);
   clearExports();
   const file = new File(Paths.cache, `${EXPORT}${name}`);
   file.create({ overwrite: true });
@@ -47,8 +47,7 @@ export const shareBackup = (farm: Farm): Promise<void> =>
 /** iOS hands over a copy of the picked file, removed once read. On Android it is the owner's own file and is left alone. */
 async function readPicked(file: File): Promise<string> {
   try {
-    if ((file.size ?? 0) > MAX_BACKUP_BYTES)
-      throw new RangeError('That file is too large to be a Furrowlot backup.');
+    if ((file.size ?? 0) > MAX_BACKUP_BYTES) throw new RangeError(t.backupTooLarge);
     return await file.text();
   } finally {
     try {
@@ -65,5 +64,5 @@ export async function pickBackup(): Promise<Farm | null> {
   if (picked.canceled) return null;
   // What is being replaced must not live on as an exported copy.
   clearExports();
-  return parseBackup(await readPicked(picked.result));
+  return parseBackup(await readPicked(picked.result), t);
 }

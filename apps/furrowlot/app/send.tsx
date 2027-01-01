@@ -21,6 +21,7 @@ import { CORNER, sides, usePaint } from '../src/ui/theme.ts';
 import { Stamp, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
 import { KINDS } from '../src/words.ts';
+import { t } from '../src/i18n/index.ts';
 
 /** Part of a lot goes somewhere: a market, a box scheme, a kitchen, a neighbour or the compost heap. */
 export default function SendScreen() {
@@ -66,14 +67,7 @@ export default function SendScreen() {
     if (outletId === null && outlets[0]) setOutletId(outlets[0].id);
   }, [outletId, outlets]);
 
-  if (!lot || !crop)
-    return (
-      <Empty
-        icon="tag"
-        title="This lot is empty"
-        hint="Its crates were deleted or moved to another lot."
-      />
-    );
+  if (!lot || !crop) return <Empty icon="tag" title={t.emptyLotTitle} hint={t.emptyLotHint} />;
 
   const code = lotLabel(crop.code, lot.day, today);
   const outlet = outlets.find((o) => o.id === outletId);
@@ -102,7 +96,7 @@ export default function SendScreen() {
       // What kind of destination it is now; an entry that stays with its destination keeps what it had.
       kind: editing && editing.outletId === outlet.id ? (editing.kind ?? outlet.kind) : outlet.kind,
     };
-    if (!act((f) => (editing ? saveDispatch(f, entry) : addDispatch(f, entry)))) return;
+    if (!act((f) => (editing ? saveDispatch(f, entry, t) : addDispatch(f, entry, t)))) return;
     saved();
     const after = lotOf(getSnapshot().farm, lot.cropId, lot.day);
     if (after && after.leftG === 0 && lot.leftG > 0) {
@@ -115,20 +109,16 @@ export default function SendScreen() {
   };
   const remove = (): void => {
     if (!editing) return;
-    Alert.alert(
-      'Delete this entry?',
-      `${formatWeight(editing.grams, unit)} goes back to lot ${code}.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            if (act((f) => removeDispatch(f, editing.id))) back();
-          },
+    Alert.alert(t.deleteEntryTitle, t.goesBack(formatWeight(editing.grams, unit), code), [
+      { text: t.cancel, style: 'cancel' },
+      {
+        text: t.delete,
+        style: 'destructive',
+        onPress: () => {
+          if (act((f) => removeDispatch(f, editing.id))) back();
         },
-      ],
-    );
+      },
+    ]);
   };
   const short = height < 700;
 
@@ -136,10 +126,10 @@ export default function SendScreen() {
     <View style={{ flex: 1, backgroundColor: p.paper }}>
       <Stack.Screen
         options={{
-          title: editing ? 'Correct entry' : `Send ${code}`,
+          title: editing ? t.correctEntry : t.sendTitle(code),
           headerRight: editing
             ? () => (
-                <IconButton icon="delete" label="Delete entry" color={p.cull} onPress={remove} />
+                <IconButton icon="delete" label={t.deleteEntry} color={p.cull} onPress={remove} />
               )
             : undefined,
         }}
@@ -150,22 +140,18 @@ export default function SendScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={{ gap: 6 }}>
-          <ColumnHead>Goes to</ColumnHead>
+          <ColumnHead>{t.goesTo}</ColumnHead>
           {outlets.length === 0 ? (
-            <Empty
-              icon="truck"
-              title="No destinations yet"
-              hint="A market, a box scheme, a kitchen, or the compost heap."
-            >
+            <Empty icon="truck" title={t.noDestinationsTitle} hint={t.noDestinationsHint}>
               <QuietAction
-                label="Add destination"
+                label={t.addDestination}
                 icon="add"
                 onPress={() => go({ pathname: '/entry', params: { kind: 'outlet' } })}
               />
             </Empty>
           ) : (
             <TagRow
-              name="Destination"
+              name={t.destination}
               value={outletId}
               onChange={setOutletId}
               choices={outlets.map((o) => ({
@@ -177,7 +163,7 @@ export default function SendScreen() {
               trailing={
                 <IconButton
                   icon="add"
-                  label="Add destination"
+                  label={t.addDestination}
                   onPress={() => go({ pathname: '/entry', params: { kind: 'outlet' } })}
                 />
               }
@@ -199,7 +185,11 @@ export default function SendScreen() {
         <View
           accessible
           accessibilityLiveRegion="polite"
-          accessibilityLabel={`Sending ${text === '' ? 'nothing yet' : `${text} ${unit}`} of ${formatWeight(roomG, unit)} left`}
+          accessibilityLabel={
+            text === ''
+              ? t.sendingNothingSpoken(formatWeight(roomG, unit))
+              : t.sendingSpoken(`${text} ${unit}`, formatWeight(roomG, unit))
+          }
           style={{
             backgroundColor: p.sheet,
             borderWidth: 1,
@@ -210,7 +200,7 @@ export default function SendScreen() {
             gap: 2,
           }}
         >
-          <Text style={{ color: p.faded, fontSize: 14 }}>{`${crop.name} to send`}</Text>
+          <Text style={{ color: p.faded, fontSize: 14 }}>{t.toSend(crop.name)}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
             <Stamp
               size={short ? 36 : 46}
@@ -233,22 +223,22 @@ export default function SendScreen() {
             }}
           >
             {over
-              ? `Only ${formatWeight(roomG, unit)} is left in this lot.`
+              ? t.onlyLeft(formatWeight(roomG, unit))
               : unread
-                ? 'More than any lot holds. Check the decimal point.'
-                : `of ${formatWeight(roomG, unit)} left`}
+                ? t.moreThanAnyLot
+                : t.ofLeft(formatWeight(roomG, unit))}
           </Text>
         </View>
         <QuietAction
-          label="All of it"
+          label={t.allOfIt}
           icon="done"
-          spoken={`All ${formatWeight(roomG, unit)}`}
+          spoken={t.allSpoken(formatWeight(roomG, unit))}
           onPress={() => setText(weightText(roomG, unit))}
           disabled={roomG <= 0}
         />
-        <Keypad onKey={(key) => setText((t) => pressKey(t, key))} keyHeight={short ? 48 : 54} />
+        <Keypad onKey={(key) => setText((was) => pressKey(was, key))} keyHeight={short ? 48 : 54} />
         <MainAction
-          label={editing ? 'Save' : 'Send'}
+          label={editing ? t.save : t.send}
           icon="truck"
           onPress={save}
           disabled={!valid}

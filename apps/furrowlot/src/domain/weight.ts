@@ -18,8 +18,6 @@ const NUMBER = /^(\d+([.,]\d*)?|[.,]\d+)$/;
  * It is refused instead of guessed. "0,125" can only be a decimal.
  */
 export const ambiguousNumber = (text: string): boolean => /^0*[1-9]\d*,\d{3}$/.test(text.trim());
-export const AMBIGUOUS =
-  'Is that a thousand or a decimal? Type it without the comma, or with a point.';
 function typed(text: string): number | null {
   const t = text.trim();
   if (!NUMBER.test(t) || ambiguousNumber(t)) return null;

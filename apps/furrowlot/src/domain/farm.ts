@@ -1,3 +1,5 @@
+import { en } from '../i18n/locales/en.ts';
+import type { ItemKind, Strings } from '../i18n/types.ts';
 import { isDay, seasonOf } from './dates.ts';
 import { lotKey, pickNet } from './lots.ts';
 import {
@@ -48,13 +50,13 @@ interface Named {
   readonly name: string;
   readonly retired: boolean;
 }
-function checkName<T extends Named>(list: readonly T[], item: T, what: string): void {
-  need(item.id !== '', `This ${what} has no id.`);
-  need(item.name.trim() !== '', `Give the ${what} a name.`);
-  need(item.name.length <= MAX_NAME, `Keep the name to ${MAX_NAME} characters.`);
+function checkName<T extends Named>(list: readonly T[], item: T, what: ItemKind, s: Strings): void {
+  need(item.id !== '', s.item[what].noId);
+  need(item.name.trim() !== '', s.item[what].needName);
+  need(item.name.length <= MAX_NAME, s.nameTooLong(MAX_NAME));
   need(
     !list.some((o) => o.id !== item.id && !o.retired && same(o.name, item.name)),
-    `There is already a ${what} called ${item.name.trim()}.`,
+    s.item[what].nameTaken(item.name.trim()),
   );
 }
 /** Adds the item, or replaces the one with its id, keeping its place in the list. */
@@ -62,11 +64,12 @@ function put<T extends Named>(
   list: readonly T[],
   item: T,
   max: number,
-  what: string,
+  what: ItemKind,
+  s: Strings,
 ): readonly T[] {
   const clean = { ...item, name: item.name.trim() };
   if (list.some((o) => o.id === item.id)) return list.map((o) => (o.id === item.id ? clean : o));
-  need(list.length < max, `That is the most ${what}s Furrowlot keeps (${max}).`);
+  need(list.length < max, s.item[what].tooMany(max));
   return [...list, clean];
 }
 /** Something in the records is kept and retired; anything else is removed. */
@@ -81,11 +84,11 @@ function drop<T extends Named>(list: readonly T[], id: string, used: boolean): r
  * length (it is a correction, or the bed as it now is), crates of earlier seasons keep the one they were
  * weighed against.
  */
-export function saveBed(farm: Farm, bed: Bed, today?: string): Farm {
-  checkName(farm.beds, bed, 'bed');
-  need(whole(bed.lengthCm, MIN_CM, MAX_CM), 'Give the bed a length.');
+export function saveBed(farm: Farm, bed: Bed, today?: string, s: Strings = en): Farm {
+  checkName(farm.beds, bed, 'bed', s);
+  need(whole(bed.lengthCm, MIN_CM, MAX_CM), s.needBedLength);
   const before = farm.beds.find((b) => b.id === bed.id);
-  const beds = put(farm.beds, bed, LIMITS.beds, 'bed');
+  const beds = put(farm.beds, bed, LIMITS.beds, 'bed', s);
   if (!before || before.lengthCm === bed.lengthCm) return { ...farm, beds };
   const season = today === undefined ? null : seasonOf(today);
   const picks = farm.picks.map((p) =>
@@ -95,36 +98,37 @@ export function saveBed(farm: Farm, bed: Bed, today?: string): Farm {
   );
   return { ...farm, beds, picks };
 }
-export function saveCrop(farm: Farm, crop: Crop): Farm {
-  checkName(farm.crops, crop, 'crop');
-  need(CODE.test(crop.code), 'The code is three letters or digits.');
+export function saveCrop(farm: Farm, crop: Crop, s: Strings = en): Farm {
+  checkName(farm.crops, crop, 'crop', s);
+  need(CODE.test(crop.code), s.codeShape);
   // Retired crops keep their code, so an old crate label never matches a new crop.
   const holder = farm.crops.find((c) => c.id !== crop.id && c.code === crop.code);
   need(
     holder === undefined,
     holder?.retired
-      ? `The code ${crop.code} belongs to the deleted crop ${holder.name}. Restore it in Farm setup, or choose another code.`
-      : `The code ${crop.code} is already used by ${holder?.name ?? 'another crop'}.`,
+      ? s.codeOfDeletedCrop(crop.code, holder.name)
+      : s.codeInUse(crop.code, holder?.name ?? s.anotherCrop),
   );
   const before = farm.crops.find((c) => c.id === crop.id);
   // The code is written on crates already in the cooler.
   need(
     !before || before.code === crop.code || !farm.picks.some((p) => p.cropId === crop.id),
-    `The code stays ${before?.code ?? ''} once crates carry it.`,
+    s.codeStays(before?.code ?? ''),
   );
-  return { ...farm, crops: put(farm.crops, crop, LIMITS.crops, 'crop') };
+  return { ...farm, crops: put(farm.crops, crop, LIMITS.crops, 'crop', s) };
 }
-export function saveContainer(farm: Farm, container: Container): Farm {
-  checkName(farm.containers, container, 'container');
-  need(whole(container.tareG, 0, MAX_TARE), 'Give the empty weight of the container.');
-  return { ...farm, containers: put(farm.containers, container, LIMITS.containers, 'container') };
+export function saveContainer(farm: Farm, container: Container, s: Strings = en): Farm {
+  checkName(farm.containers, container, 'container', s);
+  need(whole(container.tareG, 0, MAX_TARE), s.needContainerWeight);
+  const containers = put(farm.containers, container, LIMITS.containers, 'container', s);
+  return { ...farm, containers };
 }
 /** Like a bed's length: a changed kind applies to lots of the current season, earlier ones keep theirs. */
-export function saveOutlet(farm: Farm, outlet: Outlet, today?: string): Farm {
-  checkName(farm.outlets, outlet, 'destination');
-  need(OUTLET_KINDS.includes(outlet.kind), 'Choose what kind of destination it is.');
+export function saveOutlet(farm: Farm, outlet: Outlet, today?: string, s: Strings = en): Farm {
+  checkName(farm.outlets, outlet, 'outlet', s);
+  need(OUTLET_KINDS.includes(outlet.kind), s.needKind);
   const before = farm.outlets.find((o) => o.id === outlet.id);
-  const outlets = put(farm.outlets, outlet, LIMITS.outlets, 'destination');
+  const outlets = put(farm.outlets, outlet, LIMITS.outlets, 'outlet', s);
   if (!before || before.kind === outlet.kind) return { ...farm, outlets };
   const season = today === undefined ? null : seasonOf(today);
   const dispatches = farm.dispatches.map((d) =>
@@ -161,27 +165,32 @@ export const removeOutlet = (farm: Farm, id: string): Farm => ({
 });
 
 /** Brings a retired item back into use. Refused while something in use has taken its name. */
-function revive<T extends Named>(list: readonly T[], id: string, what: string): readonly T[] {
+function revive<T extends Named>(
+  list: readonly T[],
+  id: string,
+  what: ItemKind,
+  s: Strings,
+): readonly T[] {
   const item = list.find((o) => o.id === id);
-  need(item !== undefined, `That ${what} is no longer in the records.`);
-  checkName(list, { ...item, retired: false }, what);
+  need(item !== undefined, s.item[what].gone);
+  checkName(list, { ...item, retired: false }, what, s);
   return list.map((o) => (o.id === id ? { ...o, retired: false } : o));
 }
-export const restoreBed = (farm: Farm, id: string): Farm => ({
+export const restoreBed = (farm: Farm, id: string, s: Strings = en): Farm => ({
   ...farm,
-  beds: revive(farm.beds, id, 'bed'),
+  beds: revive(farm.beds, id, 'bed', s),
 });
-export const restoreCrop = (farm: Farm, id: string): Farm => ({
+export const restoreCrop = (farm: Farm, id: string, s: Strings = en): Farm => ({
   ...farm,
-  crops: revive(farm.crops, id, 'crop'),
+  crops: revive(farm.crops, id, 'crop', s),
 });
-export const restoreContainer = (farm: Farm, id: string): Farm => ({
+export const restoreContainer = (farm: Farm, id: string, s: Strings = en): Farm => ({
   ...farm,
-  containers: revive(farm.containers, id, 'container'),
+  containers: revive(farm.containers, id, 'container', s),
 });
-export const restoreOutlet = (farm: Farm, id: string): Farm => ({
+export const restoreOutlet = (farm: Farm, id: string, s: Strings = en): Farm => ({
   ...farm,
-  outlets: revive(farm.outlets, id, 'destination'),
+  outlets: revive(farm.outlets, id, 'outlet', s),
 });
 
 /** Letters and digits of a name, without accents, in capitals. */
@@ -210,9 +219,6 @@ export function suggestCode(name: string, taken: readonly string[]): string {
   return first;
 }
 
-const LESS_LEFT = 'This lot has less than that left.';
-const ALREADY_SENT =
-  'Part of this lot is already sent, and it would then hold less than that. Correct what was sent first.';
 /** Throws unless every lot still holds at least what was sent from it. */
 function checkLots(farm: Farm, keys: readonly string[], short: string): void {
   for (const key of new Set(keys)) {
@@ -228,83 +234,81 @@ function checkLots(farm: Farm, keys: readonly string[], short: string): void {
   }
 }
 
-function checkPick(farm: Farm, pick: Pick, before: Pick | null): void {
-  need(pick.id !== '', 'This crate has no id.');
-  need(isDay(pick.day), 'Choose the harvest day.');
+function checkPick(farm: Farm, pick: Pick, before: Pick | null, s: Strings): void {
+  need(pick.id !== '', s.crateNoId);
+  need(isDay(pick.day), s.needHarvestDay);
   const crop = farm.crops.find((c) => c.id === pick.cropId);
-  need(crop !== undefined && (!crop.retired || before?.cropId === crop.id), 'Choose a crop.');
+  need(crop !== undefined && (!crop.retired || before?.cropId === crop.id), s.needCrop);
   const bed = farm.beds.find((b) => b.id === pick.bedId);
-  need(bed !== undefined && (!bed.retired || before?.bedId === bed.id), 'Choose a bed.');
-  need(whole(pick.grossG, 1, MAX_GRAMS), 'Enter what the scale shows.');
-  need(whole(pick.count, 0, MAX_COUNT) && whole(pick.tareG, 0, MAX_TARE), 'Check the containers.');
+  need(bed !== undefined && (!bed.retired || before?.bedId === bed.id), s.needBed);
+  need(whole(pick.grossG, 1, MAX_GRAMS), s.needScale);
+  need(whole(pick.count, 0, MAX_COUNT) && whole(pick.tareG, 0, MAX_TARE), s.checkContainers);
   need(
     pick.containerId === null || farm.containers.some((c) => c.id === pick.containerId),
-    'Choose a container.',
+    s.needContainer,
   );
-  need(pick.containerId !== null || pick.tareG === 0, 'Check the containers.');
-  need(typeof pick.at === 'number' && Number.isFinite(pick.at) && pick.at >= 0, 'Check the time.');
-  need(pickNet(pick) > 0, 'The containers weigh as much as the scale shows. Check the count.');
-  need(pick.bedCm === undefined || whole(pick.bedCm, MIN_CM, MAX_CM), 'Check the bed length.');
+  need(pick.containerId !== null || pick.tareG === 0, s.checkContainers);
+  need(typeof pick.at === 'number' && Number.isFinite(pick.at) && pick.at >= 0, s.checkTime);
+  need(pickNet(pick) > 0, s.containersWeighAll);
+  need(pick.bedCm === undefined || whole(pick.bedCm, MIN_CM, MAX_CM), s.checkBedLength);
 }
 
-export function addPick(farm: Farm, pick: Pick): Farm {
-  need(!farm.picks.some((p) => p.id === pick.id), 'This crate is already saved.');
-  need(
-    farm.picks.length < LIMITS.picks,
-    'The log is full. Keep a copy (Season, Records) and start a new one.',
-  );
-  checkPick(farm, pick, null);
+export function addPick(farm: Farm, pick: Pick, s: Strings = en): Farm {
+  need(!farm.picks.some((p) => p.id === pick.id), s.crateAlreadySaved);
+  need(farm.picks.length < LIMITS.picks, s.logFull);
+  checkPick(farm, pick, null, s);
   return { ...farm, picks: [...farm.picks, pick] };
 }
 /** Corrects a crate. Refused if its old or new lot would hold less than was sent from it. */
-export function savePick(farm: Farm, pick: Pick): Farm {
+export function savePick(farm: Farm, pick: Pick, s: Strings = en): Farm {
   const before = farm.picks.find((p) => p.id === pick.id);
-  need(before !== undefined, 'That crate is no longer in the log.');
-  checkPick(farm, pick, before);
+  need(before !== undefined, s.crateGone);
+  checkPick(farm, pick, before, s);
   const next = { ...farm, picks: farm.picks.map((p) => (p.id === pick.id ? pick : p)) };
-  checkLots(next, [lotKey(before.cropId, before.day), lotKey(pick.cropId, pick.day)], ALREADY_SENT);
+  checkLots(
+    next,
+    [lotKey(before.cropId, before.day), lotKey(pick.cropId, pick.day)],
+    s.alreadySent,
+  );
   return next;
 }
-export function removePick(farm: Farm, id: string): Farm {
+export function removePick(farm: Farm, id: string, s: Strings = en): Farm {
   const before = farm.picks.find((p) => p.id === id);
   if (!before) return farm;
   const next = { ...farm, picks: farm.picks.filter((p) => p.id !== id) };
-  checkLots(next, [lotKey(before.cropId, before.day)], ALREADY_SENT);
+  checkLots(next, [lotKey(before.cropId, before.day)], s.alreadySent);
   return next;
 }
 
-function checkDispatch(farm: Farm, d: Dispatch, before: Dispatch | null): void {
-  need(d.id !== '', 'This entry has no id.');
+function checkDispatch(farm: Farm, d: Dispatch, before: Dispatch | null, s: Strings): void {
+  need(d.id !== '', s.entryNoId);
   need(
     farm.picks.some((p) => p.cropId === d.cropId && p.day === d.day),
-    'That lot is not in the log.',
+    s.lotMissing,
   );
   const outlet = farm.outlets.find((o) => o.id === d.outletId);
   need(
     outlet !== undefined && (!outlet.retired || before?.outletId === outlet.id),
-    'Choose where it went.',
+    s.needDestination,
   );
-  need(whole(d.grams, 1, MAX_LOT_GRAMS), 'Enter a weight.');
-  need(typeof d.at === 'number' && Number.isFinite(d.at) && d.at >= 0, 'Check the time.');
-  need(d.kind === undefined || OUTLET_KINDS.includes(d.kind), 'Choose where it went.');
+  need(whole(d.grams, 1, MAX_LOT_GRAMS), s.needWeight);
+  need(typeof d.at === 'number' && Number.isFinite(d.at) && d.at >= 0, s.checkTime);
+  need(d.kind === undefined || OUTLET_KINDS.includes(d.kind), s.needDestination);
 }
-export function addDispatch(farm: Farm, d: Dispatch): Farm {
-  need(!farm.dispatches.some((o) => o.id === d.id), 'This is already saved.');
-  need(
-    farm.dispatches.length < LIMITS.dispatches,
-    'The log is full. Keep a copy (Season, Records) and start a new one.',
-  );
-  checkDispatch(farm, d, null);
+export function addDispatch(farm: Farm, d: Dispatch, s: Strings = en): Farm {
+  need(!farm.dispatches.some((o) => o.id === d.id), s.alreadySaved);
+  need(farm.dispatches.length < LIMITS.dispatches, s.logFull);
+  checkDispatch(farm, d, null, s);
   const next = { ...farm, dispatches: [...farm.dispatches, d] };
-  checkLots(next, [lotKey(d.cropId, d.day)], LESS_LEFT);
+  checkLots(next, [lotKey(d.cropId, d.day)], s.lessLeft);
   return next;
 }
-export function saveDispatch(farm: Farm, d: Dispatch): Farm {
+export function saveDispatch(farm: Farm, d: Dispatch, s: Strings = en): Farm {
   const before = farm.dispatches.find((o) => o.id === d.id);
-  need(before !== undefined, 'That entry is no longer in the log.');
-  checkDispatch(farm, d, before);
+  need(before !== undefined, s.entryGone);
+  checkDispatch(farm, d, before, s);
   const next = { ...farm, dispatches: farm.dispatches.map((o) => (o.id === d.id ? d : o)) };
-  checkLots(next, [lotKey(d.cropId, d.day)], LESS_LEFT);
+  checkLots(next, [lotKey(d.cropId, d.day)], s.lessLeft);
   return next;
 }
 export const removeDispatch = (farm: Farm, id: string): Farm => ({

@@ -12,6 +12,8 @@
 
 **Hierarchy / flow:** Three standing views in a tab bar, because a grower moves between them all day: 1. Today: the day's net weight, today's lots, lots still to send, Weigh crate. 2. Field: every bed to scale. 3. Season: totals by crop and by where it went. From these: Weigh (the scale reading, its keys and the net fixed above Save; crop, bed, container and day above them, folded to one line after the first crate), Lot (code, beds, crates, where it went, what is left), All lots (found by code, crop, bed, date or destination), Send, Bed, Farm setup, Settings. Season ends with Records: the harvest sheet, the sent sheet, and a copy of the whole log.
 
+**Crate tag (2027-01-01):** tapping the lot code on the saved bar or a lot opens the code full screen on a punched tag, as large as the width allows (40–120pt), with crop and weight under it, for copying onto a crate in glare.
+
 **Primary interaction:** Weigh stays open after Save and keeps the crop, bed and container, so a row of crates is one number and one tap each. The lot code to write on the crate appears with an undo.
 
 **Unconventional choice:** The scale reading is typed, not the net weight. The subtraction of the containers is shown as a line of arithmetic under the reading, so a wrong crate count is seen before it is saved.
@@ -33,6 +35,8 @@
 **Important states:** Empty farm (set up); nothing weighed today; lot with weight left; lot all sent; reading that leaves nothing after the containers; sending more than is left; a crop whose code is fixed; storage that cannot be read (nothing is overwritten); notes not allowed.
 
 **Platform differences:** Native stack and tab bar on each platform, system alerts for confirmations, the system share sheet and file picker for export and restore. The keypad is the app's own on both.
+
+**Languages (2027-01-01):** 34 languages, chosen once from the phone's language with English as the fallback (`src/i18n/`, typed per-locale tables; a missing string is a type error). Sentences with values are whole-phrase functions per language, so each owns its word order and plurals (written out, since Hermes has no `Intl.PluralRules`). Not translated: the name Furrowlot, unit symbols, lot codes, CSV headers and file names (a fixed file format). Figures keep `.` as the decimal point in every language, as the keypad does. Translations are model-written and not yet reviewed by native growers.
 
 **Right-to-left and scaling:** Layout uses start and end, so strips fill and tags hang from the reading edge. The keypad keeps digit order. At the largest text sizes rows wrap rather than shrink; figures stop growing before body text does.
 
