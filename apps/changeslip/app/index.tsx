@@ -5,9 +5,9 @@ import { filterProjects, type ProjectFilter, type ProjectSummary } from '../src/
 import { useRecords } from '../src/state/AppState';
 import {
   Banner,
-  Body,
   Button,
   Choice,
+  EmptyState,
   Field,
   HeaderLink,
   PageHeader,
@@ -23,22 +23,6 @@ const FILTER_LABELS: Readonly<Record<ProjectFilter, string>> = {
   pending: 'Pending COs',
   changed: 'Changed',
 };
-
-function Empty() {
-  const { p } = useSlipTheme();
-  return (
-    <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.panel }]}>
-      <Text style={[styles.emptyTitle, { color: p.ink }]}>
-        Add a project with its original contract amount.
-      </Text>
-      <Body muted>
-        Then write each change as a numbered slip: what changed, the line items, and whether the
-        client approved. ChangeSlip keeps the revised contract sum current from the approved slips.
-        Your records stay on this device, with no account.
-      </Body>
-    </View>
-  );
-}
 
 export default function Home() {
   const { p } = useSlipTheme();
@@ -101,7 +85,14 @@ export default function Home() {
       {loading ? (
         <ActivityIndicator accessibilityLabel="Loading projects" color={p.accent} />
       ) : null}
-      {!loading && !error && summaries.length === 0 ? <Empty /> : null}
+      {!loading && !error && summaries.length === 0 ? (
+        <EmptyState
+          icon="business"
+          title="No projects yet"
+          hint="Add a project with its original contract amount."
+          action={<Button label="Add first project" icon="add" onPress={newChangeOrder} />}
+        />
+      ) : null}
       {!loading && !error && summaries.length > 0 && panelOpen ? (
         <View style={[styles.filterPanel, { backgroundColor: p.panel, borderColor: p.rule }]}>
           <Field
@@ -157,11 +148,12 @@ export default function Home() {
       header={header}
       empty={
         !loading && !error && summaries.length > 0 && filtering && filtered.length === 0 ? (
-          <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.panel }]}>
-            <Text style={[styles.emptyTitle, { color: p.ink }]}>No matching projects</Text>
-            <Body muted>Try another project name, client, address or note.</Body>
-            <Button kind="quiet" label="Clear search" onPress={clearFilters} />
-          </View>
+          <EmptyState
+            icon="search"
+            title="No matching projects"
+            hint="Try another project name, client, address or note."
+            action={<Button kind="quiet" label="Clear search" icon="close" onPress={clearFilters} />}
+          />
         ) : undefined
       }
       renderItem={(s) => (
@@ -171,10 +163,7 @@ export default function Home() {
         />
       )}
       footer={
-        <Button
-          label={summaries.length ? 'New change order' : 'Add your first project'}
-          onPress={newChangeOrder}
-        />
+        summaries.length ? <Button label="New change order" icon="add" onPress={newChangeOrder} /> : undefined
       }
     />
   );
@@ -192,12 +181,4 @@ const styles = StyleSheet.create({
   count: { flex: 1, fontFamily: fonts.body, fontSize: 14 },
   clear: { minHeight: MIN_TARGET, justifyContent: 'center', paddingHorizontal: space.s },
   clearText: { fontFamily: fonts.heading, fontSize: 15, fontWeight: '700' },
-  empty: { borderWidth: 1, borderRadius: 2, padding: space.xl, marginBottom: space.l },
-  emptyTitle: {
-    fontFamily: fonts.heading,
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: '800',
-    marginBottom: space.s,
-  },
 });

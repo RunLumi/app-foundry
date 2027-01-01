@@ -1,8 +1,10 @@
 /** Turns the text a person typed into the form into validated change order input. Pure, so it is tested in Node. */
-import { lineTotalMinor, parseMoney, parseQuantity, parseRatePercent } from './money.ts';
+import {
+  formatMinorForEdit, formatQuantity, formatRatePercent, lineTotalMinor, parseMoney, parseQuantity, parseRatePercent,
+} from './money.ts';
 import type { DecimalSep } from './decimalInput.ts';
 import { totalsOf, type Totals } from './ledger.ts';
-import type { LineItem, Reason } from './types.ts';
+import type { ChangeOrder, LineItem, Reason } from './types.ts';
 import type { NewChangeOrder } from './workflow.ts';
 
 export interface LineFields {
@@ -72,4 +74,31 @@ export function previewTotals(f: ChangeOrderFields, decimalSep: DecimalSep = '.'
   } catch {
     return null;
   }
+}
+
+/**
+ * Form fields for a new change order copied from any slip, whatever its status. Only the content is copied: the
+ * number, status, dates and approval, rejection or void records are not, so the source slip never changes and the
+ * copy takes the project's next number when it is saved. Each line gets a fresh key from `newKey`.
+ */
+export function copyFields(
+  source: Pick<ChangeOrder, 'title' | 'description' | 'reason' | 'isCredit' | 'timeImpactDays' | 'taxBps' | 'lines'>,
+  newKey: () => string,
+  decimalSep: DecimalSep = '.',
+): ChangeOrderFields {
+  return {
+    title: source.title,
+    description: source.description,
+    reason: source.reason,
+    isCredit: source.isCredit,
+    timeDays: String(source.timeImpactDays),
+    taxPercent: source.taxBps ? formatRatePercent(source.taxBps, decimalSep) : '',
+    lines: source.lines.map((l) => ({
+      key: newKey(),
+      description: l.description,
+      qty: formatQuantity(l.qtyHundredths, decimalSep),
+      unit: l.unit,
+      price: formatMinorForEdit(l.unitPriceMinor, decimalSep),
+    })),
+  };
 }

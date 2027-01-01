@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@foundry/icons';
 import { deletedLabel, formatCoNumber, STATUS_LABELS, type LedgerRow as Row } from '../domain/index.ts';
 import { money, signedMoney } from './format';
 import { Amount, StatusStamp } from './slip';
@@ -15,6 +16,7 @@ export function LedgerLine({ row, currency, onPress }: { row: Row; currency: str
         style={[styles.line, { borderBottomColor: p.rule }]}
       >
         <Text style={[styles.number, { color: p.muted }]}>{formatCoNumber(row.number)}</Text>
+        <Icon name="delete" size={16} color={p.muted} />
         <Text style={[styles.deleted, { color: p.muted }]}>{`${deletedLabel(row.number)}, ${row.tombstone.deletedOn}`}</Text>
       </View>
     );

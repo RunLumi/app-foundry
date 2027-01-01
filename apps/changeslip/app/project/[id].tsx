@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { buildLedger, formatCoNumber, type LedgerRow, type ProjectSummary } from '../../src/domain/index.ts';
 import { shareLedgerPdf } from '../../src/services/report';
 import { useRecords } from '../../src/state/AppState';
-import { Banner, Body, Button, PageHeader, SectionLabel } from '../../src/ui/components';
+import { Banner, Body, Button, EmptyState, PageHeader, SectionLabel } from '../../src/ui/components';
 import { money, signedMoney } from '../../src/ui/format';
 import { LedgerLine } from '../../src/ui/LedgerRow';
 import { ListScreen } from '../../src/ui/ListScreen';
@@ -34,8 +34,8 @@ function ProjectHeader({ summary, message, onDismiss, onShare, onEdit }: {
         </View>
         <Text style={[styles.formula, { color: p.muted }]}>Revised sum = original contract + approved change orders. Pending, rejected and void slips are not counted.</Text>
       </Slip>
-      <Button kind="quiet" label="Share ledger PDF" hint="Shares the ledger as a PDF" onPress={onShare} />
-      <Button kind="quiet" label="Edit project" onPress={onEdit} />
+      <Button kind="quiet" label="Share ledger PDF" icon="pdf" hint="Shares the ledger as a PDF" onPress={onShare} />
+      <Button kind="quiet" label="Edit project" icon="edit" onPress={onEdit} />
       <SectionLabel>Change order ledger</SectionLabel>
     </View>
   );
@@ -64,11 +64,7 @@ export default function ProjectScreen() {
       onEdit={() => router.push({ pathname: '/project-form', params: { id: project.id } })} />
   );
 
-  const empty = (
-    <Body muted>
-      No change orders yet. Write one when the scope, price or schedule changes. Numbers are assigned in order and never reused.
-    </Body>
-  );
+  const empty = <EmptyState icon="receipt" title="No change orders yet" hint="Numbers are assigned in order and never reused." />;
 
   return (
     <ListScreen<LedgerRow>
@@ -77,7 +73,7 @@ export default function ProjectScreen() {
       header={header}
       empty={empty}
       renderItem={(r) => <LedgerLine row={r} currency={c} onPress={(coId) => router.push({ pathname: '/co/[id]', params: { id: coId } })} />}
-      footer={<Button label={`New change order (${formatCoNumber(project.nextNumber)})`} onPress={() => router.push({ pathname: '/co-form', params: { projectId: project.id } })} />}
+      footer={<Button icon="add" label={`New change order (${formatCoNumber(project.nextNumber)})`} onPress={() => router.push({ pathname: '/co-form', params: { projectId: project.id } })} />}
     />
   );
 }

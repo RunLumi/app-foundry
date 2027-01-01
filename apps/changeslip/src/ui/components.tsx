@@ -9,6 +9,7 @@ import {
   View,
   type TextInputProps,
 } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardVisible } from './useKeyboardVisible';
@@ -108,12 +109,15 @@ export function Button({
   kind = 'primary',
   disabled = false,
   hint,
+  icon,
 }: {
   label: string;
   onPress: () => void;
   kind?: 'primary' | 'quiet' | 'danger';
   disabled?: boolean;
   hint?: string;
+  /** Leading symbol. Decorative: the visible label already names the action. */
+  icon?: IconName;
 }) {
   const { p } = useSlipTheme();
   const bg = kind === 'primary' ? p.accent : 'transparent';
@@ -132,7 +136,10 @@ export function Button({
         { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 },
       ]}
     >
-      <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      <View style={styles.buttonInner}>
+        {icon ? <Icon name={icon} size={20} color={fg} weight="semibold" /> : null}
+        <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -299,6 +306,19 @@ export function Body({ children, muted = false }: { children: ReactNode; muted?:
   return <Text style={[styles.body, { color: muted ? p.muted : p.ink }]}>{children}</Text>;
 }
 
+/** A designed empty state: a symbol, one headline, one hint and an optional action. */
+export function EmptyState({ icon, title, hint, action }: { icon: IconName; title: string; hint: string; action?: ReactNode }) {
+  const { p } = useSlipTheme();
+  return (
+    <View style={[styles.emptyState, { borderColor: p.rule, backgroundColor: p.panel }]}>
+      <Icon name={icon} size={44} color={p.accent} weight="regular" />
+      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      <Text style={[styles.emptyHint, { color: p.muted }]}>{hint}</Text>
+      {action ? <View style={styles.emptyAction}>{action}</View> : null}
+    </View>
+  );
+}
+
 export function HeaderLink({
   label,
   onPress,
@@ -377,7 +397,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.l,
     marginTop: space.s,
   },
-  buttonText: { fontFamily: fonts.heading, fontSize: 17, fontWeight: '700' },
+  buttonInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s },
+  buttonText: { fontFamily: fonts.heading, fontSize: 17, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
   field: { marginBottom: space.l },
   label: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600', marginBottom: space.s },
   input: {
@@ -426,4 +447,16 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   headerLinkText: { fontFamily: fonts.heading, fontSize: 17, fontWeight: '600' },
+  emptyState: {
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderRadius: 2,
+    padding: space.xl,
+    alignItems: 'center',
+    gap: space.m,
+    marginVertical: space.l,
+  },
+  emptyTitle: { fontFamily: fonts.heading, fontSize: 20, fontWeight: '800', textAlign: 'center' },
+  emptyHint: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21, textAlign: 'center' },
+  emptyAction: { alignSelf: 'stretch' },
 });

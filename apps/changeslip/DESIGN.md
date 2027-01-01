@@ -34,7 +34,8 @@ cents, the approval _record_, and void slips that stay visible.
    Status machine: DRAFT → SENT → APPROVED or REJECTED. Any non-void CO can go to VOID, which requires a reason.
    APPROVED needs an approval record: approver name, date, method (in person, email, text, phone, other) and a note.
    The UI labels it "Approval record — not an electronic signature". Approved, rejected and void COs are read-only.
-   Corrections are a new CO.
+   Corrections are a new CO. Any slip offers Copy as new (2027-01-01): the form opens prefilled from that slip's
+   content (never its number, status or records) and takes the next number only on save.
 4. Share PDF of a single CO (slip layout) or the project ledger.
 5. Settings: business name and contact shown on the PDF, the default tax rate in basis points (optional), CSV export,
    backup and restore.
@@ -52,14 +53,20 @@ New` on iOS, `monospace` on Android) and a system sans body. The revised sum is 
 **Shape / spacing / density:** Slips have a torn bottom edge (a zig-zag drawn with small rotated squares or a dashed
 rule) and 2pt corners. The ledger is dense with right-aligned amounts.
 
-**Art direction, image roles, and sources:** None. The icon is an original slip with a stamped plus/minus (SVG
-in-repo).
+**Art direction, image roles, and sources:** The icon is an original slip with a stamped plus/minus (SVG in-repo).
+App Store banners (2027-01-01) are Codex image_gen still lifes of the carbon-copy slip on plywood, no words
+(`docs/improvements/art-log.md`).
+
+**Icon style (2027-01-01):** `@foundry/icons` only, semibold at 20pt beside button labels in the label's ink; each
+status stamp prints a bold symbol before its word (draft pencil, sent outbound, approved check, rejected cross, void
+slash), in the stamp colour, so status never rests on colour. Empty states use one 44pt accent symbol in a dashed panel.
 
 **Motion and reduced-motion equivalent:** On a status change the stamp word appears with a 140ms scale. With reduced
 motion it appears instantly.
 
-**First run, empty, loading, success, offline, error and recovery states:** First run is "Add a project with its
-original contract amount". An empty ledger shows "No change orders yet". Invalid money input is rejected (strict
+**First run, empty, loading, success, offline, error and recovery states:** First run is a dashed empty-state panel:
+symbol, "No projects yet", "Add a project with its original contract amount." and Add first project. An empty ledger
+shows the same panel with "No change orders yet" and the numbering rule as its one hint. Invalid money input is rejected (strict
 parse, max 2 decimals, no negatives except via the credit toggle).
 
 **Platform differences and native components:** Native stack, modal sheets, the OS date picker, `Alert` for

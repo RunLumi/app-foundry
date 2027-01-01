@@ -105,13 +105,13 @@ export default function ProjectForm() {
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add project'} onPress={save} disabled={saving} />}>
+    <Screen footer={<Button label={existing ? 'Save changes' : 'Add project'} icon={existing ? 'check' : 'add'} onPress={save} disabled={saving} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <ProjectFields form={form} set={(patch) => setForm((f) => ({ ...f, ...patch }))} locked={coCount > 0} isNew={!existing} />
       {existing ? (
         <>
           <Body muted>Changing the original amount re-works the revised contract sum from the approved change orders.</Body>
-          <Button kind="danger" label="Delete project" hint="Also deletes its change orders" onPress={remove} />
+          <Button kind="danger" label="Delete project" icon="delete" hint="Also deletes its change orders" onPress={remove} />
         </>
       ) : null}
     </Screen>

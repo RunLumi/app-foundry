@@ -1,8 +1,11 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import { STATUS_LABELS, type Status } from '../domain/index.ts';
 import { useReduceMotion } from './motion';
 import { fonts, MIN_TARGET, space, statusColor, tabular, useSlipTheme } from './theme';
+
+const STATUS_ICON: Record<Status, IconName> = { draft: 'edit', sent: 'outbound', approved: 'done', rejected: 'close', void: 'void' };
 
 /** A status stamp. The word is always printed; on a status change it lands with a 140ms scale (instant with reduced motion). */
 export function StatusStamp({ status, large = false }: { status: Status; large?: boolean }) {
@@ -24,7 +27,10 @@ export function StatusStamp({ status, large = false }: { status: Status; large?:
       accessibilityLabel={`Status: ${STATUS_LABELS[status].toLowerCase()}`}
       style={[styles.stamp, large ? styles.stampLarge : null, { borderColor: c, transform: [{ scale }, { rotate: '-3deg' }] }]}
     >
-      <Text style={[styles.stampText, large ? styles.stampTextLarge : null, { color: c }]}>{STATUS_LABELS[status]}</Text>
+      <View style={styles.stampRow}>
+        <Icon name={STATUS_ICON[status]} size={large ? 20 : 14} color={c} weight="bold" />
+        <Text style={[styles.stampText, large ? styles.stampTextLarge : null, { color: c }]}>{STATUS_LABELS[status]}</Text>
+      </View>
     </Animated.View>
   );
 }
@@ -95,6 +101,7 @@ export function Row({ label, value, strong = false, muted = false }: { label: st
 
 const styles = StyleSheet.create({
   stamp: { alignSelf: 'flex-start', borderWidth: 2, borderRadius: 2, paddingHorizontal: space.s, paddingVertical: 2 },
+  stampRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stampLarge: { borderWidth: 3, paddingHorizontal: space.m, paddingVertical: 4 },
   stampText: { fontFamily: fonts.mono, fontSize: 13, fontWeight: '800', letterSpacing: 2 },
   stampTextLarge: { fontSize: 20, letterSpacing: 3 },
