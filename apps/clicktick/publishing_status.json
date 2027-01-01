@@ -3,11 +3,11 @@
   "type": "app",
   "bundle_id": "app.runlumi.tiniapps.clicktick",
   "version": "1.0.0",
-  "build": "1",
-  "commit": "2a91d29e",
-  "stage": "uploaded",
+  "build": "2",
+  "commit": "ff7827d0",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-01T14:20:00+07:00",
+  "updated_at": "2027-01-02T02:50:00+07:00",
   "checks_not_run": [
     "screen check on a simulator or device: not checked",
     "physical-device QA: not checked (founder waiver 2026-12-12; owner rule 2026-12-25)",
@@ -18,26 +18,26 @@
   ],
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
       "store_id": "6854968401",
-      "reason_code": "gate_failed",
-      "reason": "Build 1.0.0 (1) uploaded and VALID, listing, screenshots and App Privacy done. Held before review: both App Store banners are required (AGENTS.md) and Codex image generation is out of credits.",
-      "next_action": "Once Codex credits are back: generate banners from store/banners/concepts/prompt.txt, upload, then asc-submit-review.mjs --submit --images.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.0.0 (2) WAITING_FOR_REVIEW with both banners (submitted 2027-01-02).",
+      "next_action": "Read the App Review answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T14:20:00+07:00"
+      "checked_at": "2027-01-02T02:40:00+07:00"
     },
     "google_play": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "store_limit",
-      "reason": "Play Console's weekly limit for creating new apps holds until 2027-01-02 (seen 2026-12-26 and recorded by every run since).",
-      "next_action": "Create the Play app on or after 2027-01-02, upload the signed bundle and send it for review.",
+      "store_id": "4973555964788001557",
+      "reason_code": null,
+      "reason": "Play app created 2027-01-02; production release 2 (1.0.0) to 178 countries sent for review, full rollout on approval.",
+      "next_action": "Read the Play review answer.",
       "owner_action_required": false,
-      "retry_after": "2027-01-02",
-      "checked_at": null
+      "retry_after": null,
+      "checked_at": "2027-01-02T02:45:00+07:00"
     }
   }
 }
