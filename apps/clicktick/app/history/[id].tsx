@@ -1,6 +1,7 @@
 import { FlatList, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Icon } from '@foundry/icons';
+import { sessionChart } from '../../src/core/chart';
 import { findCounter, sessionsOf } from '../../src/core/counters';
 import { clock, sessionPace } from '../../src/core/pace';
 import type { Session } from '../../src/core/types';
@@ -10,6 +11,7 @@ import { useStore } from '../../src/store';
 import { PLATES, numberText, useInk } from '../../src/theme';
 import { Empty } from '../../src/ui/Empty';
 import { IconButton } from '../../src/ui/IconButton';
+import { SessionChart } from '../../src/ui/SessionChart';
 
 export default function HistoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -20,6 +22,7 @@ export default function HistoryScreen() {
   const sessions = sessionsOf(app, c.id);
   const plate = PLATES[c.color];
   const canShare = sessions.length > 0 || c.count > 0;
+  const chart = sessionChart(sessions);
 
   const Row = ({ s }: { s: Session }) => {
     const pace = sessionPace(s);
@@ -53,14 +56,19 @@ export default function HistoryScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ paddingVertical: 12, maxWidth: 720, width: '100%', alignSelf: 'center' }}
         ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: ink.rule, marginLeft: 70 }} />}
-        ListHeaderComponent={c.count > 0 ? (
-          <View accessible accessibilityLabel={`${t.runningNow}, ${num(c.count)}`}
-            style={{ marginHorizontal: 16, marginBottom: 12, padding: 16, borderRadius: 20, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.rule,
-              flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <Icon name="clock" size={22} color={ink.ink} />
-            <Text style={{ flex: 1, color: ink.ink, fontSize: 16, fontWeight: '600' }}>{t.runningNow}</Text>
-            <Text style={{ color: ink.ink, fontSize: 22, fontWeight: '800', ...numberText }}>{num(c.count)}</Text>
-          </View>
+        ListHeaderComponent={chart !== null || c.count > 0 ? (
+          <>
+            {chart !== null ? <SessionChart ink={ink} chart={chart} face={plate.face} /> : null}
+            {c.count > 0 ? (
+              <View accessible accessibilityLabel={`${t.runningNow}, ${num(c.count)}`}
+                style={{ marginHorizontal: 16, marginBottom: 12, padding: 16, borderRadius: 20, backgroundColor: ink.card, borderWidth: 1, borderColor: ink.rule,
+                  flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Icon name="clock" size={22} color={ink.ink} />
+                <Text style={{ flex: 1, color: ink.ink, fontSize: 16, fontWeight: '600' }}>{t.runningNow}</Text>
+                <Text style={{ color: ink.ink, fontSize: 22, fontWeight: '800', ...numberText }}>{num(c.count)}</Text>
+              </View>
+            ) : null}
+          </>
         ) : undefined}
         ListEmptyComponent={<Empty ink={ink} icon="history" title={t.historyEmptyTitle} hint={t.historyEmptyHint} />}
         renderItem={({ item }) => <Row s={item} />}

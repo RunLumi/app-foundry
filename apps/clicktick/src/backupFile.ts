@@ -8,6 +8,7 @@ import { serialize } from './core/parse';
 import { t } from './i18n';
 import { dataText } from './i18n/extra';
 import { commit, flush, getApp } from './store';
+import { markBackup } from './backupStamp';
 
 const BEFORE_RESTORE = 'clicktick.state.v1.before-restore';
 
@@ -25,6 +26,7 @@ export async function shareBackup(): Promise<void> {
     file.write(toBackup(getApp(), Date.now()));
     if (!(await Sharing.isAvailableAsync())) throw new Error('sharing unavailable');
     await Sharing.shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json', dialogTitle: dataText.backup });
+    markBackup(Date.now());
   } catch {
     Alert.alert(t.shareFailed);
   }

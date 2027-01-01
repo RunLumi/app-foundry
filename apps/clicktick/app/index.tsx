@@ -1,15 +1,16 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Stack, router } from 'expo-router';
 import { Icon } from '@foundry/icons';
 import { useReviewAtRest } from '@foundry/review-request';
-import { addCounter, goalProgress, goalReached, nextName } from '../src/core/counters';
-import { MAX_COUNTERS, type Counter } from '../src/core/types';
-import { hapticSelection } from '../src/haptics';
+import { announcement } from '../src/core/announce';
+import { addCounter, bump, crossedGoal, findCounter, goalProgress, goalReached, nextName } from '../src/core/counters';
+import { MAX_COUNT, MAX_COUNTERS, type Counter } from '../src/core/types';
+import { hapticCount, hapticSelection, hapticSuccess } from '../src/haptics';
 import { num, t } from '../src/i18n';
 import { newId } from '../src/ids';
 import { acceptNudges, declineNudges, getMemory, subscribeMemory } from '../src/bell';
-import { nudgeText } from '../src/i18n/extra';
+import { moreText, nudgeText } from '../src/i18n/extra';
 import { DEMO_ENABLED } from '../src/demo';
 import { review } from '../src/review';
 import { commit, getApp, useStore } from '../src/store';
@@ -28,6 +29,8 @@ function CounterCard({ ink, c, width }: { ink: Ink; c: Counter; width: number })
   return (
     <Pressable onPress={() => router.push({ pathname: '/count/[id]', params: { id: c.id } })} accessibilityRole="button"
       accessibilityLabel={t.cardSpoken(c.name, num(c.count), c.goal === null ? null : num(c.goal))} accessibilityHint={t.openHint}
+      accessibilityActions={[{ name: 'activate' }, { name: 'increment', label: moreText.quickAdd(num(c.step), c.name) }]}
+      onAccessibilityAction={(e) => { if (e.nativeEvent.actionName === 'increment') quickCount(c.id); else router.push({ pathname: '/count/[id]', params: { id: c.id } }); }}
       style={({ pressed }) => ({ backgroundColor: pressed ? ink.cardPressed : ink.card, borderRadius: 24, borderWidth: 1,
         borderColor: ink.rule, overflow: 'hidden', flexDirection: 'row' })}>
       <View style={{ width: 10, backgroundColor: plate.face }} />
@@ -35,6 +38,9 @@ function CounterCard({ ink, c, width }: { ink: Ink; c: Counter; width: number })
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text numberOfLines={2} style={{ flex: 1, color: ink.ink, fontSize: 18, fontWeight: '600' }}>{c.name}</Text>
           {goalReached(c) ? <Icon name="ok" size={20} color={ink.ok} /> : null}
+          <IconButton icon="increment" label={moreText.quickAdd(num(c.step), c.name)} color={ink.ink} pressed={ink.cardPressed}
+            disabled={c.count + c.step > MAX_COUNT} onPress={() => quickCount(c.id)}
+            style={{ backgroundColor: ink.ground, borderWidth: 1, borderColor: ink.rule }} />
           <Icon name="chevronRight" size={16} color={ink.muted} />
         </View>
         <DigitWindows ink={ink} count={c.count} height={height} />
@@ -81,6 +87,19 @@ function create(): void {
   hapticSelection();
   commit(addCounter(app, id, nextName(app, t.defaultName), Date.now()));
   router.push({ pathname: '/count/[id]', params: { id } });
+}
+
+function quickCount(id: string): void {
+  const app = getApp();
+  const before = findCounter(app, id);
+  const next = bump(app, id, 1, Date.now());
+  if (next === app) return;
+  commit(next);
+  const after = findCounter(next, id);
+  if (crossedGoal(before, after)) hapticSuccess();
+  else if (next.prefs.haptics) hapticCount();
+  const said = announcement(before, after);
+  if (after) AccessibilityInfo.announceForAccessibility(said === 'goal' ? `${num(after.count)}. ${t.goalReached}` : said === 'limit' ? `${num(after.count)}. ${t.atLimit}` : num(after.count));
 }
 
 export default function CountersScreen() {
