@@ -59,7 +59,7 @@ Read back from the App Store Connect API on 2027-01-01: 54 records, 10 of them c
 | `neckease` (new)                  | NeckEase: Neck Stretch         | `app.runlumi.tiniapps.neckease`                | 6854801242 | `tiniapps-neckease`                  |
 | `offline-voice-transcriber` (new) | Offline Voice Transcriber      | `app.runlumi.tiniapps.offlinevoicetranscriber` | 6854801388 | `tiniapps-offline-voice-transcriber` |
 | `paintbid`                        | PaintBid: Painting Quotes      | `app.runlumi.tiniapps.paintbid`                | 6848756679 | `tiniapps-paintbid`                  |
-| `parentlog`                       | ParentLog: Shared Care Log     | `app.runlumi.tiniapps.parentlog`               | 6849541477 | `tiniapps-parentlog`                 |
+| `parentlog`                       | Co-Parenting Log: ParentLog    | `app.runlumi.tiniapps.parentlog`               | 6849541477 | `tiniapps-parentlog`                 |
 | `patchyard`                       | Patchyard: Quilt Block Planner | `app.runlumi.tiniapps.patchyard`               | 6851716341 | `tiniapps-patchyard`                 |
 | `pitchsquare`                     | PitchSquare: Roof Estimator    | `app.runlumi.tiniapps.pitchsquare`             | 6843358841 | `EX1796481247540`                    |
 | `pricerung`                       | Pricerung: Supplier Prices     | `app.runlumi.tiniapps.pricerung`               | 6851716478 | `tiniapps-pricerung`                 |
