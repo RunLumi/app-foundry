@@ -59,7 +59,7 @@ const fr: Strings = {
   logUnreadableTitle: 'Le carnet enregistré est illisible',
   logUnreadableBody: 'Rien n’est écrit par-dessus. Il reste sur cet appareil.',
   startEmpty: 'Repartir à zéro',
-  startEmptyTitle: 'Repartir avec un carnet vide ?',
+  startEmptyTitle: 'Repartir avec un carnet vide\u00A0?',
   startEmptyBody:
     'Les données illisibles restent sur cet appareil. Chargez ensuite une copie (Saison, Registre) si vous en avez gardé une.',
   weighedTodaySpoken: (weight, crates, n) =>
@@ -99,9 +99,9 @@ const fr: Strings = {
 
   correctCrate: 'Corriger la caisse',
   deleteCrate: 'Supprimer la caisse',
-  deleteCrateTitle: 'Supprimer cette caisse ?',
+  deleteCrateTitle: 'Supprimer cette caisse\u00A0?',
   leavesLot: (weight) => `${weight} de moins dans son lot.`,
-  nextCrateSpoken: (summary) => `Caisse suivante : ${summary}. Modifier`,
+  nextCrateSpoken: (summary) => `Caisse suivante\u00A0: ${summary}. Modifier`,
   crop: 'Culture',
   bed: 'Planche',
   addCrop: 'Ajouter une culture',
@@ -133,7 +133,7 @@ const fr: Strings = {
 
   emptyLotTitle: 'Ce lot est vide',
   emptyLotHint: 'Ses caisses ont été supprimées ou déplacées vers un autre lot.',
-  deleteEntryTitle: 'Supprimer cet envoi ?',
+  deleteEntryTitle: 'Supprimer cet envoi\u00A0?',
   goesBack: (weight, code) => `Le lot ${code} récupère ${weight}.`,
   correctEntry: 'Corriger l’envoi',
   sendTitle: (code) => `Envoyer ${code}`,
@@ -260,7 +260,7 @@ const fr: Strings = {
       gone: 'Cette destination n’est plus au registre.',
     },
   },
-  deleteNameTitle: (name) => `Supprimer ${name} ?`,
+  deleteNameTitle: (name) => `Supprimer ${name}\u00A0?`,
   deleteUsedBody:
     'Reste dans les enregistrements existants. N’est plus proposé pour les nouvelles saisies.',
   deleteUnusedBody: 'Ne figure encore dans aucun enregistrement.',
@@ -268,7 +268,7 @@ const fr: Strings = {
   length: 'Longueur',
   newLengthNote:
     'Une nouvelle longueur vaut pour cette saison. Les saisons passées gardent la leur.',
-  deletedNote: 'Supprimé. Reste dans les anciens enregistrements ; à rétablir dans Ma ferme.',
+  deletedNote: 'Supprimé. Reste dans les anciens enregistrements\u00A0; à rétablir dans Ma ferme.',
   codeLabel: 'Code sur la caisse',
   codePlaceholder: 'CAR',
   codeFixedNote: 'Des caisses portent déjà ce code, il reste donc.',
@@ -301,7 +301,7 @@ const fr: Strings = {
   startOver: 'Recommencer',
   deleteEverything: 'Tout supprimer',
   deleteEverythingNote: 'Planches, cultures, caisses et envois',
-  deleteEverythingTitle: 'Tout supprimer ?',
+  deleteEverythingTitle: 'Tout supprimer\u00A0?',
   deleteEverythingBody: emptyLog,
   deleteEverythingBodyAside: `Cela inclut les données illisibles. ${emptyLog}`,
   deleteAll: 'Tout supprimer',
@@ -318,9 +318,9 @@ const fr: Strings = {
   records: 'Registre',
   loadedTitle: 'Chargé',
   loadedBody: (n, beds) => `${entries(n)} sur ${plural(beds, 'planche')}.`,
-  replaceTitle: 'Remplacer ce carnet ?',
+  replaceTitle: 'Remplacer ce carnet\u00A0?',
   replaceBody: (inCopy, onPhone) =>
-    `Contenu de la copie : ${entries(inCopy)}. Sur ce téléphone, à retirer : ${entries(onPhone)}.`,
+    `Contenu de la copie\u00A0: ${entries(inCopy)}. Sur ce téléphone, à retirer\u00A0: ${entries(onPhone)}.`,
   replace: 'Remplacer',
   harvestSheet: 'Tableau des récoltes',
   harvestSheetNote: (n) => `${crateCount(n)} · CSV, toutes saisons`,
@@ -340,13 +340,13 @@ const fr: Strings = {
   copyYesterday: 'Dernière copie faite hier',
   copyDaysAgo: (days) => `Dernière copie il y a ${days} jours`,
 
-  savedSentence: (net, code) => `Enregistré : ${net}. Notez ${code} sur la caisse.`,
-  savedToLotSpoken: (net, spelled) => `Enregistré : ${net} dans le lot ${spelled}`,
+  savedSentence: (net, code) => `Enregistré\u00A0: ${net}. Notez ${code} sur la caisse.`,
+  savedToLotSpoken: (net, spelled) => `Enregistré\u00A0: ${net} dans le lot ${spelled}`,
   savedWriteOnCrate: (net) => `Enregistré ${net} · à noter sur la caisse`,
   undoCrate: 'Annuler cette caisse',
 
   channelName: 'Rappels de la ferme',
-  askNotesTitle: 'Un rappel quand un lot attend ?',
+  askNotesTitle: 'Un rappel quand un lot attend\u00A0?',
   askNotesBody: 'Un par jour au plus, sur votre carnet. Modifiable dans Réglages.',
   notNow: 'Pas maintenant',
   allowNotes: 'Autoriser les rappels',
@@ -355,18 +355,18 @@ const fr: Strings = {
   nudgeWeekTitle: 'La semaine dernière à la table',
   nudgeLines: {
     unsent: [
-      (code, left) => `${code} : encore ${left} sans destination.`,
+      (code, left) => `${code}\u00A0: encore ${left} sans destination.`,
       (code, left) => `${left} de ${code} au frais. Sur le papier, du moins.`,
       (code, left) => `Quelqu’un a pris ${code}, ou personne. ${left} sans explication.`,
-      (code, left) => `${code} : ${left} encore sur la table. Le compost compte aussi.`,
+      (code, left) => `${code}\u00A0: ${left} encore sur la table. Le compost compte aussi.`,
       (code, left) => `D’après le carnet, ${left} de ${code} n’ont jamais quitté la table.`,
-      (code, left) => `${code} : ${left} à placer avant d’oublier qui les a pris.`,
+      (code, left) => `${code}\u00A0: ${left} à placer avant d’oublier qui les a pris.`,
     ],
     bed: [
       (bed, days, usual) =>
-        `${bed} : ${days} jours sans récolte. D’habitude, vous passez ${every(usual)}.`,
+        `${bed}\u00A0: ${days} jours sans récolte. D’habitude, vous passez ${every(usual)}.`,
       (bed, days, _usual, last) =>
-        `Rien de ${bed} depuis ${days} jours. La dernière fois : ${last}.`,
+        `Rien de ${bed} depuis ${days} jours. La dernière fois\u00A0: ${last}.`,
       (bed, days) =>
         `${bed} se tait depuis ${days} jours. Soit c’est fini, soit ça monte en graine.`,
       (bed, days, usual) =>
@@ -377,19 +377,19 @@ const fr: Strings = {
     ],
     week: [
       (total, crop, cropTotal) =>
-        `Semaine dernière : ${total} passés sur la table. ${crop} en tête avec ${cropTotal}.`,
+        `Semaine dernière\u00A0: ${total} passés sur la table. ${crop} en tête avec ${cropTotal}.`,
       (total, crop, cropTotal) =>
         `${total} pesés la semaine dernière, dont ${cropTotal} de ${crop}.`,
       (total, crop, cropTotal) =>
-        `La semaine fait ${total}. ${crop} a porté le gros : ${cropTotal}.`,
-      (total, crop, cropTotal) => `Sept jours, ${total}. En tête, ${crop} : ${cropTotal}.`,
-      (total, crop) => `La semaine dernière totalise ${total}. Le plus lourd : ${crop}.`,
+        `La semaine fait ${total}. ${crop} a porté le gros\u00A0: ${cropTotal}.`,
+      (total, crop, cropTotal) => `Sept jours, ${total}. En tête, ${crop}\u00A0: ${cropTotal}.`,
+      (total, crop) => `La semaine dernière totalise ${total}. Le plus lourd\u00A0: ${crop}.`,
       (total, crop, cropTotal) =>
-        `${total} la semaine dernière. Si cela semblait plus, accusez ${crop} : ${cropTotal}.`,
+        `${total} la semaine dernière. Si cela semblait plus, accusez ${crop}\u00A0: ${cropTotal}.`,
     ],
   },
 
-  ambiguousNumber: 'Un millier ou une décimale ? Saisissez sans virgule, ou avec un point.',
+  ambiguousNumber: 'Un millier ou une décimale\u00A0? Saisissez sans virgule, ou avec un point.',
   needBedLength: 'Donnez une longueur à la planche.',
   needContainerWeight: 'Donnez le poids à vide du contenant.',
   nameTooLong: (max) => `Limitez le nom à ${max} caractères.`,
