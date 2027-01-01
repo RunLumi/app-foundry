@@ -1,0 +1,64 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Rollstone support"
+  description="How to roll Advantage, type notation and read kh, kl and dl, use saved rolls, back up, restore and export, and switch off nudges or statistics."
+  path="/rollstone/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Rollstone · Support</p>
+    <h1>Help for the dice tray</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I roll with Advantage?</h2>
+        <p>Tap Advantage or Disadvantage. Rollstone rolls a single d20 twice: Advantage keeps the higher die and Disadvantage keeps the lower. The die that is not kept is shown as a dashed outline marked dropped.</p>
+      </section>
+      <section>
+        <h2>How do I type notation, and what do kh, kl and dl mean?</h2>
+        <p>
+          Type the notation in the box, for example 4d6kh3, 2d20kl1, 1d12+1d6-1 or d%. The number before d is how many dice to roll,
+          and the number after d is the face count. kh keeps the highest dice, kl keeps the lowest and dl drops the lowest. So 4d6kh3 rolls four d6 and keeps the best three.
+        </p>
+      </section>
+      <section>
+        <h2>How do saved rolls work?</h2>
+        <p>Name a roll when you save it. It is kept in the saved list, and one tap rolls it again. Tap a history entry to roll that again too; Clear in the history empties the list after a confirmation.</p>
+      </section>
+      <section>
+        <h2>Why is a natural 20 sometimes not marked?</h2>
+        <p>A natural 20 is marked only when one d20 counts toward the total. If two or more d20s both count, no single die decides the roll, so no natural 20 mark is shown.</p>
+      </section>
+      <section>
+        <h2>How do I back up, restore and export?</h2>
+        <p>
+          In Settings, Back up makes one JSON file with your saved rolls, history and settings; save it to Files or send it to yourself.
+          Restore, also in Settings, reads that file on any phone. Rollstone checks the whole file first, and a damaged or unknown file is refused with nothing changed.
+          A copy of the current data is kept on the phone before a restore replaces it. For a spreadsheet, Export all writes the history as a CSV file. The file leaves the phone only when you send it.
+        </p>
+      </section>
+      <section>
+        <h2>How do I turn off the nudges?</h2>
+        <p>In Settings, under Nudges, each kind (game night, last session and unrolled saves) has its own switch. Nudges are offered only after your fifth roll, and they come at most every few days.</p>
+      </section>
+      <section>
+        <h2>How fair are the dice?</h2>
+        <p>Each face comes from the secure random source of your phone, with no bias towards any face. Rollstone does not claim that its dice are certified or audited, so use it for play, not for events that require certified randomness.</p>
+      </section>
+      <section>
+        <h2>How do I turn off the usage statistics?</h2>
+        <p>In Settings, switch off "Share anonymous usage statistics". Everything else keeps working, and Rollstone still works offline.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still rolling?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and say which phone you have.</p> : <p>The contact address will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

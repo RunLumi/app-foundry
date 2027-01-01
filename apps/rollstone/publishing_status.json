@@ -1,0 +1,23 @@
+{
+  "product": "Rollstone",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.rollstone",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T06:00:00+07:00",
+  "checks_not_run": [
+    "screen check on a simulator or device: not checked",
+    "physical-device QA: not checked (founder waiver 2026-12-12; owner rule 2026-12-25)",
+    "rubric scores: not checked",
+    "user tests: not checked",
+    "native review of translations: not checked",
+    "side-by-side run against rivals: not checked"
+  ],
+  "stores": {
+    "app_store": { "status": "no_record", "published": false, "store_id": null, "reason_code": null, "reason": "First build; record not created yet.", "next_action": "Create the App Store Connect record and submit 1.0.0 (1).", "owner_action_required": false, "retry_after": null, "checked_at": "2027-01-02T04:10:00+07:00" },
+    "google_play": { "status": "no_record", "published": false, "store_id": null, "reason_code": null, "reason": "First build; Play app not created yet.", "next_action": "Create the Play Console app and send 1.0.0 (1) for review.", "owner_action_required": false, "retry_after": null, "checked_at": "2027-01-02T04:10:00+07:00" }
+  }
+}

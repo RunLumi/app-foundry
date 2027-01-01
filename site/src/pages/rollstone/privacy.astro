@@ -1,0 +1,63 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Rollstone privacy"
+  description="What Rollstone keeps on your phone, which files can leave it and only when you send them, and the usage statistics we receive."
+  path="/rollstone/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Rollstone · Privacy</p>
+    <h1>Your rolls are nobody else's business</h1>
+    <p class="updated-line">Effective January 2, 2027</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>No privacy contact has been set, so this page cannot serve as the policy for a store yet.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <p>
+        Saved rolls, the roll history and settings are kept in the app on your phone. We do not receive them. What we do
+        receive are anonymous usage statistics, until you switch them off.
+      </p>
+
+      <h2>In the app's own storage</h2>
+      <ul>
+        <li>saved rolls, with their names;</li>
+        <li>the history of the last 500 rolls;</li>
+        <li>settings, including your choice about reminders and statistics.</li>
+      </ul>
+      <p>The app keeps this in SQLite key-value storage on the phone. If you let your phone back itself up, that backup may contain all of it.</p>
+
+      <h2>Files that you send yourself</h2>
+      <ul>
+        <li><strong>CSV files:</strong> your rolls and history, as you export them.</li>
+        <li><strong>Backup:</strong> everything in the app, as a JSON file you save or share. It is not encrypted.</li>
+      </ul>
+      <p>A file is shared only when you choose to share it.</p>
+
+      <h2>Reminders</h2>
+      <p>
+        If you allow them, the app can remind you on game night (the weekday you usually roll), a few days after a session
+        with a natural 20, or about a saved roll you have never rolled. Each kind can be switched off in Settings, and they
+        come at most every few days. Reminders are local notifications scheduled on your phone; no push server takes part.
+      </p>
+
+      <UsageStatistics appName="Rollstone" />
+
+      <h2>Children</h2>
+      <p>Rollstone is not directed to children and does not knowingly collect anything from them.</p>
+
+      <h2>Questions</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>The contact address will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
