@@ -20,7 +20,8 @@ import { SavedBar } from '../../src/ui/SavedBar.tsx';
 import { sides, usePaint } from '../../src/ui/theme.ts';
 import { Glyph, Stamp, Text, Title } from '../../src/ui/type.tsx';
 import { useToday } from '../../src/useToday.ts';
-import { dayWords, longDay, plural } from '../../src/words.ts';
+import { dayWords, longDay } from '../../src/words.ts';
+import { t } from '../../src/i18n/index.ts';
 
 export default function TodayScreen() {
   const p = usePaint();
@@ -44,7 +45,7 @@ export default function TodayScreen() {
         key={lot.key}
         lot={lot}
         code={lotLabel(crop?.code ?? '???', lot.day, today)}
-        crop={crop?.name ?? 'Unknown crop'}
+        crop={crop?.name ?? t.unknownCrop}
         when={dayWords(lot.day, today)}
         unit={unit}
         onPress={() => go({ pathname: '/lot', params: { crop: lot.cropId, day: lot.day } })}
@@ -52,19 +53,15 @@ export default function TodayScreen() {
     );
   };
   const startOver = (): void =>
-    Alert.alert(
-      'Start with an empty log?',
-      'The data that could not be read stays on this device. Load a copy afterwards (Season, Records) if you kept one.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Start empty',
-          onPress: () => {
-            if (!startEmpty()) Alert.alert('That did not work', 'Try again.');
-          },
+    Alert.alert(t.startEmptyTitle, t.startEmptyBody, [
+      { text: t.cancel, style: 'cancel' },
+      {
+        text: t.startEmpty,
+        onPress: () => {
+          if (!startEmpty()) Alert.alert(t.didNotWork, t.tryAgain);
         },
-      ],
-    );
+      },
+    ]);
 
   return (
     <View style={{ flex: 1, backgroundColor: p.paper }}>
@@ -78,12 +75,12 @@ export default function TodayScreen() {
       >
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
-            <Title color={p.ink}>Today</Title>
+            <Title color={p.ink}>{t.today}</Title>
             <Text style={{ color: p.faded, fontSize: 15 }}>{longDay(today)}</Text>
           </View>
-          <IconButton icon="search" label="Find a lot" onPress={() => go('/lots')} />
-          <IconButton icon="list" label="Farm setup" onPress={() => go('/setup')} />
-          <IconButton icon="settings" label="Settings" onPress={() => go('/settings')} />
+          <IconButton icon="search" label={t.findLot} onPress={() => go('/lots')} />
+          <IconButton icon="list" label={t.titleFarmSetup} onPress={() => go('/setup')} />
+          <IconButton icon="settings" label={t.titleSettings} onPress={() => go('/settings')} />
         </View>
 
         {blocked ? (
@@ -91,19 +88,21 @@ export default function TodayScreen() {
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
               <Glyph name="warning" size={20} color={p.cull} />
               <Text style={{ flex: 1, color: p.ink, fontSize: 17, fontWeight: '700' }}>
-                The saved log could not be read
+                {t.logUnreadableTitle}
               </Text>
             </View>
-            <Text style={{ color: p.faded, fontSize: 15 }}>
-              Nothing is written over it. It stays on this device.
-            </Text>
-            <QuietAction label="Start empty" icon="restore" onPress={startOver} />
+            <Text style={{ color: p.faded, fontSize: 15 }}>{t.logUnreadableBody}</Text>
+            <QuietAction label={t.startEmpty} icon="restore" onPress={startOver} />
           </Sheet>
         ) : null}
 
         <View
           accessible
-          accessibilityLabel={`${formatWeight(total, unit)} weighed today, ${plural(crates.length, 'crate')}, ${plural(todays.length, 'lot')}`}
+          accessibilityLabel={t.weighedTodaySpoken(
+            formatWeight(total, unit),
+            crates.length,
+            todays.length,
+          )}
           style={{ borderBottomWidth: 2, borderColor: p.ink, paddingBottom: 12 }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8, flexWrap: 'wrap' }}>
@@ -120,23 +119,19 @@ export default function TodayScreen() {
               {unit}
             </Stamp>
           </View>
-          <Text
-            style={{ color: p.faded, fontSize: 16 }}
-          >{`net · ${plural(crates.length, 'crate')} · ${plural(todays.length, 'lot')}`}</Text>
+          <Text style={{ color: p.faded, fontSize: 16 }}>
+            {t.netSummary(crates.length, todays.length)}
+          </Text>
         </View>
 
         <SavedBar />
 
         {!ready && !blocked ? (
-          <Empty
-            icon="area"
-            title="No beds or crops yet"
-            hint="Name a bed and a crop. Then weigh the first crate."
-          >
+          <Empty icon="area" title={t.noBedsOrCropsTitle} hint={t.noBedsOrCropsHint}>
             <QuietAction
-              label="Set up"
+              label={t.setUp}
               icon="add"
-              spoken="Set up beds and crops"
+              spoken={t.setUpSpoken}
               onPress={() => go('/setup')}
             />
           </Empty>
@@ -144,20 +139,16 @@ export default function TodayScreen() {
 
         {todays.length > 0 ? (
           <View style={{ gap: 8 }}>
-            <ColumnHead>Today's lots</ColumnHead>
+            <ColumnHead>{t.todaysLots}</ColumnHead>
             {todays.map(tag)}
           </View>
         ) : ready ? (
-          <Empty
-            icon="scale"
-            title="Nothing weighed today"
-            hint="Each crate joins the lot of its crop and day."
-          />
+          <Empty icon="scale" title={t.nothingTodayTitle} hint={t.nothingTodayHint} />
         ) : null}
 
         {waiting.length > 0 ? (
           <View style={{ gap: 8 }}>
-            <ColumnHead>Still to send</ColumnHead>
+            <ColumnHead>{t.stillToSend}</ColumnHead>
             {waiting.map(tag)}
           </View>
         ) : null}
@@ -173,7 +164,7 @@ export default function TodayScreen() {
         }}
       >
         <MainAction
-          label="Weigh crate"
+          label={t.weighCrate}
           icon="scale"
           onPress={() => go('/weigh')}
           disabled={!ready || blocked}

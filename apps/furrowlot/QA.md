@@ -82,3 +82,12 @@ A separate agent, read-only, tried to break commit `970ec35c` and compared it wi
 - App Store listing in 38 locales (`store-locales.cjs`, with What's New) and a Play listing (`store/play.json`). Screens stay in English and every listing says so. Native review of translations: not checked.
 - App Store header and search banners from Codex image_gen in `store/banners/` (see `docs/improvements/art-log.md`).
 - Physical devices, independent review: not run (founder waiver 2026-12-12). No new simulator capture; the store pictures are the 2026-12-25 demo-build captures.
+
+## App-improve run 2027-01-01 18:02 +07 (still 1.0.1, build 2)
+
+- Screens in 34 languages (`src/i18n/`), picked from the phone's language; `CFBundleLocalizations` lists all 34. `tests/i18n.test.mjs` checks every locale has every key, no empty string, the same function arity, and locale picking. Native review: not done. RTL (Arabic, Hebrew), text expansion and button fit: not seen on a screen.
+- Weigh's Harvest day row pages back a week at a time ("Earlier"/"Later"), closing the rest of finding 26 without a date picker (`harvestWeek`, `weekOf`, tested).
+- Crate tag: the lot code full screen from the saved bar or a lot (`app/tag.tsx`, `tagFontSize` tested). Not seen on a screen.
+- Records shows how long ago a copy file was last made, with a clock or a warning symbol and words (`copyAge`, tested; `lastCopyAt` in settings, older settings load as null). The share sheet does not report a cancel, so the words say "made", not "kept".
+- Store listings in 38 locales no longer say the screens are English; What's New lists the five changes.
+- Physical devices, independent review: not run (founder waiver 2026-12-12). No simulator capture this run.

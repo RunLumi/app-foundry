@@ -5,6 +5,7 @@ import { formatWeight } from '../domain/weight.ts';
 import { Mark } from './kit.tsx';
 import { CORNER, usePaint } from './theme.ts';
 import { Glyph, Stamp, Text } from './type.tsx';
+import { t } from '../i18n/index.ts';
 
 /**
  * A lot drawn as the tag tied to its crate: a punched hole at the leading end, the code stamped large, the crop
@@ -27,12 +28,17 @@ export function LotTag({
 }) {
   const p = usePaint();
   const left = formatWeight(lot.leftG, unit);
-  const state = lot.leftG > 0 ? `${left} not sent` : 'all sent';
+  const spelled = code.split('').join(' ');
+  const net = formatWeight(lot.netG, unit);
+  const spoken =
+    lot.leftG > 0
+      ? t.lotTagLeftSpoken(spelled, crop, when, net, left)
+      : t.lotTagSentSpoken(spelled, crop, when, net);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Lot ${code.split('').join(' ')}, ${crop}, ${when}, ${formatWeight(lot.netG, unit)}, ${state}`}
+      accessibilityLabel={spoken}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -68,10 +74,12 @@ export function LotTag({
         >{`${crop} · ${when} · ${formatWeight(lot.netG, unit)}`}</Text>
       </View>
       {lot.leftG > 0 ? (
-        <Mark tone="tag" icon="clock">{`${left} left`}</Mark>
+        <Mark tone="tag" icon="clock">
+          {t.leftWeight(left)}
+        </Mark>
       ) : (
         <Mark tone="leaf" icon="done">
-          All sent
+          {t.allSent}
         </Mark>
       )}
       <Glyph name="chevronRight" size={14} color={p.faded} />

@@ -23,6 +23,9 @@ const clock = (ms: number): string => {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 };
 
+// Column headers stay in English whatever the app's language: they are the file format (tests pin it), so a
+// spreadsheet or script built on one export keeps working after the phone's language changes.
+
 /** Every crate weighed, oldest first. Bed lengths are in metres whatever the app shows, as they were when weighed. */
 export function picksCSV(farm: Farm, unit: WeightUnit): string {
   const beds = new Map(farm.beds.map((b) => [b.id, b]));

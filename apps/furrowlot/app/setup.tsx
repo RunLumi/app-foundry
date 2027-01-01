@@ -11,6 +11,7 @@ import { ColumnHead, Hint, IconButton, Line, QuietAction, Sheet } from '../src/u
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Text } from '../src/ui/type.tsx';
 import { KINDS } from '../src/words.ts';
+import { t, type Strings } from '../src/i18n/index.ts';
 
 type Kind = 'bed' | 'crop' | 'container' | 'outlet';
 interface Row {
@@ -26,7 +27,7 @@ interface Group {
   readonly add: string;
   readonly hint: string;
   readonly icon: IconName;
-  readonly restore: (farm: Farm, id: string) => Farm;
+  readonly restore: (farm: Farm, id: string, s?: Strings) => Farm;
   readonly rows: readonly Row[];
 }
 
@@ -38,9 +39,9 @@ export default function SetupScreen() {
   const groups: readonly Group[] = [
     {
       kind: 'bed',
-      title: 'Beds',
-      add: 'Add bed',
-      hint: 'Where crates come from.',
+      title: t.beds,
+      add: t.addBed,
+      hint: t.bedsHint,
       icon: 'area',
       restore: restoreBed,
       rows: farm.beds.map((b) => ({
@@ -53,39 +54,39 @@ export default function SetupScreen() {
     },
     {
       kind: 'crop',
-      title: 'Crops',
-      add: 'Add crop',
-      hint: 'Each gets a three-letter code.',
+      title: t.crops,
+      add: t.addCrop,
+      hint: t.cropsHint,
       icon: 'leaf',
       restore: restoreCrop,
       rows: farm.crops.map((c) => ({
         id: c.id,
         title: c.name,
-        note: `Code ${c.code}`,
+        note: t.codeNote(c.code),
         icon: 'leaf',
         retired: c.retired,
       })),
     },
     {
       kind: 'container',
-      title: 'Containers',
-      add: 'Add container',
-      hint: 'Their empty weight comes off the scale.',
+      title: t.containersTitle,
+      add: t.addContainer,
+      hint: t.containersHint,
       icon: 'box',
       restore: restoreContainer,
       rows: farm.containers.map((c) => ({
         id: c.id,
         title: c.name,
-        note: `${formatWeight(c.tareG, settings.weight)} empty`,
+        note: t.emptyWeight(formatWeight(c.tareG, settings.weight)),
         icon: 'box',
         retired: c.retired,
       })),
     },
     {
       kind: 'outlet',
-      title: 'Destinations',
-      add: 'Add destination',
-      hint: 'Markets, kitchens, the compost heap.',
+      title: t.destinations,
+      add: t.addDestination,
+      hint: t.destinationsHint,
       icon: 'truck',
       restore: restoreOutlet,
       rows: farm.outlets.map((o) => ({
@@ -133,7 +134,7 @@ export default function SetupScreen() {
                     title={r.title}
                     note={r.note}
                     onPress={() => go({ pathname: '/entry', params: { kind: g.kind, id: r.id } })}
-                    spoken={`${r.title}, ${r.note}, edit`}
+                    spoken={t.editRowSpoken(r.title, r.note)}
                     last={i === live.length - 1}
                   />
                 ))}
@@ -144,7 +145,7 @@ export default function SetupScreen() {
       })}
       {deleted.length > 0 ? (
         <View style={{ gap: 6 }}>
-          <ColumnHead>Deleted, still in records</ColumnHead>
+          <ColumnHead>{t.deletedInRecords}</ColumnHead>
           <Sheet>
             {deleted.map(({ g, r }, i) => (
               <Line
@@ -155,9 +156,9 @@ export default function SetupScreen() {
                 end={
                   <IconButton
                     icon="restore"
-                    label={`Restore ${r.title}`}
+                    label={t.restore(r.title)}
                     onPress={() => {
-                      act((f) => g.restore(f, r.id));
+                      act((f) => g.restore(f, r.id, t));
                     }}
                   />
                 }
@@ -165,9 +166,7 @@ export default function SetupScreen() {
               />
             ))}
           </Sheet>
-          <Text style={{ color: p.faded, fontSize: 14 }}>
-            Restore one to offer it for new crates again.
-          </Text>
+          <Text style={{ color: p.faded, fontSize: 14 }}>{t.restoreHint}</Text>
         </View>
       ) : null}
     </ScrollView>

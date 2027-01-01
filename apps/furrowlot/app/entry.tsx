@@ -21,7 +21,6 @@ import {
 } from '../src/domain/farm.ts';
 import { OUTLET_KINDS, type Farm, type OutletKind } from '../src/domain/types.ts';
 import {
-  AMBIGUOUS,
   ambiguousNumber,
   keptLength,
   keptWeight,
@@ -37,14 +36,9 @@ import { ColumnHead, Field, IconButton, MainAction, TagRow } from '../src/ui/kit
 import { sides, usePaint } from '../src/ui/theme.ts';
 import { Text } from '../src/ui/type.tsx';
 import { KINDS } from '../src/words.ts';
+import { t, type ItemKind } from '../src/i18n/index.ts';
 
-type Kind = 'bed' | 'crop' | 'container' | 'outlet';
-const WORDS: Readonly<Record<Kind, { one: string; placeholder: string }>> = {
-  bed: { one: 'bed', placeholder: 'North 3' },
-  crop: { one: 'crop', placeholder: 'Carrots' },
-  container: { one: 'container', placeholder: 'Green crate' },
-  outlet: { one: 'destination', placeholder: 'Saturday market' },
-};
+type Kind = ItemKind;
 const isKind = (v: unknown): v is Kind =>
   v === 'bed' || v === 'crop' || v === 'container' || v === 'outlet';
 
@@ -92,19 +86,17 @@ export default function EntryScreen() {
       // Untouched text keeps the stored length, so a bed opened in feet is not saved a centimetre off.
       const lengthCm = keptLength(length, settings.length, bed?.lengthCm ?? null);
       if (lengthCm === null)
-        throw new RangeError(ambiguousNumber(length) ? AMBIGUOUS : 'Give the bed a length.');
-      return saveBed(f, { ...base, lengthCm }, today);
+        throw new RangeError(ambiguousNumber(length) ? t.ambiguousNumber : t.needBedLength);
+      return saveBed(f, { ...base, lengthCm }, today, t);
     }
-    if (kind === 'crop') return saveCrop(f, { ...base, code: shownCode.toUpperCase() });
+    if (kind === 'crop') return saveCrop(f, { ...base, code: shownCode.toUpperCase() }, t);
     if (kind === 'container') {
       const tareG = keptWeight(tare, settings.weight, container?.tareG ?? null);
       if (tareG === null)
-        throw new RangeError(
-          ambiguousNumber(tare) ? AMBIGUOUS : 'Give the empty weight of the container.',
-        );
-      return saveContainer(f, { ...base, tareG });
+        throw new RangeError(ambiguousNumber(tare) ? t.ambiguousNumber : t.needContainerWeight);
+      return saveContainer(f, { ...base, tareG }, t);
     }
-    return saveOutlet(f, { ...base, kind: outletKind }, today);
+    return saveOutlet(f, { ...base, kind: outletKind }, today, t);
   };
   const save = (): void => {
     if (!act(change)) return;
@@ -127,22 +119,16 @@ export default function EntryScreen() {
       container: removeContainer,
       outlet: removeOutlet,
     }[kind];
-    Alert.alert(
-      `Delete ${existing.name}?`,
-      used
-        ? 'It stays in the records it is part of. It is no longer offered for new entries.'
-        : 'It is not in any record yet.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            if (act((f) => drop(f, existing.id))) back();
-          },
+    Alert.alert(t.deleteNameTitle(existing.name), used ? t.deleteUsedBody : t.deleteUnusedBody, [
+      { text: t.cancel, style: 'cancel' },
+      {
+        text: t.delete,
+        style: 'destructive',
+        onPress: () => {
+          if (act((f) => drop(f, existing.id))) back();
         },
-      ],
-    );
+      },
+    ]);
   };
 
   return (
@@ -153,13 +139,13 @@ export default function EntryScreen() {
     >
       <Stack.Screen
         options={{
-          title: existing ? `Edit ${WORDS[kind].one}` : `New ${WORDS[kind].one}`,
+          title: existing ? t.item[kind].editTitle : t.item[kind].newTitle,
           headerRight:
             existing && !existing.retired
               ? () => (
                   <IconButton
                     icon="delete"
-                    label={`Delete ${WORDS[kind].one}`}
+                    label={t.item[kind].deleteLabel}
                     color={p.cull}
                     onPress={remove}
                   />
@@ -172,10 +158,10 @@ export default function EntryScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <Field
-          label="Name"
+          label={t.name}
           defaultValue={name}
           onChangeText={setName}
-          placeholder={WORDS[kind].placeholder}
+          placeholder={t.item[kind].placeholder}
           maxLength={MAX_NAME}
           autoFocus={!existing}
           autoCapitalize="sentences"
@@ -183,7 +169,7 @@ export default function EntryScreen() {
         />
         {kind === 'bed' ? (
           <Field
-            label="Length"
+            label={t.length}
             unit={settings.length}
             defaultValue={length}
             onChangeText={setLength}
@@ -192,42 +178,36 @@ export default function EntryScreen() {
           />
         ) : null}
         {bed && used ? (
-          <Text style={{ color: p.faded, fontSize: 14 }}>
-            A new length counts for this season. Earlier seasons keep theirs.
-          </Text>
+          <Text style={{ color: p.faded, fontSize: 14 }}>{t.newLengthNote}</Text>
         ) : null}
         {existing?.retired ? (
-          <Text style={{ color: p.faded, fontSize: 14 }}>
-            Deleted. It stays in old records; restore it in Farm setup.
-          </Text>
+          <Text style={{ color: p.faded, fontSize: 14 }}>{t.deletedNote}</Text>
         ) : null}
         {kind === 'crop' ? (
           <View style={{ gap: 6 }}>
             <Field
               key={codeField ?? `suggested-${shownCode}`}
-              label="Code on the crate"
+              label={t.codeLabel}
               defaultValue={shownCode}
-              onChangeText={(t) => {
+              onChangeText={(value) => {
                 if (codeField === null) setCodeField(`suggested-${shownCode}`);
                 setCodeTyped(true);
-                setCode(t.toUpperCase());
+                setCode(value.toUpperCase());
               }}
-              placeholder="CAR"
+              placeholder={t.codePlaceholder}
               maxLength={3}
               autoCapitalize="characters"
               autoCorrect={false}
               editable={!codeFixed}
             />
             <Text style={{ color: p.faded, fontSize: 14 }}>
-              {codeFixed
-                ? 'Crates already carry this code, so it stays.'
-                : 'Three letters or digits. Lots read like CAR-0715.'}
+              {codeFixed ? t.codeFixedNote : t.codeHelp}
             </Text>
           </View>
         ) : null}
         {kind === 'container' ? (
           <Field
-            label="Weight when empty"
+            label={t.emptyWeightLabel}
             unit={settings.weight}
             defaultValue={tare}
             onChangeText={setTare}
@@ -237,9 +217,9 @@ export default function EntryScreen() {
         ) : null}
         {kind === 'outlet' ? (
           <View style={{ gap: 6 }}>
-            <ColumnHead>Kind</ColumnHead>
+            <ColumnHead>{t.kind}</ColumnHead>
             <TagRow
-              name="Kind of destination"
+              name={t.kindName}
               value={outletKind}
               onChange={setOutletKind}
               choices={OUTLET_KINDS.map((k) => ({
@@ -249,13 +229,11 @@ export default function EntryScreen() {
               }))}
             />
             {outlet && used ? (
-              <Text style={{ color: p.faded, fontSize: 14 }}>
-                A new kind counts for this season. Earlier seasons keep theirs.
-              </Text>
+              <Text style={{ color: p.faded, fontSize: 14 }}>{t.newKindNote}</Text>
             ) : null}
           </View>
         ) : null}
-        <MainAction label="Save" icon="check" spoken={`Save ${WORDS[kind].one}`} onPress={save} />
+        <MainAction label={t.save} icon="check" spoken={t.item[kind].saveSpoken} onPress={save} />
       </ScrollView>
     </KeyboardAvoidingView>
   );

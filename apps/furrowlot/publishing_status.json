@@ -4,21 +4,21 @@
   "bundle_id": "app.runlumi.tiniapps.furrowlot",
   "version": "1.0.1",
   "build": "2",
-  "commit": "1b49f717",
+  "commit": "1befd90f",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-31T14:00:00+07:00",
+  "updated_at": "2027-01-01T19:40:00+07:00",
   "stores": {
     "app_store": {
       "status": "live",
       "published": true,
       "store_id": "6851717116",
       "reason_code": null,
-      "reason": "1.0.0 (1) is READY_FOR_SALE (App Store Connect API, read 2026-12-31 13:40 +07). 1.0.1 (2) is prepared by app-improve run 20261231-1312: older harvest days on Weigh, VoiceOver lot code, a notice when notifications are blocked, 38 translated listings and App Store banners. Screen check, device QA, rubric scores, native review of translations and rival comparison: not checked (owner's rule of 2026-12-25).",
-      "next_action": "Build 1.0.1 (2) from main with local-build.sh, push the listing, upload the banners and submit (see docs/release-queue.md).",
+      "reason": "1.0.0 (1) is READY_FOR_SALE. 1.0.1 (2) submitted 2027-01-01 19:38 +07 and WAITING_FOR_REVIEW (app-improve run 20270101-1802): screens in 34 languages, earlier harvest weeks, crate tag, copy age, older harvest days, VoiceOver lot code, blocked-notification note, 38 listings and both banners. Screen check, device QA, native review of translations: not checked.",
+      "next_action": "Wait for App Review of 1.0.1 (2); it releases itself after approval.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-31T13:40:00+07:00"
+      "checked_at": "2027-01-01T19:38:00+07:00"
     },
     "google_play": {
       "status": "blocked",

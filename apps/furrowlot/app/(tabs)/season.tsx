@@ -12,7 +12,8 @@ import { Records } from '../../src/ui/Records.tsx';
 import { sides, usePaint } from '../../src/ui/theme.ts';
 import { Glyph, Stamp, Text, Title } from '../../src/ui/type.tsx';
 import { useToday } from '../../src/useToday.ts';
-import { KINDS, percent, plural } from '../../src/words.ts';
+import { KINDS, percent } from '../../src/words.ts';
+import { t } from '../../src/i18n/index.ts';
 
 /** The season so far: what came off the field, by crop, and where it ended up. */
 export default function SeasonScreen() {
@@ -25,8 +26,8 @@ export default function SeasonScreen() {
   const seasons = seasonsOf(farm, current);
   const [chosen, setChosen] = useState<number>(current);
   const season = seasons.includes(chosen) ? chosen : current;
-  const t = seasonTotals(farm, season);
-  const most = Math.max(1, ...t.byCrop.map((c) => c.grams));
+  const totals = seasonTotals(farm, season);
+  const most = Math.max(1, ...totals.byCrop.map((c) => c.grams));
 
   return (
     <ScrollView
@@ -38,26 +39,25 @@ export default function SeasonScreen() {
         gap: 20,
       }}
     >
-      <Title color={p.ink}>{`Season ${season}`}</Title>
+      <Title color={p.ink}>{t.seasonTitle(season)}</Title>
       {seasons.length > 1 ? (
         <TagRow
-          name="Season"
+          name={t.season}
           value={season}
           onChange={setChosen}
           choices={seasons.map((s) => ({ value: s, label: String(s) }))}
         />
       ) : null}
-      {t.harvestedG === 0 ? (
-        <Empty
-          icon="chart"
-          title="Nothing weighed yet"
-          hint="Totals build up from the crates you weigh."
-        />
+      {totals.harvestedG === 0 ? (
+        <Empty icon="chart" title={t.nothingWeighedTitle} hint={t.nothingWeighedHint} />
       ) : (
         <>
           <View
             accessible
-            accessibilityLabel={`${formatWeight(t.harvestedG, unit)} harvested on ${plural(t.days, 'day')}`}
+            accessibilityLabel={t.harvestedSpoken(
+              formatWeight(totals.harvestedG, unit),
+              totals.days,
+            )}
             style={{ borderBottomWidth: 2, borderColor: p.ink, paddingBottom: 12 }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
@@ -68,21 +68,19 @@ export default function SeasonScreen() {
                 adjustsFontSizeToFit
                 style={{ flexShrink: 1 }}
               >
-                {weightText(t.harvestedG, unit)}
+                {weightText(totals.harvestedG, unit)}
               </Stamp>
               <Stamp size={22} color={p.faded} style={{ paddingBottom: 8 }}>
                 {unit}
               </Stamp>
             </View>
-            <Text
-              style={{ color: p.faded, fontSize: 16 }}
-            >{`net · ${plural(t.days, 'harvest day')}`}</Text>
+            <Text style={{ color: p.faded, fontSize: 16 }}>{t.netHarvestDays(totals.days)}</Text>
           </View>
 
           <View style={{ gap: 12 }}>
-            <ColumnHead>By crop</ColumnHead>
-            {t.byCrop.map((c) => {
-              const name = farm.crops.find((x) => x.id === c.cropId)?.name ?? 'Unknown crop';
+            <ColumnHead>{t.byCrop}</ColumnHead>
+            {totals.byCrop.map((c) => {
+              const name = farm.crops.find((x) => x.id === c.cropId)?.name ?? t.unknownCrop;
               return (
                 <View
                   key={c.cropId}
@@ -120,10 +118,10 @@ export default function SeasonScreen() {
           </View>
 
           <View style={{ gap: 4 }}>
-            <ColumnHead>Where it went</ColumnHead>
+            <ColumnHead>{t.whereItWent}</ColumnHead>
             {OUTLET_KINDS.map((kind) => {
-              const grams = t.byKind[kind];
-              const share = t.harvestedG > 0 ? grams / t.harvestedG : 0;
+              const grams = totals.byKind[kind];
+              const share = totals.harvestedG > 0 ? grams / totals.harvestedG : 0;
               return (
                 <View
                   key={kind}
@@ -154,22 +152,26 @@ export default function SeasonScreen() {
               );
             })}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 10 }}>
-              {t.unsentG > 0 ? (
-                <Mark tone="tag" icon="clock">{`${formatWeight(t.unsentG, unit)} not sent`}</Mark>
+              {totals.unsentG > 0 ? (
+                <Mark tone="tag" icon="clock">
+                  {t.notSentWeight(formatWeight(totals.unsentG, unit))}
+                </Mark>
               ) : (
                 <Mark tone="leaf" icon="done">
-                  Everything sent
+                  {t.everythingSent}
                 </Mark>
               )}
-              {t.byKind.culled > 0 ? (
-                <Mark tone="cull" icon="refuse">{`${percent(t.culledShare)} culled`}</Mark>
+              {totals.byKind.culled > 0 ? (
+                <Mark tone="cull" icon="refuse">
+                  {t.culledShare(percent(totals.culledShare))}
+                </Mark>
               ) : null}
             </View>
           </View>
           <QuietAction
-            label="All lots"
+            label={t.allLots}
             icon="search"
-            spoken="All lots, find one by code or destination"
+            spoken={t.allLotsSpoken}
             onPress={() => go('/lots')}
           />
         </>

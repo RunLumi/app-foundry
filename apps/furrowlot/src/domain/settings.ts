@@ -18,6 +18,8 @@ export interface AppSettings {
   /** The one-time question about notes has been put. */
   readonly nudgeAsked: boolean;
   readonly lastOpenAt: number;
+  /** When Keep a copy last made a file, ms since epoch; null if never. */
+  readonly lastCopyAt: number | null;
   readonly log: NudgeLog;
 }
 
@@ -27,6 +29,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   nudges: { unsent: false, bed: false, week: false, hour: 7 },
   nudgeAsked: false,
   lastOpenAt: 0,
+  lastCopyAt: null,
   log: EMPTY_LOG,
 };
 
@@ -104,6 +107,7 @@ export function parseSettings(raw: string | null, region: string | null = null):
     nudges: { unsent: n.unsent === true, bed: n.bed === true, week: n.week === true, hour },
     nudgeAsked: r.nudgeAsked === true,
     lastOpenAt: when(r.lastOpenAt) ? r.lastOpenAt : 0,
+    lastCopyAt: when(r.lastCopyAt) ? r.lastCopyAt : null,
     log: log(r.log),
   };
 }

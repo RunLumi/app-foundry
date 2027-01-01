@@ -1,3 +1,5 @@
+import { en } from '../i18n/locales/en.ts';
+import type { BackupParts, Strings } from '../i18n/types.ts';
 import { isDay } from './dates.ts';
 import { CODE, LIMITS, MAX_COUNT, MAX_LOT_GRAMS, MAX_NAME, MAX_TARE } from './farm.ts';
 import { lotKey, pickNet } from './lots.ts';
@@ -20,29 +22,40 @@ const VERSION = 1;
 export const MAX_BACKUP_BYTES = 40 * 1024 * 1024;
 type Raw = Record<string, unknown>;
 
-function need(ok: boolean, what: string): asserts ok {
-  if (!ok) throw new RangeError(`This file is not a usable Furrowlot backup (${what}).`);
+type Part = keyof BackupParts;
+/** Which part of a backup is wrong; `parseBackup` words it again in the language asked for. */
+class BadPart extends RangeError {
+  readonly part: Part;
+  constructor(part: Part) {
+    super(en.backupUnusable(en.backupParts[part]));
+    this.part = part;
+  }
 }
-function record(v: unknown, what: string): Raw {
+function need(ok: boolean, what: Part): asserts ok {
+  if (!ok) throw new BadPart(what);
+}
+function record(v: unknown, what: Part): Raw {
   need(typeof v === 'object' && v !== null && !Array.isArray(v), what);
   return v as Raw;
 }
-const text = (v: unknown, what: string): string => {
+const text = (v: unknown, what: Part): string => {
   need(typeof v === 'string' && v.trim() !== '' && v.length <= MAX_NAME, what);
   return v;
 };
-const id = (v: unknown, what: string): string => {
+const id = (v: unknown, what: Part): string => {
   need(typeof v === 'string' && v !== '' && v.length <= 80 && !v.includes('|'), what);
   return v;
 };
-const whole = (v: unknown, min: number, max: number, what: string): number => {
+const whole = (v: unknown, min: number, max: number, what: Part): number => {
   need(typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max, what);
   return v;
 };
-const flag = (v: unknown, what: string): boolean => {
+const flag = (v: unknown, what: Part): boolean => {
   need(typeof v === 'boolean', what);
   return v;
 };
+type ItemPart = 'bed' | 'crop' | 'container' | 'destination';
+type IdPart = ItemPart | 'crate' | 'sent entry';
 /** The first moment of 2200: later than any day the log accepts. */
 export const MAX_TIME = Date.UTC(2200, 0, 1);
 const time = (v: unknown): number => {
@@ -53,11 +66,11 @@ const day = (v: unknown): string => {
   need(isDay(v), 'day');
   return v;
 };
-const list = (v: unknown, max: number, what: string): unknown[] => {
+const list = (v: unknown, max: number, what: Part): unknown[] => {
   need(Array.isArray(v) && v.length <= max, what);
   return v;
 };
-const listed = (r: Raw, what: string) => ({
+const listed = (r: Raw, what: ItemPart) => ({
   id: id(r.id, `${what} id`),
   name: text(r.name, `${what} name`),
   retired: flag(r.retired, `${what} retired`),
@@ -116,7 +129,7 @@ export function parseDispatch(v: unknown): Dispatch {
   };
 }
 
-const ids = (items: readonly { readonly id: string }[], what: string): Set<string> => {
+const ids = (items: readonly { readonly id: string }[], what: IdPart): Set<string> => {
   const set = new Set(items.map((i) => i.id));
   need(set.size === items.length, `repeated ${what}`);
   return set;
@@ -166,13 +179,21 @@ export const backupText = (farm: Farm, now: Date): string =>
   JSON.stringify({ app: APP, version: VERSION, savedAt: now.toISOString(), farm });
 
 /** The farm in a backup file, or a RangeError that says what is wrong. Nothing partial is ever returned. */
-export function parseBackup(raw: string): Farm {
+export function parseBackup(raw: string, s: Strings = en): Farm {
   let doc: unknown;
   try {
     doc = JSON.parse(raw);
   } catch {
-    throw new RangeError('This file is not a Furrowlot backup.');
+    throw new RangeError(s.notABackup);
   }
+  try {
+    return fromDocument(doc);
+  } catch (e) {
+    if (e instanceof BadPart) throw new RangeError(s.backupUnusable(s.backupParts[e.part]));
+    throw e;
+  }
+}
+function fromDocument(doc: unknown): Farm {
   const d = record(doc, 'not a backup');
   need(d.app === APP, 'made by another app');
   need(d.version === VERSION, 'made by a newer version');

@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 import { tick } from '../haptics.ts';
 import { CORNER, usePaint } from './theme.ts';
 import { Glyph, Stamp } from './type.tsx';
+import { t } from '../i18n/index.ts';
 
 const ROWS: readonly (readonly string[])[] = [
   ['1', '2', '3'],
@@ -35,8 +36,8 @@ export function Keypad({
               }}
               onLongPress={key === 'back' ? () => onKey('clear') : undefined}
               accessibilityRole="button"
-              accessibilityLabel={key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key}
-              accessibilityHint={key === 'back' ? 'Hold to clear' : undefined}
+              accessibilityLabel={key === 'back' ? t.delete : key === '.' ? t.decimalPoint : key}
+              accessibilityHint={key === 'back' ? t.holdToClear : undefined}
               style={({ pressed }) => ({
                 flex: 1,
                 height: keyHeight,

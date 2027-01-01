@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { planNudge, settleNudges } from '../domain/nudges.ts';
 import { getSnapshot, setSettings } from '../store.ts';
+import { t } from '../i18n/index.ts';
 
 const CHANNEL = 'farm-notes';
 
@@ -20,7 +21,7 @@ export async function requestNudgePermission(): Promise<boolean> {
   try {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync(CHANNEL, {
-        name: 'Farm notes',
+        name: t.channelName,
         importance: Notifications.AndroidImportance.DEFAULT,
       });
     }
@@ -79,6 +80,7 @@ export function refreshNudge(opened = false, held = false): void {
             lastOpenAt,
             log,
             units: { weight: settings.weight, length: settings.length },
+            strings: t,
           })
         : null;
       if (plan) {
