@@ -1,0 +1,43 @@
+{
+  "product": "Clicktick",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.clicktick",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2027-01-01T11:20:00+07:00",
+  "checks_not_run": [
+    "screen check on a simulator or device: not checked",
+    "physical-device QA: not checked (founder waiver 2026-12-12; owner rule 2026-12-25)",
+    "rubric scores: not checked",
+    "user tests: not checked",
+    "native review of translations: not checked",
+    "side-by-side run against rivals: not checked"
+  ],
+  "stores": {
+    "app_store": {
+      "status": "building",
+      "published": false,
+      "store_id": null,
+      "reason_code": null,
+      "reason": "First build in cycle run 20270101-1029; no App Store Connect record yet.",
+      "next_action": "Register the bundle ID, create the record, build, screenshots, banners, submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-01T11:20:00+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "store_limit",
+      "reason": "Play Console's weekly limit for creating new apps holds until 2027-01-02 (seen 2026-12-26 and recorded by every run since).",
+      "next_action": "Create the Play app on or after 2027-01-02, upload the signed bundle and send it for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}

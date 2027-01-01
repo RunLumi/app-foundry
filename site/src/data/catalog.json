@@ -5,7 +5,7 @@
     "title": "Septic & Well Log: Acrefolio",
     "tagline": "Home service & upkeep dates",
     "descriptionShort": "Septic pump-outs, well tests, propane and generator service: see what is overdue and keep every record on your phone.",
-    "description": "Acrefolio keeps the service history for the systems behind a rural home — septic tank, private well, propane, generator, sump pump and water softener — in one place on your phone.\n\n• See what's overdue and what's due in the next 30 days at a glance\n• Log every pump-out, test and repair with date, contractor, cost and notes\n• Set your own repeat interval or next date for each system\n• No account. Your records stay on your device.\n\nAcrefolio Pro adds more systems, due-date reminders, CSV export for buyers and inspectors, and backup & restore.\n\nAcrefolio is a record keeper. It does not give water-safety, health or code-compliance advice.\n\nAcrefolio Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/acrefolio/privacy/",
+    "description": "Acrefolio keeps the service history for the systems behind a rural home — septic tank, private well, propane, generator, sump pump and water softener — in one place on your phone.\n\n• See what's overdue and what's due in the next 30 days at a glance\n• Log every pump-out, test and repair with date, contractor, cost and notes\n• Set your own repeat interval or next date for each system\n• Screens and reminders in 34 languages, following your phone's language\n• No account. Your records stay on your device.\n\nAcrefolio Pro adds more systems, due-date reminders, CSV export for buyers and inspectors, and backup & restore.\n\nAcrefolio is a record keeper. It does not give water-safety, health or code-compliance advice.\n\nAcrefolio Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/acrefolio/privacy/",
     "keywords": [
       "tank",
       "pump out",
@@ -62,7 +62,7 @@
     "title": "Arraytag: Solar Serial Map",
     "tagline": "Panel serials on a roof layout",
     "descriptionShort": "Scan a module, and its serial lands on the roof drawing. The frame moves to the next place. Any brand, no account, no signal needed.",
-    "description": "Three years from now, module 7 on string B has a hot spot, and the maker wants its serial number. It is printed on the back, under the glass, on the roof.\n\nArraytag is for writing it down on the day when it was easy.\n\nDRAW THE ROOF\nRows, columns, upright or lying. Tap away the places where the chimney and the skylight are. A house can have twelve faces.\n\nFILL IT\nPick the first place and how you walk: in rows, back and forth, or down the columns. Scan, and the serial lands. The orange frame is already on the next place. The roof stays on screen the whole time, so you see where each one went.\n\nLabel facing the rail? Skip it. Torn? Type it: the beginning that its neighbors share is there already.\n\nLET IT DISAGREE\nThe same serial twice, a letter O among zeros, a module from another pallet, a place left empty, eleven modules on a string of twelve. Arraytag points at the place. You decide.\n\nHAND IT OVER\nA PDF with every face drawn and every serial listed, or a CSV for the office. If something is still open, the page says so.\n\nCOME BACK TO IT\nType the last digits of a serial and see which roof it is on. Swap a module, and the old serial stays in the history with day and reason.\n\nWHAT IT IS NOT\nIt does not talk to inverters or monitoring portals, import layouts, or sync between phones. It does not know whether a serial is genuine and gives no electrical or warranty advice. English only for now.\n\nYOUR ROOFS\nThey are stored on your phone and work without a signal. A backup file goes wherever you send it. Free, without ads or an account.\n\nWe do count how many people use the app: anonymous usage statistics (app opens, session length, feature counts) go to our own server. They are not linked to you and never hold a serial, a name or anything else you enter. Settings has the switch.",
+    "description": "Three years from now, module 7 on string B has a hot spot, and the maker wants its serial number. It is printed on the back, under the glass, on the roof.\n\nArraytag is for writing it down on the day when it was easy.\n\nDRAW THE ROOF\nRows, columns, upright or lying. Tap away the places where the chimney and the skylight are. A house can have twelve faces.\n\nFILL IT\nPick the first place and how you walk: in rows, back and forth, or down the columns. Scan, and the serial lands. The orange frame is already on the next place. The roof stays on screen the whole time, so you see where each one went.\n\nLabel facing the rail? Skip it. Torn? Type it: the beginning that its neighbors share is there already.\n\nLET IT DISAGREE\nThe same serial twice, a letter O among zeros, a module from another pallet, a place left empty, eleven modules on a string of twelve. Arraytag points at the place. You decide.\n\nHAND IT OVER\nA PDF with every face drawn and every serial listed, or a CSV for the office. If something is still open, the page says so.\n\nCOME BACK TO IT\nType the last digits of a serial and see which roof it is on. Swap a module, and the old serial stays in the history with day and reason.\n\nWHAT IT IS NOT\nIt does not talk to inverters or monitoring portals, import layouts, or sync between phones. It does not know whether a serial is genuine and gives no electrical or warranty advice. English only for now.\n\nYOUR ROOFS\nThey are stored on your phone and work without a signal. A backup file goes wherever you send it. Free, without ads or an account.",
     "keywords": [
       "photovoltaic",
       "module",
@@ -78,7 +78,7 @@
     ],
     "category": "Business",
     "descriptor": "Solar Serial Map",
-    "ascAppId": null,
+    "ascAppId": "6853750430",
     "bundleId": "app.runlumi.tiniapps.arraytag",
     "live": false,
     "color": "#E9EFF1"
@@ -161,7 +161,7 @@
     ],
     "category": "Business",
     "descriptor": "Upholstery Fabric",
-    "ascAppId": null,
+    "ascAppId": "6854799854",
     "bundleId": "app.runlumi.tiniapps.boltrun",
     "live": false,
     "color": "#E8EDEF"
@@ -186,7 +186,7 @@
     ],
     "category": "Travel",
     "descriptor": "Day Counter",
-    "ascAppId": null,
+    "ascAppId": "6849541935",
     "bundleId": "app.runlumi.tiniapps.borderbook",
     "live": false,
     "color": "#F4EFE6"
@@ -295,6 +295,33 @@
     "color": "#F7F3E3"
   },
   {
+    "id": "clicktick",
+    "name": "Clicktick",
+    "title": "Tally Counter: Clicktick",
+    "tagline": "Tap to count. Undo. History.",
+    "descriptionShort": "The whole screen is the button, so a fast thumb never drops a count. Every tap is logged: undo the last one, see your pace, and reset into history, not into nothing.",
+    "description": "A tally counter with the whole screen as its button.\n\nTouch the plate and it counts, on the touch itself, so a fast thumb never drops one. Each digit sits in its own window, like the wheels of a hand clicker. Nothing else ever appears on that screen: no ads, no pop-ups.\n\nEVERY TAP IS WRITTEN DOWN\nUndo takes back the last tap. The session shows how long it has run, how long since the last tap, and the pace per minute.\n\nRESET WITHOUT REGRET\nReset is a press-and-hold on its own button, away from the plate. It files the session in history with its start, end and total, and a banner offers Undo for six seconds. Deleting a counter asks first and says what will go.\n\nAS MANY COUNTERS AS YOU NEED\nPeople in, laps, rows, robins. Each has its own colour, a step of 1, 2, 5 or 10, and an optional goal with a progress bar.\n\nHISTORY AND CSV\nEvery saved session with date, duration, total and pace. Share one counter or everything as a CSV file for a spreadsheet, or make a backup file and restore it later.\n\nMADE FOR COUNTING WITHOUT LOOKING\nA light click on every count, which you can switch off. The screen stays on while a counter is open. VoiceOver users swipe up and down on the plate to count.\n\nNUDGES, ONLY IF YOU WANT THEM\nAfter your first saved session Clicktick offers a nudge now and then, about your own counts: a count left running, a goal within reach, the weekday you usually count on. At most every few days, and each kind can be switched off.\n\nIn 34 languages, light and dark. No account, no ads, no subscription; everything is free. Counts stay on your phone. Anonymous usage statistics (app opens, session length, feature counts, never what you count) go to our own server unless you turn them off in Settings.",
+    "keywords": [
+      "clicker",
+      "counter",
+      "click",
+      "people",
+      "lap",
+      "rep",
+      "headcount",
+      "knitting",
+      "row",
+      "inventory",
+      "offline"
+    ],
+    "category": "Utilities",
+    "descriptor": "Tally Counter",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.clicktick",
+    "live": false,
+    "color": "#F3EFE6"
+  },
+  {
     "id": "coilnote",
     "name": "CoilNote",
     "title": "CoilNote: HVAC Superheat Log",
@@ -327,28 +354,29 @@
     "name": "ColdHold",
     "title": "ColdHold: Food Temperature Log",
     "tagline": "Fridge, freezer & hot holding",
-    "descriptionShort": "Record fridge, freezer and hot-holding temperatures in two taps. Out-of-range readings need a corrective action and a recheck. Offline, no account.",
-    "description": "ColdHold is a clipboard for the walk-in door: a fast, honest temperature log for fridges, freezers, prep rails and hot holding.\n\n• Today's board shows which units are due for a check, with a thermometer scale on every row and the last reading marked on it\n• Record a temperature on a large keypad in a couple of taps; your initials are remembered on the device\n• You set each unit's limits. A reading outside them cannot be saved until you choose what you did about it from your own editable list, with a note\n• Offer yourself a recheck reminder in 30 minutes, and link the later reading as the recheck\n• Daily opening and closing checklists you define, ticked with initials and time, starting fresh every day\n• A day-by-day log of every reading, action and recheck; export CSV or share a text summary for any date range\n• Fahrenheit or Celsius, back up and restore, delete everything in Settings\n• No account, sensors or ads. Your records stay on your device and are not included in usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings.\n\nColdHold is a personal log of the temperatures and actions you enter. The limits are yours, and the starting values it suggests are common references only: confirm them with your local food code. It does not read sensors, does not decide what is safe, and is not an inspection or food-safety record.",
+    "descriptionShort": "Check every fridge, freezer and hot cabinet in one round. Out of range? Note what you did and recheck. Share the log as a PDF. Works offline, no account.",
+    "description": "ColdHold is the temperature log for your kitchen: fridges, freezers and hot holding, checked in one quick round.\n\n• Start a round and go from unit to unit: type the temperature, sign with your initials, next\n• Today's board shows what is out of range, what is due and what is fine, in words and color\n• You set the limits. A reading outside them cannot be saved until you note what you did about it\n• Get a reminder to recheck, and see the recheck next to the first reading\n• See the last 24 hours, 7 days or 30 days of each unit on a chart, with its limits drawn in\n• Share any dates as a clean PDF with a line to sign, or as CSV or plain text\n• Tick off opening and closing checklists with initials and time\n• Turn on reminders for checks that are due, inside your opening hours\n• Fahrenheit or Celsius, 71 languages, light and dark, large text\n• Back up, restore or delete everything in Settings\n\nNo account and no ads. Your records stay on your device and are not part of the usage statistics. ColdHold sends anonymous usage statistics (app opens, session length and feature counts) to our server by default; you can turn them off in Settings.\n\nColdHold is a log of what you enter. The limits are yours, and the suggested ones are common references to confirm with your local food code. It reads no sensors, does not decide what is safe, and is not an official food safety record.",
     "keywords": [
       "kitchen",
       "restaurant",
       "walk-in",
       "cooler",
-      "cafe",
+      "refrigerator",
+      "safety",
+      "sheet",
+      "pdf",
+      "book",
       "chef",
       "checklist",
-      "corrective",
-      "action",
-      "safety",
-      "thermometer",
-      "catering"
+      "catering",
+      "cafe"
     ],
     "category": "Productivity",
     "descriptor": "Food Temperature Log",
     "ascAppId": "6843360735",
     "bundleId": "app.runlumi.tiniapps.coldhold",
     "live": true,
-    "color": "#EEF3F8"
+    "color": "#F4F6F9"
   },
   {
     "id": "coreturn",
@@ -356,7 +384,7 @@
     "title": "Coreturn: Core Return Tracker",
     "tagline": "Core charges, windows, credits",
     "descriptionShort": "Every old alternator in the van is a deposit you already paid. See how much is out, which window ends next, and which credit never showed up.",
-    "description": "You bought a remanufactured starter. Forty-five dollars of the price was the core charge, and you get it back when the old starter goes back. If it goes back in time. If somebody remembers to credit it.\n\nCoreturn hangs a tag on every old part and follows the money until you have seen it.\n\nON THE BOARD\nOne figure at the top: what is still out on cores. Under it a bar, and the part of it that is at risk wears hazard stripes. At risk means that the return window ends within a few days, or has ended.\n\nTHREE BINS\nOn the job: the old part is still on the car.\nIn the van: it is off and needs a ride. Drop-off sorts the van by supplier, tightest window first.\nAwaiting credit: it is back, the money is not. A core stays here until you enter the credit. If less came back than you paid, the difference is kept.\n\nAT THE COUNTER\nOpen the supplier and turn the phone around: a plain statement of the returned cores still waiting for a credit, each with its day, receipt number and sum, and of credits that came up short. Or send it as text. Vehicles, jobs and notes are left out.\n\nWHEN A CORE IS GONE\nWindow missed, core refused, part kept: close it as lost with the reason. At the end of the year you see what came back, what came up short and what was lost, for each supplier.\n\nWHAT IT DOES NOT DO\nIt does not know core prices or supplier policies. You enter the charge and the window from your receipt. No receipt photos, no barcode scanning, no sync between phones, no invoices, no bookkeeping.\n\nYOUR RECORDS\nThey stay on your phone and need no signal. Make a backup file, restore it on another phone, or take everything out as CSV. There is no account, no advertising and nothing to buy.\n\nNudges are off until you say yes. The app sends anonymous usage statistics (app opens, session length and feature counts, never what you enter) to our own server. The switch is in Settings.",
+    "description": "You bought a remanufactured starter. Forty-five dollars of the price was the core charge, and you get it back when the old starter goes back. If it goes back in time. If somebody remembers to credit it.\n\nCoreturn hangs a tag on every old part and follows the money until you have seen it.\n\nON THE BOARD\nOne figure at the top: what is still out on cores. Under it a bar, and the part of it that is at risk wears hazard stripes. At risk means that the return window ends within a few days, or has ended.\n\nTHREE BINS\nOn the job: the old part is still on the car.\nIn the van: it is off and needs a ride. Drop-off sorts the van by supplier, tightest window first.\nAwaiting credit: it is back, the money is not. A core stays here until you enter the credit. If less came back than you paid, the difference is kept.\n\nAT THE COUNTER\nOpen the supplier and turn the phone around: a plain statement of the returned cores still waiting for a credit, each with its day, receipt number and sum, and of credits that came up short. Or send it as text. Vehicles, jobs and notes are left out.\n\nWHEN A CORE IS GONE\nWindow missed, core refused, part kept: close it as lost with the reason. At the end of the year you see what came back, what came up short and what was lost, for each supplier.\n\nWHAT IT DOES NOT DO\nIt does not know core prices or supplier policies. You enter the charge and the window from your receipt. No receipt photos, no barcode scanning, no sync between phones, no invoices, no bookkeeping.\n\nYOUR RECORDS\nThey stay on your phone and need no signal. Make a backup file, restore it on another phone, or take everything out as CSV. There is no account, no advertising and nothing to buy.\n\nNudges are off until you say yes. The app sends anonymous usage statistics (app opens, session length and feature counts, never what you enter) to our own server. The switch is in Settings. The screens are in English.",
     "keywords": [
       "auto parts",
       "mechanic",
@@ -371,7 +399,7 @@
     ],
     "category": "Business",
     "descriptor": "Core Return Tracker",
-    "ascAppId": null,
+    "ascAppId": "6851992339",
     "bundleId": "app.runlumi.tiniapps.coreturn",
     "live": false,
     "color": "#DDE2E5"
@@ -382,7 +410,7 @@
     "title": "Crateback: Crate Tracker",
     "tagline": "Returnable crates by customer",
     "descriptionShort": "Milk crates, bread trays, kegs: know whose door they are standing at and since when. Count at the door, send the slip, collect the oldest first.",
-    "description": "At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and \"Same as last\" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer's balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. The app sends us anonymous usage statistics (app opens, session length, feature counts, never your entries) unless you switch that off in Settings.",
+    "description": "At the loading bay: open Crateback and the round is in the order that matters, the customer with the oldest crates first. A stack of bars beside each name shows how much is standing there. Anyone past your waiting limit carries the number of days.\n\nAt the door: two boxes for each kind of crate. Out, back. One touch is one crate, a long press brings up a number pad, and \"Same as last\" repeats the previous delivery. Before you book, the slip tells you where it leaves the customer: holds 14, will hold 17. If they want it in writing, send that one stop as a text.\n\nWhen a crate is gone for good: count it as lost. It leaves the customer's balance and shows up in the yard, where every crate type is split into home, out and lost.\n\nWhen somebody disputes the number: open their docket. Each stop is there, and a voided one is struck through instead of erased. Send a statement for this month, last month or everything so far: what they held at the start, what moved, what they held at the end. Your private notes are left out.\n\nHow the waiting is counted: a returned crate is taken off the oldest delivery first. Fourteen out in November and six back leaves eight that have been out since November.\n\nGood to know before you install. The book lives on this one phone, with a backup file and a CSV for safe keeping, and it works in a cold store with no signal. Two drivers with two phones keep two books. You can note what a crate is worth to you, but Crateback handles no deposits or bills. It costs nothing and has no account and no advertising. Reminders are off until you say yes. Anonymous usage statistics are on until you turn them off in Settings.",
     "keywords": [
       "returnable",
       "container",
@@ -399,7 +427,7 @@
     ],
     "category": "Business",
     "descriptor": "Crate Tracker",
-    "ascAppId": null,
+    "ascAppId": "6851717563",
     "bundleId": "app.runlumi.tiniapps.crateback",
     "live": false,
     "color": "#F4F1EA"
@@ -427,7 +455,7 @@
     ],
     "category": "Business",
     "descriptor": "Meat Yield Test",
-    "ascAppId": null,
+    "ascAppId": "6854800013",
     "bundleId": "app.runlumi.tiniapps.cutweigh",
     "live": false,
     "color": "#F3E9D8"
@@ -438,7 +466,7 @@
     "title": "DeskBreak: Seated Stretches",
     "tagline": "Desk break reminders, offline",
     "descriptionShort": "A guided seated break in one tap: gentle neck, shoulder, hand, eye, back and ankle moves, with quiet workday reminders you can pause for meetings.",
-    "description": "DeskBreak is a short, guided break you can take without leaving your chair. Tap Start break and follow one gentle movement at a time. An animated figure shows the move, a live cue says when to turn, hold or switch, and a ring counts down.\n\n• Breaks of 30 seconds, 1 minute or 3 minutes\n• Twelve seated moves across six areas: neck, shoulders, hands, eyes, back and ankles. Start with one area or let DeskBreak rotate\n• Pause, swap a move or end early at any time. Pausing keeps your place, and early exits are never counted against you\n• Quiet reminders on the work days and hours you choose, every 30 to 120 minutes, with an optional lunch mute\n• Meeting coming up? Pause reminders for 30 or 60 minutes, or for the rest of the day, in one tap\n• A small chart of your breaks over the last seven days. No streaks, scores or nagging\n• Optional gentle haptic taps at each new move and each switch of side\n• Respects Reduce Motion with still poses\n• Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device\n\nUse a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app screens are in English.",
+    "description": "DeskBreak is a short, guided break you can take without leaving your chair. Tap Start break and follow one gentle movement at a time. An animated figure shows the move, a live cue says when to turn, hold or switch, and a ring counts down.\n\n• Breaks of 30 seconds, 1 minute or 3 minutes\n• Twelve seated moves across six areas: neck, shoulders, hands, eyes, back and ankles. Start with one area or let DeskBreak rotate\n• Pause, swap a move or end early at any time. Pausing keeps your place, and early exits are never counted against you\n• Quiet reminders on the work days and hours you choose, every 30 to 120 minutes, with an optional lunch mute\n• Meeting coming up? Pause reminders for 30 or 60 minutes, or for the rest of the day, in one tap\n• A small chart of your breaks over the last seven days. No streaks, scores or nagging\n• Optional gentle haptic taps at each new move and each switch of side\n• Respects Reduce Motion with still poses\n• Screens in 34 languages, following your phone's language\n• Works offline. No account, ads, tracking or in-app purchases. Your settings and break times stay on your device\n\nUse a stable chair that does not roll. Move within an easy range, breathe normally and skip anything that feels uncomfortable. Stop if you feel pain or dizziness. DeskBreak offers general movement cues and is not medical advice or a treatment. The app's screens follow your phone's language (34 languages).",
     "keywords": [
       "stretch",
       "desk",
@@ -560,18 +588,19 @@
       "garden",
       "yield",
       "crop",
-      "bed",
-      "lot",
       "trace",
       "weight",
-      "crate",
       "grower",
       "offline",
-      "csv"
+      "csv",
+      "vegetable",
+      "scale",
+      "tare",
+      "produce"
     ],
     "category": "Business",
     "descriptor": "Farm Harvest Log",
-    "ascAppId": null,
+    "ascAppId": "6851717116",
     "bundleId": "app.runlumi.tiniapps.furrowlot",
     "live": false,
     "color": "#F3EEE3"
@@ -631,7 +660,7 @@
     ],
     "category": "Business",
     "descriptor": "Food Truck Prep List",
-    "ascAppId": null,
+    "ascAppId": "6851716593",
     "bundleId": "app.runlumi.tiniapps.hatchpar",
     "live": false,
     "color": "#E9EDEF"
@@ -657,7 +686,7 @@
     ],
     "category": "Business",
     "descriptor": "Rental Return Photos",
-    "ascAppId": null,
+    "ascAppId": "6854800077",
     "bundleId": "app.runlumi.tiniapps.hireshot",
     "live": false,
     "color": "#F4F4F2"
@@ -694,19 +723,22 @@
     "id": "hullledger",
     "name": "HullLedger",
     "title": "Boat Maintenance: HullLedger",
-    "tagline": "Marine service & safety log",
+    "tagline": "Engine hours, service & expiry",
     "descriptionShort": "Service by months or engine hours, an honest hour meter, and the expiry dates on flares, extinguishers and beacon batteries.",
-    "description": "HullLedger keeps your boat's upkeep in one ledger on your phone: service by months or engine hours, the hour meter, and the expiry dates on your flares, extinguisher, beacon battery and documents.\n\n• Set your own interval for each service item — months, engine hours, or both. HullLedger flags whichever comes first.\n• Log each oil change, impeller or anode swap with date, engine hours, DIY or yard, cost and notes.\n• Keep the hour meter honest: readings can't go backwards unless you confirm the meter was replaced.\n• Track the expiry dates you copy from flares, extinguishers, EPIRB/PLB batteries, life-jacket cartridges, registration and insurance.\n• Keep your own launch-prep list and clear the ticks each season.\n• No account. Your records stay on your device.\n\nHullLedger Pro adds more vessels, reminders before service and expiry dates, CSV export for a buyer, surveyor or mechanic, and backup & restore.\n\nHullLedger is a record keeper. It is not a safety certification, inspection or regulatory compliance tool, and it does not tell you whether a boat or its equipment is safe, approved or compliant. Intervals and expiry dates come only from you.\n\nHullLedger Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/hullledger/privacy/",
+    "description": "HullLedger keeps your boat's upkeep in one ledger on your phone: service by months or engine hours, the hour meter, and the expiry dates on your flares, extinguisher, beacon battery and documents.\n\n• Set your own interval for each service item — months, engine hours, or both. HullLedger flags whichever comes first.\n• Log each oil change, impeller or anode swap with date, engine hours, DIY or yard, cost and notes.\n• Keep the hour meter honest: readings can't go backwards unless you confirm the meter was replaced.\n• Track the expiry dates you copy from flares, extinguishers, EPIRB/PLB batteries, life-jacket cartridges, registration and insurance.\n• Keep your own launch-prep list and clear the ticks each season.\n• Free for one boat, with no limit on service items, log entries, meter readings or expiry dates.\n• No account. Your records stay on your device.\n\nHullLedger Pro adds more vessels, reminders before service and expiry dates, CSV export for a buyer, surveyor or mechanic, and backup & restore.\n\nHullLedger is a record keeper. It is not a safety certification, inspection or regulatory compliance tool, and it does not tell you whether a boat or its equipment is safe, approved or compliant. Intervals and expiry dates come only from you.\n\nHullLedger Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/hullledger/privacy/",
     "keywords": [
-      "engine hours",
-      "flare expiry",
+      "log",
+      "marine",
       "outboard",
       "sailboat",
       "yacht",
+      "logbook",
+      "tracker",
+      "checklist",
       "impeller",
       "anode",
       "oil change",
-      "tracker",
+      "flares",
       "epirb"
     ],
     "category": "Productivity",
@@ -773,7 +805,7 @@
     "title": "Leafcue: Plant Watering",
     "tagline": "Watering reminder, offline",
     "descriptionShort": "See which plants are thirsty today, water with one tap and get a reminder on each plant's day. No ads, no account, no internet needed.",
-    "description": "Leafcue is the plant watering reminder that stays out of your way.\n\nAdd each plant with how often it likes water. Leafcue shows who is thirsty today, sorted by due date, so you can water in one lap of the room.\n\n• A Today screen that counts the plants that need water now\n• One tap to water a plant, or Water all for everything that is due\n• Undo, in case you tapped the wrong plant\n• Soil still wet? Snooze a plant for a day without logging a watering\n• Reminders on each plant's day, at the hour you choose (optional)\n• Water every 1 to 90 days, with quick choices for 3, 7, 14 and 30\n• Rooms for each plant, so you can find it fast\n• See your recent waterings and how often you actually water, then adopt that rhythm in one tap\n• Edit a plant's schedule, or log a day you forgot to record\n• Save a backup file and restore it on a new phone\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads or account. Core use works offline. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs; turn them off in Settings. They never include what you enter.\n\nYour plants stay on your phone. Schedules are your own reminders, not care advice. Leafcue is free.",
+    "description": "Leafcue is the plant watering reminder that stays out of your way.\n\nAdd each plant with how often it likes water. Leafcue shows who is thirsty today, sorted by due date, so you can water in one lap of the room.\n\n• A Today screen that counts the plants that need water now\n• One tap to water a plant, or Water all for everything that is due\n• Undo, in case you tapped the wrong plant\n• Soil still wet? Snooze a plant for a day without logging a watering\n• One reminder on each watering day, naming the plants that are due, at the hour you choose (optional)\n• Water every 1 to 90 days, with quick choices for 3, 7, 14 and 30\n• Rooms for each plant, so you can find it fast\n• See your recent waterings and how often you actually water, then adopt that rhythm in one tap\n• Edit a plant's schedule, or log a day you forgot to record\n• Save a backup file and restore it on a new phone\n• Screens and reminders in 34 languages, following your phone's language\n• Light and dark appearance, large tap targets and VoiceOver labels\n• No ads or account. Core use works offline.\n\nYour plants stay on your phone. Schedules are your own reminders, not care advice. Leafcue is free.",
     "keywords": [
       "orchid",
       "houseplant",
@@ -865,7 +897,7 @@
     ],
     "category": "Lifestyle",
     "descriptor": "Shared Care Log",
-    "ascAppId": null,
+    "ascAppId": "6849541477",
     "bundleId": "app.runlumi.tiniapps.parentlog",
     "live": false,
     "color": "#F4F1EC"
@@ -891,7 +923,7 @@
     ],
     "category": "Lifestyle",
     "descriptor": "Quilt Block Planner",
-    "ascAppId": null,
+    "ascAppId": "6851716341",
     "bundleId": "app.runlumi.tiniapps.patchyard",
     "live": false,
     "color": "#EDF1F7"
@@ -947,7 +979,7 @@
     ],
     "category": "Business",
     "descriptor": "Supplier Prices",
-    "ascAppId": null,
+    "ascAppId": "6851716478",
     "bundleId": "app.runlumi.tiniapps.pricerung",
     "live": false,
     "color": "#F2ECE1"
@@ -984,7 +1016,7 @@
     "title": "Reptile Tracker: ScaleRota",
     "tagline": "Feeding, sheds & weight log",
     "descriptionShort": "One-tap Fed, Refused, Shed and Weigh buttons for every animal, with days since the last meal and the next feeding day.",
-    "description": "ScaleRota is a fast care log for reptile keepers. Every animal gets a roster tile with one-tap Fed, Refused, Shed and Weigh buttons — log it the moment it happens, undo if you tapped the wrong one.\n\n• Days since the last meal and the next feeding day from your own interval\n• Refusals in a row, last shed and the days between recent sheds\n• Weights in grams and length in cm, with the change since the last weigh-in and a chart of the last 12 weigh-ins\n• Filter an animal's care log to feeds, sheds, weights, enclosure care or notes\n• Enclosure care: spot clean, full clean, substrate, water, bulb/UVB\n• Restored the wrong backup or deleted everything by mistake? Put your records back from the recovery copy\n• No account. Your records stay on your device.\n\nScaleRota Pro adds more animals, feeding-day reminders, CSV export and backup & restore.\n\nScaleRota is a record keeper. It does not give veterinary, health or husbandry advice and does not suggest feeding schedules. If you're worried about your animal, contact a reptile veterinarian.\n\nScaleRota Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/scalerota/privacy/",
+    "description": "ScaleRota is a fast care log for reptile keepers. Every animal gets a roster tile with one-tap Fed, Refused, Shed and Weigh buttons — log it the moment it happens, undo if you tapped the wrong one.\n\n• Days since the last meal and the next feeding day from your own interval\n• Refusals in a row, last shed and the days between recent sheds\n• Weights in grams and length in cm, with the change since the last weigh-in and a chart of the last 12 weigh-ins\n• Filter an animal's care log to feeds, sheds, weights, enclosure care or notes\n• Enclosure care: spot clean, full clean, substrate, water, bulb/UVB\n• Restored the wrong backup or deleted everything by mistake? Put your records back from the recovery copy\n• Screens and reminders in 34 languages, following your phone's language\n• No account. Your records stay on your device.\n\nScaleRota Pro adds more animals, feeding-day reminders, CSV export and backup & restore.\n\nScaleRota is a record keeper. It does not give veterinary, health or husbandry advice and does not suggest feeding schedules. If you're worried about your animal, contact a reptile veterinarian.\n\nScaleRota Pro is an optional auto-renewable subscription: $1.99 per month or $19.99 per year (or the local equivalent shown in the app). Payment is charged to your Apple Account and renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.\nTerms of Use: https://runlumi.app/apps/terms/\nPrivacy: https://runlumi.app/apps/scalerota/privacy/",
     "keywords": [
       "snake",
       "gecko",
@@ -1029,7 +1061,7 @@
     ],
     "category": "Business",
     "descriptor": "Shelf Expiry Tracker",
-    "ascAppId": null,
+    "ascAppId": "6851717214",
     "bundleId": "app.runlumi.tiniapps.shelfdue",
     "live": false,
     "color": "#EEF0F2"
@@ -1056,7 +1088,7 @@
     ],
     "category": "Lifestyle",
     "descriptor": "Yarn Stash Tracker",
-    "ascAppId": null,
+    "ascAppId": "6851705263",
     "bundleId": "app.runlumi.tiniapps.skeinlot",
     "live": false,
     "color": "#EFEAF0"
@@ -1080,7 +1112,7 @@
     ],
     "category": "Business",
     "descriptor": "Income & Expenses",
-    "ascAppId": null,
+    "ascAppId": "6849541967",
     "bundleId": "app.runlumi.tiniapps.sololedger",
     "live": false,
     "color": "#F1F4EE"
@@ -1169,7 +1201,7 @@
     ],
     "category": "Utilities",
     "descriptor": "Unit Converter",
-    "ascAppId": null,
+    "ascAppId": "6849541234",
     "bundleId": "app.runlumi.tiniapps.swapscale",
     "live": false,
     "color": "#EDF0F3"
@@ -1180,7 +1212,7 @@
     "title": "SweepProof: Cleaning Log",
     "tagline": "Visit log & monthly report",
     "descriptionShort": "Log each cleaning visit with a checklist and timer, see which sites are expected today, and share a monthly report your property manager can read.",
-    "description": "SweepProof is a visit log for small commercial cleaning businesses. Each site says which days it should be cleaned, and Today shows which sites are expected, in progress, done or missed.\n\n• Each site has its own checklist of areas and tasks that you edit\n• Start a visit in two taps. A timer runs from the moment you start\n• Mark every task Done, Skipped with a reason, or Issue with a note\n• Finish a visit to record the end time and duration in whole minutes\n• Closed visits are not edited. Corrections are added as dated addenda\n• Missed days are worked out from the days a site should be cleaned and shown, not hidden\n• A monthly PDF for each site with counts, a visit table and the issues list. Share it, or send a text or email summary\n• Export CSV, back up and restore. No account. Your records stay on your device.\n\nSweepProof is a record keeper. It stores what you enter and the times your phone records. It does not verify that cleaning took place, track location, or give health, safety or compliance advice.",
+    "description": "SweepProof is a visit log for small commercial cleaning businesses. Each site says which days it should be cleaned, and Today shows which sites are expected, in progress, done or missed.\n\n• Each site has its own checklist of areas and tasks that you edit\n• Start a visit in two taps. A timer runs from the moment you start\n• Mark every task Done, Skipped with a reason, or Issue with a note\n• Finish a visit to record the end time and duration in whole minutes\n• Closed visits are not edited. Corrections are added as dated addenda\n• Missed days are worked out from the days a site should be cleaned and shown, not hidden\n• Each site shows its last four weeks as a strip of days: done, done with issues, missed\n• Today lists the issues flagged in the last seven days, so you know what to follow up\n• A monthly PDF for each site with counts, a visit table and the issues list. Share it, or send a text or email summary\n• Export CSV, back up and restore. No account. Your records stay on your device. Anonymous usage statistics (app opens, session length, feature counts) are on to count monthly active installs until you turn them off in Settings.\n\nSweepProof is a record keeper. It stores what you enter and the times your phone records. It does not verify that cleaning took place, track location, or give health, safety or compliance advice.",
     "keywords": [
       "cleaning",
       "janitorial",
@@ -1194,7 +1226,7 @@
     ],
     "category": "Business",
     "descriptor": "Cleaning Log",
-    "ascAppId": null,
+    "ascAppId": "6849541577",
     "bundleId": "app.runlumi.tiniapps.sweepproof",
     "live": false,
     "color": "#EEF3F2"
@@ -1256,34 +1288,6 @@
     "color": "#F4F1F3"
   },
   {
-    "id": "zoneflag",
-    "name": "Zoneflag",
-    "title": "Zoneflag: Sprinkler Zone Map",
-    "tagline": "Heads and valves on your photo",
-    "descriptionShort": "Turn on a station, walk the yard, tap your photo wherever a head comes up. Six stations later you have the map that nobody left you when you bought the house.",
-    "description": "Somebody buried pipes under your lawn, wrote \"zone 4\" on nothing at all, and moved away.\n\nZoneflag is a bundle of marking flags for your phone. Take a picture of the front yard. Turn on station 1. Tap the picture wherever a head comes up. Station 2, the same again. The flags carry the number of the station, each in a color and shape of its own.\n\nNEXT SPRING\nWalk it again. Last year's flags stand there hollow, and each one you tap fills up. Whatever stays hollow did not come up, and Zoneflag asks whether to mark it.\n\nTHE BOX UNDER THE GRASS\nMeasure from two things that will not move: 14 ft 3 in from the garage corner, 6 ft from the driveway edge. The card draws both tapes, and where they cross you dig. Works for valve boxes, the main shut-off, the backflow preventer and wire splices. Feet and inches down to a sixteenth, or meters.\n\nINSIDE THE CONTROLLER DOOR\nOne printed page: number, what it waters, how many heads of which kind, the run time as you noted it. Every picture prints with its flags too.\n\nWHEN SOMETHING BREAKS\nMark the head as leaking, blocked, tilted or not popping up. The mark stays on its flag until you write down the repair, with part and cost if you like.\n\nTHREE SHORT LISTS\nStart-up, mid-season, winterizing. You pick the dates. Zoneflag does not know your weather and does not pretend to.\n\nWHAT IT IS NOT\nNo remote control for your controller, no satellite map, no pipe drawing, no sharing between phones. A photo has perspective, so distances come from your tape and never from the picture.\n\nNo signal at the back fence is fine. There is no account and there are no ads, and all of it is free. Pictures and notes stay on your phone until you share them or make a backup. Anonymous usage statistics (app opens, session length, feature counts, never what you enter) go to our own server unless you turn them off in Settings.",
-    "keywords": [
-      "irrigation",
-      "valve",
-      "box",
-      "finder",
-      "head",
-      "lawn",
-      "yard",
-      "controller",
-      "station",
-      "repair",
-      "winterize",
-      "offline"
-    ],
-    "category": "Utilities",
-    "descriptor": "Sprinkler Zone Map",
-    "ascAppId": null,
-    "bundleId": "app.runlumi.tiniapps.zoneflag",
-    "live": false,
-    "color": "#EDF0EA"
-  },
-  {
     "id": "wingcall",
     "name": "Wingcall",
     "title": "Wingcall: Recital Planner",
@@ -1306,9 +1310,37 @@
     ],
     "category": "Productivity",
     "descriptor": "Recital Planner",
-    "ascAppId": null,
+    "ascAppId": "6851981676",
     "bundleId": "app.runlumi.tiniapps.wingcall",
     "live": false,
     "color": "#F2F4F1"
+  },
+  {
+    "id": "zoneflag",
+    "name": "Zoneflag",
+    "title": "Zoneflag: Sprinkler Zone Map",
+    "tagline": "Heads and valves on your photo",
+    "descriptionShort": "Turn on a station, walk the yard, tap your photo wherever a head comes up. Six stations later you have the map that nobody left you when you bought the house.",
+    "description": "Somebody buried pipes under your lawn, wrote \"zone 4\" on nothing at all, and moved away.\n\nZoneflag is a bundle of marking flags for your phone. Take a picture of the front yard. Turn on station 1. Tap the picture wherever a head comes up. Station 2, the same again. The flags carry the number of the station, each in a color and shape of its own.\n\nNEXT SPRING\nWalk it again. Last year's flags stand there hollow, and each one you tap fills up. Whatever stays hollow did not come up, and Zoneflag asks whether to mark it.\n\nTHE BOX UNDER THE GRASS\nMeasure from two things that will not move: 14 ft 3 in from the garage corner, 6 ft from the driveway edge. The card draws both tapes, and where they cross you dig. Works for valve boxes, the main shut-off, the backflow preventer and wire splices. Feet and inches down to a sixteenth, or meters.\n\nINSIDE THE CONTROLLER DOOR\nOne printed page: number, what it waters, how many heads of which kind, the run time as you noted it. Every picture prints with its flags too.\n\nWHEN SOMETHING BREAKS\nMark the head as leaking, blocked, tilted or not popping up. The mark stays on its flag until you write down the repair, with part and cost if you like.\n\nTHREE SHORT LISTS\nStart-up, mid-season, winterizing. You pick the dates. Zoneflag does not know your weather and does not pretend to.\n\nWHAT IT IS NOT\nNo remote control for your controller, no satellite map, no pipe drawing, no sharing between phones. A photo has perspective, so distances come from your tape and never from the picture.\n\nNo signal at the back fence is fine. There is no account and there are no ads, and all of it is free. Pictures and notes stay on your phone until you share them or make a backup. Anonymous usage statistics (app opens, session length, feature counts, never what you enter) go to our own server unless you turn them off in Settings.",
+    "keywords": [
+      "irrigation",
+      "valve",
+      "box",
+      "finder",
+      "head",
+      "lawn",
+      "yard",
+      "controller",
+      "station",
+      "repair",
+      "winterize",
+      "offline"
+    ],
+    "category": "Utilities",
+    "descriptor": "Sprinkler Zone Map",
+    "ascAppId": "6854800286",
+    "bundleId": "app.runlumi.tiniapps.zoneflag",
+    "live": false,
+    "color": "#EDF0EA"
   }
 ]

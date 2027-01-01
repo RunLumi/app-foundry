@@ -1,0 +1,61 @@
+{
+  "id": "clicktick",
+  "primaryQuery": "tally counter app",
+  "h1": "Clicktick: a tally counter with the whole screen as its button",
+  "answer": "Clicktick is a free tally counter for iPhone and iPad. The whole screen is the button, so each tap counts. Keep several counters, each with its own colour, step of 1, 2, 5 or 10, and an optional goal. Undo takes back the last tap, the session shows your pace, and each counter keeps its history with CSV export. It has no ads, no account and no subscription.",
+  "facts": {
+    "price": "Free, with no ads, no account and no subscription",
+    "highlight": "The whole screen is the button, with undo for every tap",
+    "export": "CSV export of history and a backup file",
+    "reminders": "Optional, local, at most every few days"
+  },
+  "bestFor": [
+    "Anyone counting laps, guests, reps or stitches by hand",
+    "People who count with one hand and cannot aim for a small key",
+    "Counters who want a goal and a pace without arithmetic"
+  ],
+  "notFor": [
+    "Shared counts that must stay in sync across several phones.",
+    "Prices, money or anything that needs accounts or a server."
+  ],
+  "steps": [
+    {
+      "title": "Name a counter",
+      "text": "Give it a name, a colour, a step of 1, 2, 5 or 10, and a goal if you want one."
+    },
+    {
+      "title": "Tap anywhere",
+      "text": "Each touch adds to the count. Undo takes back the last tap."
+    },
+    {
+      "title": "Reset and keep",
+      "text": "Press and hold to reset. The session is filed in history, with a six-second undo."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Clicktick free?",
+      "a": "Yes. It is free, with no ads, no account and no subscription."
+    },
+    {
+      "q": "Does Clicktick work offline?",
+      "a": "Yes. Counts, history and settings are kept on the phone, so no connection is needed to count."
+    },
+    {
+      "q": "How do I undo a tap?",
+      "a": "Undo takes back the last tap. Every tap is logged, so you can keep stepping back."
+    },
+    {
+      "q": "Can I undo a reset?",
+      "a": "Yes. Reset files the session in history, and a six-second undo appears straight away."
+    },
+    {
+      "q": "Can I export my counts?",
+      "a": "Yes. Export a counter's history as a CSV file, or make a backup file and restore it on another phone."
+    }
+  ],
+  "related": [
+    "zoneflag",
+    "taillog"
+  ]
+}
