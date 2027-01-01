@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata reads this file with require(). */
-// Listing for the App Store. A draft: pushed nowhere, and there are no screenshots yet because no build has run.
-// App Privacy, entered by hand: Data Not Linked to You: Identifiers (Device ID) and Usage Data (Product Interaction),
-// purpose Analytics, no tracking. The same two stand in app.json.
+// Zoneflag's App Store listing: en-US here, 37 more locales in store-locales.cjs. App Store Connect app 6854800286.
+// App Privacy, entered by hand: Data Not Linked to You: Identifiers (Device ID), Usage Data (Product Interaction) and
+// Location (Coarse Location), purpose Analytics, no tracking. The same three stand in app.json.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 module.exports = appleMetadata({
@@ -11,6 +11,7 @@ module.exports = appleMetadata({
   free: true,
   automaticRelease: true,
   reminders: true,
+  locales: require('./store-locales.cjs'),
   title: 'Zoneflag: Sprinkler Zone Map',
   subtitle: 'Heads and valves on your photo',
   categories: ['UTILITIES', 'LIFESTYLE'],

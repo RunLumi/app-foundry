@@ -3,7 +3,8 @@
 Flags on your own photo of the yard: which controller station waters what, where buried parts are, what was repaired.
 Free, offline, no account.
 
-- **Status:** building. Never run on a simulator, an emulator or a device. Not submitted. Demand not validated.
+- **Status:** first release in progress. Ran on iPhone and iPad simulators on 2027-01-01 (pages opened, nothing tapped);
+  never on an emulator or a device. Demand not validated.
 - **Identifier:** `app.runlumi.tiniapps.zoneflag`. The name is a working name and is not cleared.
 - Why and for whom: `BRIEF.md`. How it should look and behave: `DESIGN.md`. What was checked: `QA.md`.
 

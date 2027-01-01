@@ -26,12 +26,28 @@ native module, gesture and animation replaced by a stand-in. That found jumping 
 Switching views in it showed an empty picture, while opening the same view directly was right. The likely reason is how
 the browser measures under a simulated clock, but this is not proven: switch views first on a real build.
 
+## 2027-01-01: first run on a simulator (app-improve run 20270101-0748)
+
+Release simulator build (`EXPO_PUBLIC_DEMO_SEED=1`, no statistics variables), `app-foundry-builds/zoneflag/sim/`, BUILD
+SUCCEEDED; pod install needs a UTF-8 locale (`LANG=en_US.UTF-8`). The app ran for the first time. On an iPhone 17 Pro
+Max and an iPad Pro 13 simulator (made by `capture-screenshots.mjs` and removed afterwards) Yard, Walk (station 2, front
+yard), Valve box (card with the two tapes), Door chart, Repairs and Season opened with the made-up yard: light for the
+first four, dark for the last two. Nothing was tapped: the pages were opened by the `-DemoRoute` launch argument.
+
+- **Fixed:** the clock and battery were black on the dark bar of Yard and Walk and on every page in dark mode. The native
+  stack draws the status bar itself, so `expo-status-bar` was ignored; each page now names `statusBarStyle` (light on
+  Yard and Walk, by the scheme elsewhere). Seen fixed on the rebuilt app in all six captures.
+- **Earlier worry, not seen:** the web preview showed an empty picture after switching views. Opened directly, Yard and
+  Walk draw the photo with its flags; switching views by hand was not tried.
+- Still not checked: every tap, pinch, long press, the keypad, camera, album, share sheet, PDF printing, notifications,
+  backup and restore, VoiceOver, Dynamic Type, RTL, Android, a physical device.
+
 ## Not checked
 
 - Every screen, gesture, haptic, camera, photo picker, share sheet, notification, permission and review request on a device.
 - VoiceOver, TalkBack, right to left, largest text, reduced motion on a device. Performance budgets. Backup near 80 MB.
 - Android closing the app while the camera is open: the picture is then lost and has to be taken again.
-- Screenshots: none exist. The Settings screenshot of the nudge controls is missing too.
+- Screenshots: six iPhone 6.9" and six iPad 13" from the simulator run above, English only. Settings is not among them.
 - No rival was installed. No homeowner has seen the app. The nudge lines were not read aloud by anybody else.
 - No native or signed build, no `release:check`, no store record looked for.
 
