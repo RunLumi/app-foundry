@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "37ea7e756dd408442e8105ac4b274983f09cbdd8",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-25T18:15:00+07:00",
+  "updated_at": "2027-01-01T03:42:00+07:00",
   "stores": {
     "app_store": {
-      "status": "submitted",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "6851705263",
       "reason_code": null,
-      "reason": "Submitted for App Review on 2026-12-25 at 17:58 (UTC+7) through storekit: build 1.0.0 (1) from 37ea7e75, submission 5717f3b4; App Store Connect read WAITING_FOR_REVIEW, release type AFTER_APPROVAL. Not live. Submitted under the owner's rule of 2026-12-25 (after the automated tests): no device or physical-device check, no rival comparison, no release:check. Six iPhone and six iPad pictures come from a demo-data simulator build.",
-      "next_action": "Read Apple's answer, then keep testing in TestFlight.",
+      "reason": null,
+      "next_action": "Look at reviews and usage, test in TestFlight and ship fixes as updates.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-25T17:58:00+07:00"
+      "checked_at": "2027-01-01T03:42:00+07:00"
     },
     "google_play": {
       "status": "blocked",

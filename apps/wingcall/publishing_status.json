@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "2",
   "commit": "f9cfd657f8c374831ea1fb97471b8f74ec55f5b9",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-25T18:50:00+07:00",
+  "updated_at": "2027-01-01T03:42:00+07:00",
   "stores": {
     "app_store": {
-      "status": "submitted",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "6851981676",
       "reason_code": null,
-      "reason": "Submitted for App Review on 2026-12-25 at 18:48 through the store tool (storekit submit --execute); Apple read back WAITING_FOR_REVIEW, release type AFTER_APPROVAL, submission 80d2b193. Not live. Build 1.0.0 (2) from main f9cfd657, CI 'validate' green on that commit. App Privacy: Data Not Linked to You (Device ID, Product Interaction; analytics; no tracking). Store pictures: 6 iPhone and 6 iPad from a Release simulator build with demo data. Not checked: any touch, a physical device, PDFs, share sheet, notifications, screen readers, large text, rivals installed, demand.",
-      "next_action": "Read Apple's answer. If approved it goes live by itself; then test in TestFlight and ship fixes as updates.",
+      "reason": null,
+      "next_action": "Look at reviews and usage, test in TestFlight and ship fixes as updates.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-25T18:48:00+07:00"
+      "checked_at": "2027-01-01T03:42:00+07:00"
     },
     "google_play": {
       "status": "blocked",
