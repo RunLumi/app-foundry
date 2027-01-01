@@ -4,10 +4,10 @@
   "bundle_id": "app.runlumi.tiniapps.clicktick",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "building",
+  "commit": "2a91d29e",
+  "stage": "uploaded",
   "demand_validated": false,
-  "updated_at": "2027-01-01T11:20:00+07:00",
+  "updated_at": "2027-01-01T14:20:00+07:00",
   "checks_not_run": [
     "screen check on a simulator or device: not checked",
     "physical-device QA: not checked (founder waiver 2026-12-12; owner rule 2026-12-25)",
@@ -18,15 +18,15 @@
   ],
   "stores": {
     "app_store": {
-      "status": "building",
+      "status": "blocked",
       "published": false,
-      "store_id": null,
-      "reason_code": null,
-      "reason": "First build in cycle run 20270101-1029; no App Store Connect record yet.",
-      "next_action": "Register the bundle ID, create the record, build, screenshots, banners, submit.",
-      "owner_action_required": false,
+      "store_id": "6854968401",
+      "reason_code": "gate_failed",
+      "reason": "Build 1.0.0 (1) uploaded and VALID, listing, screenshots and App Privacy done. Held before review: both App Store banners are required (AGENTS.md) and Codex image generation is out of credits.",
+      "next_action": "Once Codex credits are back: generate banners from store/banners/concepts/prompt.txt, upload, then asc-submit-review.mjs --submit --images.",
+      "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2027-01-01T11:20:00+07:00"
+      "checked_at": "2027-01-01T14:20:00+07:00"
     },
     "google_play": {
       "status": "blocked",
