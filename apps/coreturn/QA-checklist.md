@@ -200,3 +200,4 @@ Added for this app's own risks. All are open: no build has been run anywhere.
 - [ ] CT-47 Damaged supplier: its cores stay under Unknown supplier, which can be renamed.
 - [ ] CT-48 Open a backup: both boards are shown with their sums; going back changes nothing; Use the backup swaps them.
 - [ ] CT-49 Phone set to a time zone further west just after midnight: a core of "tomorrow" can be credited and closed.
+- [ ] CT-50 (NAT) Status bar (2027-01-01): clock and battery are light on the dark slab in light and dark, on the board and every page with a header. Before the fix, a Release simulator build (iPhone 17 Pro, iOS 26.5, light, core page) showed them black on the slab. Android not checked.

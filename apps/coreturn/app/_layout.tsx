@@ -107,6 +107,9 @@ export default function Layout() {
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: paint.floor },
+          // The native stack owns the status bar on iOS (view-controller based) and ignores expo-status-bar, so in
+          // light mode the clock was black on the dark slab.
+          statusBarStyle: 'light',
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false, title: 'Board' }} />
