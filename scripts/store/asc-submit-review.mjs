@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Attach an app's processed build to its open App Store version and submit it for App Review.
 //
-// Usage: node scripts/store/asc-submit-review.mjs [--submit] <app-id> [app-id ...]
+// Usage: node scripts/store/asc-submit-review.mjs [--submit] [--images=<id>,<id>] <app-id> [app-id ...]
+//   --images adds App Store banners already in the Asset Library (PREPARE_FOR_SUBMISSION) to the same submission.
 //   Without --submit it is a dry run: it checks and prints what it would do, and changes nothing.
 //
 // The app's ASC id comes from apps/<id>/eas.json (submit.production.ios.ascAppId), the version from
@@ -331,6 +332,23 @@ async function submit(p) {
       },
     });
   }
+  // Creative assets (App Store banners) already uploaded to the Asset Library go into the same submission as the
+  // version: a new product's version is reviewed together with its header and search-results banners.
+  for (const imageId of p.images) {
+    const image = (await asc('GET', `/v1/appAssetLibraryImages/${imageId}`)).data;
+    if (image.attributes.state !== 'PREPARE_FOR_SUBMISSION') {
+      throw new Error(`banner ${imageId} is ${image.attributes.state}, not PREPARE_FOR_SUBMISSION`);
+    }
+    await asc('POST', '/v1/reviewSubmissionItems', {
+      data: {
+        type: 'reviewSubmissionItems',
+        relationships: {
+          reviewSubmission: rel('reviewSubmissions', subId),
+          appAssetLibraryImage: rel('appAssetLibraryImages', imageId),
+        },
+      },
+    });
+  }
   await asc('PATCH', `/v1/reviewSubmissions/${subId}`, {
     data: { type: 'reviewSubmissions', id: subId, attributes: { submitted: true } },
   });
@@ -339,17 +357,21 @@ async function submit(p) {
 
 async function main(argv) {
   const go = argv.includes('--submit');
+  const images = (argv.find((a) => a.startsWith('--images=')) ?? '--images=')
+    .slice('--images='.length)
+    .split(',')
+    .filter(Boolean);
   const apps = argv.filter((a) => !a.startsWith('--'));
   if (apps.length === 0) {
     console.error(
-      'usage: node scripts/store/asc-submit-review.mjs [--submit] <app-id> [app-id ...]',
+      'usage: node scripts/store/asc-submit-review.mjs [--submit] [--images=<id>,<id>] <app-id> [app-id ...]',
     );
     return 2;
   }
   let failed = 0;
   for (const app of apps) {
     try {
-      const p = await plan(app);
+      const p = { ...(await plan(app)), images };
       if (!p.ok) {
         console.log(`${app}: SKIP ${p.msg}`);
         failed += 1;
@@ -367,7 +389,7 @@ async function main(argv) {
       const intro = sets.length ? `set ${sets.join(', ')}, then ` : '';
       if (!go) {
         console.log(
-          `${app}: DRY RUN would ${intro}attach ${p.version} (${p.build}) and submit for review`,
+          `${app}: DRY RUN would ${intro}attach ${p.version} (${p.build})${images.length ? ` with ${images.length} banner(s)` : ''} and submit for review`,
         );
         continue;
       }
