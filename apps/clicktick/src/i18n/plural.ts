@@ -38,7 +38,7 @@ export function plural(lang: PluralLanguage, count: number): PluralCategory {
       return 'other';
     case 'ro':
       if (n === 1) return 'one';
-      if (n === 0 || (n100 >= 2 && n100 <= 19)) return 'few';
+      if (n === 0 || (n100 >= 1 && n100 <= 19)) return 'few';
       return 'other';
   }
 }
