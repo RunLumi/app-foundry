@@ -176,3 +176,7 @@ see `publishing_status.json`). Headless tests cover the logic marked (T).
 | C18 | Tap click on by default, off in Settings; success haptic when a goal is reached | Device | not checked |
 | C19 | Review prompt never appears on the counter screen; only on Counters after a saved reset and repeat use | Code review | checked in code |
 | C20 | Contrast ≥ 4.5:1 for all text pairs and all six plate colours (T) | `tests/palette.test.mjs` | tests pass |
+| C21 | Quick-count disc on a card adds exactly the step, disabled at the limit; a scroll starting on it does not count; VoiceOver custom action "Add 1 to …" (added 2027-01-02) | Counters list; VoiceOver rotor → Actions | not checked |
+| C22 | History chart hidden below 2 sessions; last 14, newest right, RTL still left to right; best/average correct (T) | `tests/improve-20270102.test.mjs`; History screen | tests pass / screen not checked |
+| C23 | "Goal reached" spoken once at the crossing change (tap, swipe, card disc); limit spoken once (T for the decision) | tests; VoiceOver on | tests pass / screen reader not checked |
+| C24 | Backup status: nothing without counters, "No backup file yet", then "today/yesterday/N days ago" by calendar day, warning after 14 days (T) | tests; Settings after Back up | tests pass / screen not checked |
