@@ -1,0 +1,7 @@
+[
+  { "name": "01-tray", "path": "/", "appearance": "light", "waitMs": 3500, "caption": { "en": "Read the roll from across the table" } },
+  { "name": "02-history", "path": "/history", "appearance": "light", "waitMs": 3000, "caption": { "en": "Every roll, every die, kept" } },
+  { "name": "03-dark", "path": "/", "appearance": "dark", "waitMs": 3500, "caption": { "en": "Advantage in one tap" } },
+  { "name": "04-notation", "path": "/notation", "appearance": "light", "waitMs": 3000, "caption": { "en": "Type any dice: 4d6kh3" } },
+  { "name": "05-saved", "path": "/preset?id=fireball", "appearance": "light", "waitMs": 3000, "caption": { "en": "Your usual rolls, one tap away" } }
+]

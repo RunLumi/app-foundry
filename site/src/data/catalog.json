@@ -322,6 +322,33 @@
     "color": "#F3EFE6"
   },
   {
+    "id": "rollstone",
+    "name": "Rollstone",
+    "title": "Dice Roller: Rollstone",
+    "tagline": "Tap your dice. Roll advantage. Keep the history.",
+    "descriptionShort": "A dice tray for d4 to d100, advantage and notation such as 4d6kh3. Every die is shown, dropped dice are marked, and saved rolls and history stay on your phone.",
+    "description": "A dice roller for tabletop games, with the dice in a tray you tap.\n\nTap d4, d6, d8, d10, d12, d20 or d100 into the tray, set a bonus with the stepper, and roll. For a single d20 you can roll Advantage or Disadvantage.\n\nOR TYPE IT\nType notation such as 4d6kh3, 2d20kl1, 1d12+1d6-1 or d%. kh keeps the highest dice, kl keeps the lowest and dl drops the lowest.\n\nEVERY DIE SHOWN\nThe total comes with every die. Dropped dice are drawn as dashed outlines marked dropped. A natural 20 and a natural 1 are marked, and the range and average of the roll are shown.\n\nSAVED ROLLS AND HISTORY\nName a roll and save it, then roll it again in one tap. The history keeps the last 500 rolls; tap one to roll it again, or clear it after a confirmation.\n\nBACK UP, RESTORE, EXPORT\nExport everything as a CSV file, or back up to a JSON file and restore it on another phone. A restore checks the whole file before it changes anything and keeps a copy of your current data.\n\nFAIR FACES\nFaces come from the phone's secure random source, with no bias towards any face.\n\nNUDGES, ONLY IF YOU WANT THEM\nAfter your fifth roll Rollstone can offer a nudge now and then: game night on the weekday you usually roll, a last-session reminder a few days after a natural 20, or a saved roll you have never rolled. At most every few days, and each kind can be switched off.\n\nIn 34 languages, light and dark, with VoiceOver and TalkBack support. Free, with no ads, no account and no subscription. It works offline. Saved rolls and history stay on your phone. Anonymous usage statistics go to our own server unless you turn them off in Settings. No gambling and no real money.",
+    "keywords": [
+      "dice",
+      "dice roller",
+      "d20",
+      "advantage",
+      "tabletop",
+      "notation",
+      "roll",
+      "rpg",
+      "game night",
+      "d100",
+      "offline"
+    ],
+    "category": "Games",
+    "descriptor": "Dice Roller",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.rollstone",
+    "live": false,
+    "color": "#EFE6D8"
+  },
+  {
     "id": "coilnote",
     "name": "CoilNote",
     "title": "CoilNote: HVAC Superheat Log",
