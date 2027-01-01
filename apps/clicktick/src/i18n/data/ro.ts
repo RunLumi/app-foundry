@@ -1,6 +1,7 @@
 import type { DataStrings } from '../dataTypes.ts';
+import { pluralRules } from '../plural.ts';
 
-const plural = new Intl.PluralRules('ro');
+const plural = pluralRules('ro');
 
 const countersText = (n: number): string => {
   switch (plural.select(n)) {

@@ -10,6 +10,7 @@ import { num, t } from '../src/i18n';
 import { newId } from '../src/ids';
 import { acceptNudges, declineNudges, getMemory, subscribeMemory } from '../src/bell';
 import { nudgeText } from '../src/i18n/extra';
+import { DEMO_ENABLED } from '../src/demo';
 import { review } from '../src/review';
 import { commit, getApp, useStore } from '../src/store';
 import { PLATES, useInk, type Ink } from '../src/theme';
@@ -88,7 +89,7 @@ export default function CountersScreen() {
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(width, 720) - 32;
   const memory = useSyncExternalStore(subscribeMemory, getMemory);
-  const offer = ready && !unreadable && memory.answer === null && app.sessions.length > 0;
+  const offer = !DEMO_ENABLED && ready && !unreadable && memory.answer === null && app.sessions.length > 0;
   useReviewAtRest(review, useCallback(() => !unreadable && !offer, [unreadable, offer]));
 
   return (

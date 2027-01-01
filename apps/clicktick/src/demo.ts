@@ -10,7 +10,8 @@ export const DEMO_ENABLED = process.env.EXPO_PUBLIC_DEMO_SEED === '1';
 export function demoRoute(): string | null {
   if (!DEMO_ENABLED || Platform.OS !== 'ios') return null;
   const asked: unknown = Settings.get('DemoRoute');
-  return typeof asked === 'string' && /^\/[a-z0-9/?=&-]*$/.test(asked) ? asked : null;
+  // "/" is the screen that is already open; pushing it again would show a back button.
+  return typeof asked === 'string' && asked !== '/' && /^\/[a-z0-9/?=&-]*$/.test(asked) ? asked : null;
 }
 
 function taps(count: number, start: number, gapMs: number): Tap[] {

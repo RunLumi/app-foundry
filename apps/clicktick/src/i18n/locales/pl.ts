@@ -1,4 +1,5 @@
 import type { Strings } from '../types.ts';
+import { pluralRules } from '../plural.ts';
 
 const s: Strings = {
   color: { brass: 'Mosiężny', signal: 'Czerwony', teal: 'Morski', cobalt: 'Niebieski', moss: 'Zielony', plum: 'Śliwkowy' },
@@ -47,7 +48,7 @@ const s: Strings = {
   deleteTitle: (name) => `Usunąć ${name}?`,
   deleteMessage: (count, sessions) => {
     if (sessions === 0) return `Wynik ${count} zostanie usunięty na zawsze.`;
-    const form = new Intl.PluralRules('pl').select(sessions);
+    const form = pluralRules('pl').select(sessions);
     const saved = form === 'one' ? 'zapisana sesja' : form === 'few' ? 'zapisane sesje' : 'zapisanych sesji';
     return `Wynik ${count} i ${sessions} ${saved} przepadną na zawsze.`;
   },

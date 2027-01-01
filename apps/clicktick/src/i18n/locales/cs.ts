@@ -1,6 +1,7 @@
 import type { Strings } from '../types.ts';
+import { pluralRules } from '../plural.ts';
 
-const plural = new Intl.PluralRules('cs');
+const plural = pluralRules('cs');
 
 const savedSessions = (n: number): string => {
   switch (plural.select(n)) {

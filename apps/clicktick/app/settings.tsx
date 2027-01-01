@@ -123,7 +123,7 @@ export default function SettingsScreen() {
           <View style={{ padding: 16, gap: 12 }}>
             <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
               <Icon name="bell" size={22} color={ink.ink} />
-              <Text style={{ flex: 1, color: ink.muted, fontSize: 15 }}>{nudgeText.offerBody}</Text>
+              <Text style={{ flex: 1, color: ink.muted, fontSize: 15 }}>{`${nudgeText.kind.open} · ${nudgeText.kind.close} · ${nudgeText.kind.rhythm}`}</Text>
             </View>
             <Pressable onPress={() => void acceptNudges()} accessibilityRole="button" accessibilityLabel={nudgeText.turnOn}
               style={({ pressed }) => ({ minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8,

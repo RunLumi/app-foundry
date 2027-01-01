@@ -1,4 +1,5 @@
 import type { Strings } from '../types.ts';
+import { pluralRules } from '../plural.ts';
 
 const s: Strings = {
   color: { brass: 'Mosadzná', signal: 'Červená', teal: 'Tyrkysová', cobalt: 'Modrá', moss: 'Zelená', plum: 'Slivková' },
@@ -47,7 +48,7 @@ const s: Strings = {
   deleteTitle: (name) => `Vymazať ${name}?`,
   deleteMessage: (count, sessions) => {
     if (sessions === 0) return `Počet ${count} sa natrvalo vymaže.`;
-    switch (new Intl.PluralRules('sk').select(sessions)) {
+    switch (pluralRules('sk').select(sessions)) {
       case 'one':
         return `Počet ${count} a ${sessions} uložená relácia sa natrvalo vymažú.`;
       case 'few':

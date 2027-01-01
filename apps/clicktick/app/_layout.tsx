@@ -37,7 +37,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: ink.ground },
         }}
       >
-        <Stack.Screen name="index" options={{ title: t.countersTitle, headerLargeTitle: true }} />
+        <Stack.Screen name="index" options={{ title: t.countersTitle }} />
         <Stack.Screen name="count/[id]" options={{ headerShown: false, gestureEnabled: true }} />
         <Stack.Screen name="edit" options={{ presentation: 'modal', title: t.editTitle }} />
         <Stack.Screen name="history/[id]" options={{ title: t.history }} />

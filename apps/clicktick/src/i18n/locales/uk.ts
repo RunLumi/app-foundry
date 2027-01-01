@@ -1,4 +1,5 @@
 import type { Strings } from '../types.ts';
+import { pluralRules } from '../plural.ts';
 
 const s: Strings = {
   color: { brass: 'Латунний', signal: 'Червоний', teal: 'Бірюзовий', cobalt: 'Синій', moss: 'Зелений', plum: 'Сливовий' },
@@ -47,7 +48,7 @@ const s: Strings = {
   deleteTitle: (name) => `Видалити «${name}»?`,
   deleteMessage: (count, sessions) => {
     if (sessions === 0) return `Рахунок ${count} буде видалено назавжди.`;
-    switch (new Intl.PluralRules('uk').select(sessions)) {
+    switch (pluralRules('uk').select(sessions)) {
       case 'one':
         return `Рахунок ${count} і ${sessions} збережений сеанс буде видалено назавжди.`;
       case 'few':
