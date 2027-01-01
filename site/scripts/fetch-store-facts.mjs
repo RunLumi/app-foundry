@@ -7,6 +7,7 @@
 // for example after an app is taken off sale.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { lookupUrl, resultFor } from './store-lookup.mjs';
 
 const SHOT_WIDTH = 460;
 const MAX_SHOTS = 5;
@@ -53,22 +54,17 @@ const sized = (url) => url.replace(/\/[^/]+$/, `/${SHOT_WIDTH}x0w.webp`);
 
 const catalog = JSON.parse(readFileSync('site/src/data/catalog.json', 'utf8'));
 const previous = existsSync(FACTS_FILE) ? JSON.parse(readFileSync(FACTS_FILE, 'utf8')) : {};
-const withIds = catalog.filter((a) => a.ascAppId);
 const languageName = new Intl.DisplayNames(['en'], { type: 'language' });
 
-const lookup = await (
-  await get(
-    `https://itunes.apple.com/lookup?country=us&entity=software&id=${withIds.map((a) => a.ascAppId).join(',')}`,
-  )
-).json();
+const lookup = await (await get(lookupUrl(catalog))).json();
 if (!Array.isArray(lookup.results)) throw new Error('App Store lookup returned no results array');
 
 rmSync(STAGING_DIR, { recursive: true, force: true });
 const facts = {};
 const refreshed = [];
 try {
-  for (const app of withIds) {
-    const r = lookup.results.find((x) => String(x.trackId) === app.ascAppId);
+  for (const app of catalog) {
+    const r = resultFor(app, lookup.results);
     if (!r) {
       if (previous[app.id] && !prune) {
         console.warn(
@@ -124,5 +120,5 @@ try {
   rmSync(STAGING_DIR, { recursive: true, force: true });
 }
 console.log(
-  `store facts: ${Object.keys(facts).length} of ${withIds.length} apps (${refreshed.length} refreshed)`,
+  `store facts: ${Object.keys(facts).length} of ${catalog.length} apps (${refreshed.length} refreshed)`,
 );

@@ -21,7 +21,7 @@ npm run site:preview
 | Source | What it holds |
 | --- | --- |
 | `src/data/catalog.json` | Names, descriptions and store IDs, generated from each app's store config by `npm run site:catalog`. |
-| `src/data/store-facts.json` | Public App Store facts for live apps (version, size, languages, release dates, screenshots in `public/shots/`). Refresh with `npm run site:facts`, which needs network access and replaces nothing until every download succeeds. An app the lookup stops returning keeps its facts until you run it with `-- --prune`. An app counts as live once it appears here. |
+| `src/data/store-facts.json` | Public App Store facts for live apps (version, size, languages, release dates, screenshots in `public/shots/`). Refresh with `npm run site:facts`, which needs network access and replaces nothing until every download succeeds. An app the lookup stops returning keeps its facts until you run it with `-- --prune`. An app counts as live once it appears here. It asks for every app in the catalog by bundle ID, so an app on sale is found even without an App Store ID in its `eas.json`. |
 | `src/data/play-state.json` | Which apps are public on Google Play, and their links. Refresh with `npm run site:play`, which needs network access and writes nothing if a check fails. Run it with `site:facts` after any store release. |
 | `src/content/apps/<id>.json` | The answer-first copy for each app page: H1, a short answer, key facts, who it suits and does not suit, three steps, FAQ and related apps. |
 | `src/data/collections.ts` | The audience collections, their buying criteria and member apps. |

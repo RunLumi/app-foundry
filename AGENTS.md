@@ -346,6 +346,8 @@ Every mobile app and game (utility, tool, puzzle, card, board, arcade, idle or w
 - If the deploy ends with `WARNING: the deploy is live, but IndexNow was not told`, the deploy is not finished. From the same checkout, run `npm run site:indexnow` and follow its message until it reports the pages sent, then record the result with the deploy. Never delete `site/.indexnow-pending.json` to clear the warning.
 - Keep the key file `site/public/<32 hex characters>.txt` deployed and unchanged. It is public by design and limits submissions to URLs under `/apps/`. Google does not use IndexNow and reads the sitemap instead. See `site/README.md` for `--all`, single pages and `--dry-run`.
 
+- After a store release, run `npm run site:facts` and `npm run site:play` and merge the result. Until then the app's page says "not available to download yet" and has no store link. On 2027-01-01 eight apps that were on sale had such a page. `site:facts` finds apps by bundle ID, so it does not need the App Store ID in `eas.json`.
+
 ## Build output location
 
 The internal disk is small, and a full set of iOS builds fills it. Keep all local build output on the external SSD, outside the repository:
