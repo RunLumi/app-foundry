@@ -6,7 +6,8 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Icon } from '@foundry/icons';
 import { bump, canUndo, crossedGoal, findCounter, goalProgress, goalReached, reset, undo, undoReset } from '../../src/core/counters';
 import { clock, lastMinute, runningPace, sinceLastTap } from '../../src/core/pace';
-import { MAX_COUNT, type Session } from '../../src/core/types';
+import { announcement } from '../../src/core/announce';
+import { MAX_COUNT, type Counter, type Session } from '../../src/core/types';
 import { hapticCount, hapticSelection, hapticSuccess } from '../../src/haptics';
 import { dec, num, t } from '../../src/i18n';
 import { newId } from '../../src/ids';
@@ -20,6 +21,14 @@ import { HoldButton } from '../../src/ui/HoldButton';
 
 const AWAKE_TAG = 'clicktick-counting';
 const UNDO_RESET_MS = 6000;
+let readerOn = false;
+
+/** What a screen reader hears after a change: the number, plus the goal or the limit when this change reached it. */
+function spokenChange(before: Counter | undefined, after: Counter | undefined): string | null {
+  if (!after) return null;
+  const said = announcement(before, after);
+  return said === 'goal' ? `${num(after.count)}. ${t.goalReached}` : said === 'limit' ? `${num(after.count)}. ${t.atLimit}` : num(after.count);
+}
 
 /** Re-renders once a second so "last tap … ago" and the session clock move. */
 function useNow(active: boolean): number {
@@ -51,13 +60,19 @@ export default function CountScreen() {
 
   useEffect(() => () => { if (filedTimer.current) clearTimeout(filedTimer.current); }, []);
 
+  useEffect(() => {
+    AccessibilityInfo.isScreenReaderEnabled().then((v) => { readerOn = v; }).catch(() => undefined);
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', (v) => { readerOn = v; });
+    return () => sub.remove();
+  }, []);
+
   if (!c) return null;
 
   const plate = PLATES[c.color];
   const stepText = num(c.step);
   const spoken = t.cardSpoken(c.name, num(c.count), c.goal === null ? null : num(c.goal));
 
-  const change = (direction: 1 | -1) => {
+  const change = (direction: 1 | -1, quiet = false) => {
     const before = findCounter(getApp(), c.id);
     const next = bump(getApp(), c.id, direction, Date.now());
     if (next === getApp()) return;
@@ -66,13 +81,28 @@ export default function CountScreen() {
     const after = findCounter(next, c.id);
     if (crossedGoal(before, after)) hapticSuccess();
     else if (getApp().prefs.haptics) hapticCount();
+    if (!quiet && readerOn && announcement(before, after) !== null) AccessibilityInfo.announceForAccessibility(spokenChange(before, after) ?? '');
   };
 
   const onAction = (e: AccessibilityActionEvent) => {
-    if (e.nativeEvent.actionName === 'increment') change(1);
-    if (e.nativeEvent.actionName === 'decrement') change(-1);
+    const before = findCounter(getApp(), c.id);
+    if (e.nativeEvent.actionName === 'increment') change(1, true);
+    if (e.nativeEvent.actionName === 'decrement') change(-1, true);
+    const text = spokenChange(before, findCounter(getApp(), c.id));
+    if (text) AccessibilityInfo.announceForAccessibility(text);
+  };
+
+  const onMinus = () => {
+    change(-1);
     const after = findCounter(getApp(), c.id);
-    if (after) AccessibilityInfo.announceForAccessibility(num(after.count));
+    if (readerOn && after) AccessibilityInfo.announceForAccessibility(num(after.count));
+  };
+
+  const onUndo = () => {
+    commit(undo(getApp(), c.id));
+    hapticSelection();
+    const after = findCounter(getApp(), c.id);
+    if (readerOn && after) AccessibilityInfo.announceForAccessibility(num(after.count));
   };
 
   const doReset = () => {
@@ -115,9 +145,9 @@ export default function CountScreen() {
         <IconButton icon="chevronLeft" label={t.back} color={ink.ink} pressed={ink.cardPressed} onPress={() => router.back()} />
         <Text accessibilityRole="header" numberOfLines={1} style={{ flex: 1, color: ink.ink, fontSize: 19, fontWeight: '700' }}>{c.name}</Text>
         <IconButton icon="undo" label={t.undo} color={ink.ink} pressed={ink.cardPressed} disabled={!canUndo(c)}
-          onPress={() => { commit(undo(getApp(), c.id)); hapticSelection(); }} />
+          onPress={onUndo} />
         <IconButton icon="decrement" label={t.minus(stepText)} color={ink.ink} pressed={ink.cardPressed} disabled={c.count - c.step < 0}
-          onPress={() => change(-1)} />
+          onPress={onMinus} />
         <IconButton icon="edit" label={t.edit} color={ink.ink} pressed={ink.cardPressed}
           onPress={() => router.push({ pathname: '/edit', params: { id: c.id } })} />
       </View>

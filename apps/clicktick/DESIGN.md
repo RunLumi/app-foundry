@@ -16,6 +16,8 @@ a headcount. Often one-handed, standing, outdoors, sometimes wearing gloves. Nee
 - eyes-free confirmation (a haptic click, on by default, switchable);
 - VoiceOver and TalkBack: the plate is an **adjustable** control, so swipe up adds a step and swipe down takes one
   away; it speaks "Laps, 42 of 100";
+- screen readers also hear "Goal reached" at the change that crosses the goal and the limit when it is reached
+  (`src/core/announce.ts`); minus and undo say the new count;
 - Dynamic Type everywhere except the digit windows, which scale to fit the plate;
 - contrast 4.5:1 for every text pair in both themes; counter colours are never the only carrier of meaning (each
   counter has its name, and the goal shows a number as well as a ring);
@@ -37,6 +39,8 @@ with its time, so the app can undo, show the pace and file the session in histor
 
 - **Counters** (home, `app/index.tsx`): one card per counter: colour strip, name, digit windows, goal bar when a goal
   is set. Tapping the card opens it. One dominant action: **Add counter**. Settings in the header.
+  Since 1.0.0 (2) each card has a quick-count disc (plus, 48 pt) in its name row: it adds the counter's step without
+  opening it (full press, not press-in, so a scroll never counts). Screen readers get it as a custom action on the card.
 - **Counter** (`app/count/[id].tsx`): the plate fills the screen between a slim top row (back, name, undo, minus,
   edit) and a slim bottom row (session facts and the reset button). Touching the plate adds the counter's step.
 - **Reset** asks for a press-and-hold of about 0.6 s on its own button (never on the plate). It files the session
@@ -44,7 +48,10 @@ with its time, so the app can undo, show the pace and file the session in histor
 - **Edit** (`app/edit.tsx`, sheet): name, step (1, 2, 5, 10), goal (none or a number with a stepper), colour
   (six swatches), delete with a confirmation that names the count.
 - **History** (`app/history/[id].tsx`): past sessions, newest first: date, duration, total, pace. Share as CSV.
-- **Settings** (`app/settings.tsx`): tap click (haptics), keep screen awake while counting, nudges (three kinds and
+  From two sessions on, a bar chart of the last 14 sessions sits on top (newest on the right, also in RTL; bars in
+  the plate colour, older ones at 55 %), with "Best" and "Average" under it and one spoken summary (`src/core/chart.ts`).
+- **Settings** (`app/settings.tsx`; since 1.0.0 (2) a backup status line, "No backup file yet" or "Backup file made
+  N days ago", check symbol up to 14 days, warning symbol after, `src/core/backupAge.ts`): tap click (haptics), keep screen awake while counting, nudges (three kinds and
   the time of day), export everything as CSV, back up, restore, usage statistics switch, privacy, support, terms.
 
 ## Composition, typography, colour, shape
@@ -64,6 +71,9 @@ with its time, so the app can undo, show the pace and file the session in histor
 `@foundry/icons` only, outline at rest, filled when active: `add` (new counter), `decrement` (minus one), `undo`,
 `edit`, `history`, `exportTable`, `settings`, `target` (goal), `clock`, `haptics`, `delete`, `number`. App icon: a
 brass tally-counter face with four digit windows and the ring of the thumb button, drawn in SVG (no text).
+
+App Store banners (2027-01-02): header = one brass counter on warm charcoal; search = a thumb on the plunger at a
+running track. No words. Sources, prompt and export script in `store/banners/`.
 
 ## Motion and haptics
 

@@ -31,8 +31,9 @@ export function demoState(empty: AppState, now: number): AppState | null {
     { id: 'birds', name: birds, color: 'moss', step: 1, goal: null, count: 9, startedAt: now - 15 * min, taps: taps(9, now - 15 * min, 95_000), createdAt: now - 5 * 86_400_000 },
   ];
   const day = 86_400_000;
-  const sessions: Session[] = [212, 241, 198, 265, 230].map((count, i) => {
-    const endedAt = now - (5 - i) * day;
+  const totals = [188, 212, 241, 176, 198, 265, 230, 249, 221];
+  const sessions: Session[] = totals.map((count, i) => {
+    const endedAt = now - (totals.length - i) * day;
     const startedAt = endedAt - (40 + i * 3) * min;
     return { id: `door-${i}`, counterId: 'door', count, startedAt, endedAt, taps: count };
   });

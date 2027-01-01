@@ -9,7 +9,9 @@ import { locale, t } from '../src/i18n';
 import { shareCsv } from '../src/share';
 import { acceptNudges, getMemory, settingsTouched, subscribeMemory } from '../src/bell';
 import { pickRestore, shareBackup } from '../src/backupFile';
-import { dataText, nudgeText } from '../src/i18n/extra';
+import { useBackupStamp } from '../src/backupStamp';
+import { backupState } from '../src/core/backupAge';
+import { dataText, moreText, nudgeText } from '../src/i18n/extra';
 import { NUDGE_HOURS, NUDGE_KINDS, type NudgeHour, type NudgeKind } from '../src/core/types';
 import { commit, getApp, useStore } from '../src/store';
 import { useInk, type Ink } from '../src/theme';
@@ -51,6 +53,16 @@ function ActionRow({ ink, icon, label, hint, onPress, disabled }: { ink: Ink; ic
   );
 }
 
+function BackupStatusRow({ ink, text, ok }: { ink: Ink; text: string; ok: boolean }) {
+  return (
+    <View accessible accessibilityLabel={text}
+      style={{ minHeight: 52, paddingHorizontal: 16, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: 1, borderColor: ink.rule }}>
+      <Icon name={ok ? 'ok' : 'warning'} size={20} color={ok ? ink.ok : ink.warn} />
+      <Text style={{ flex: 1, color: ink.ink, fontSize: 15 }}>{text}</Text>
+    </View>
+  );
+}
+
 const KIND_ICON: Record<NudgeKind, IconName> = { open: 'clock', close: 'target', rhythm: 'calendar' };
 
 function LinkRow({ ink, icon, label, url }: { ink: Ink; icon: IconName; label: string; url: string }) {
@@ -75,6 +87,8 @@ export default function SettingsScreen() {
     commit({ ...cur, prefs: { ...cur.prefs, [key]: value } });
   };
   const hasData = app.sessions.length > 0 || app.counters.some((c) => c.count > 0);
+  const stamp = useBackupStamp();
+  const state = stamp === undefined ? null : backupState(stamp, Date.now(), app.counters.length > 0);
   const memory = useSyncExternalStore(subscribeMemory, getMemory);
   const setNudge = (kind: NudgeKind, value: boolean) => {
     hapticSelection();
@@ -147,6 +161,10 @@ export default function SettingsScreen() {
           </View>
           <Icon name="share" size={18} color={ink.muted} />
         </Pressable>
+        {state !== null && state.kind !== 'nothing' ? (
+          <BackupStatusRow ink={ink} ok={state.kind === 'fresh'}
+            text={state.kind === 'never' ? moreText.backupNever : moreText.backupAge(state.days)} />
+        ) : null}
         <ActionRow ink={ink} icon="backup" label={dataText.backup} hint={dataText.backupHint} onPress={() => void shareBackup()} disabled={app.counters.length === 0} />
         <ActionRow ink={ink} icon="restore" label={dataText.restore} hint={dataText.restoreHint} onPress={() => void pickRestore()} />
       </Section>
