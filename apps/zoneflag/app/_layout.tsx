@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { AppState } from 'react-native';
+import { AppState, useColorScheme } from 'react-native';
 import { router, Stack, usePathname } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
@@ -12,6 +12,7 @@ import { visited } from '../src/phone/bell.ts';
 import { clearTray } from '../src/phone/send.ts';
 import { showYard } from '../src/ui/showYard.ts';
 import { ShutDoor } from '../src/ui/ShutDoor.tsx';
+import { useDemoRoute } from '../src/ui/demoRoute.ts';
 import { useLook, useStill } from '../src/ui/look.ts';
 
 /** One event with constant feature names (docs/TELEMETRY.md). */
@@ -42,9 +43,13 @@ function follow(tap: Notifications.NotificationResponse | null, path: string): v
 
 export default function Frame() {
   const look = useLook();
+  const scheme = useColorScheme();
+  /** The stack draws the status bar itself, so each page names its own: light on the dark yard and walk bars. */
+  const bar = scheme === 'dark' ? 'light' : 'dark';
   const still = useStill();
   const { state } = useKept();
   const path = usePathname();
+  useDemoRoute();
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(look.ground).catch(() => undefined);
@@ -75,12 +80,21 @@ export default function Frame() {
               headerStyle: { backgroundColor: look.ground },
               headerTintColor: look.ink,
               contentStyle: { backgroundColor: look.ground },
+              statusBarStyle: bar,
             }}
           >
-            <Stack.Screen name="index" options={{ headerShown: false, title: 'Yard' }} />
+            <Stack.Screen
+              name="index"
+              options={{ headerShown: false, title: 'Yard', statusBarStyle: 'light' }}
+            />
             <Stack.Screen
               name="walk"
-              options={{ headerShown: false, gestureEnabled: false, title: 'Walk' }}
+              options={{
+                headerShown: false,
+                gestureEnabled: false,
+                title: 'Walk',
+                statusBarStyle: 'light',
+              }}
             />
             <Stack.Screen name="flag" options={{ title: 'Flag' }} />
             <Stack.Screen name="part" options={{ title: 'Buried part' }} />
@@ -96,7 +110,7 @@ export default function Frame() {
         ) : (
           <ShutDoor />
         )}
-        <StatusBar style={path === '/' || path === '/walk' ? 'light' : 'auto'} />
+        <StatusBar style={path === '/' || path === '/walk' ? 'light' : bar} />
       </TelemetryProvider>
     </GestureHandlerRootView>
   );

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01-yard",
+    "path": "/",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Every head flagged on your own photo" }
+  },
+  {
+    "name": "02-walk",
+    "path": "/walk?station=s2&view=front",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Walk a station, tap each head" }
+  },
+  {
+    "name": "03-part",
+    "path": "/flag?id=box",
+    "appearance": "light",
+    "waitMs": 3000,
+    "caption": { "en": "Find the buried box with two tapes" }
+  },
+  {
+    "name": "04-chart",
+    "path": "/chart",
+    "appearance": "light",
+    "waitMs": 3500,
+    "caption": { "en": "A chart for the controller door" }
+  },
+  {
+    "name": "05-log",
+    "path": "/log",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Every repair, head by head" }
+  },
+  {
+    "name": "06-season",
+    "path": "/season",
+    "appearance": "dark",
+    "waitMs": 3000,
+    "caption": { "en": "Start-up to winter, on your dates" }
+  }
+]
