@@ -79,6 +79,10 @@ export default function RootLayout() {
         <Stack.Screen name="setup" options={{ title: 'Farm setup' }} />
         <Stack.Screen name="entry" options={{ title: '' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen
+          name="tag"
+          options={{ title: 'Crate tag', presentation: 'fullScreenModal' }}
+        />
       </Stack>
       <StatusBar style="auto" />
     </TelemetryProvider>

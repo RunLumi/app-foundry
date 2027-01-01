@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTrack } from '@foundry/telemetry';
 import { act } from '../src/act.ts';
 import { MAX_COUNT, addPick, removePick, savePick } from '../src/domain/farm.ts';
-import { harvestDays } from '../src/domain/days.ts';
+import { harvestWeek, weekOf } from '../src/domain/days.ts';
 import { firstCrate, lastBedFor, recentFirst } from '../src/domain/habits.ts';
 import { pressKey } from '../src/domain/keypad.ts';
 import type { Pick } from '../src/domain/types.ts';
@@ -15,7 +15,14 @@ import { newId } from '../src/ids.ts';
 import { back, go } from '../src/nav.ts';
 import { markAdded, markSaved, useFarm } from '../src/store.ts';
 import { Keypad } from '../src/ui/Keypad.tsx';
-import { ColumnHead, IconButton, MainAction, Stepper, TagRow } from '../src/ui/kit.tsx';
+import {
+  ColumnHead,
+  IconButton,
+  MainAction,
+  QuietAction,
+  Stepper,
+  TagRow,
+} from '../src/ui/kit.tsx';
 import { SavedBar } from '../src/ui/SavedBar.tsx';
 import { CORNER, TARGET, sides, usePaint } from '../src/ui/theme.ts';
 import { Glyph, Stamp, Text } from '../src/ui/type.tsx';
@@ -58,6 +65,8 @@ export default function WeighScreen() {
   // Null follows the calendar: a screen left open overnight weighs into the new day's lot.
   const [chosenDay, setChosenDay] = useState<string | null>(editing?.day ?? null);
   const day = chosenDay ?? today;
+  // Which page of harvest days is on offer: 0 is the last seven days; a crate being corrected opens on its own page.
+  const [weeksBack, setWeeksBack] = useState<number>(weekOf(today, editing?.day ?? today));
   const [folded, setFolded] = useState(false);
 
   // A crop, bed or container added from here is the one meant: it is chosen when the screen comes back.
@@ -147,7 +156,7 @@ export default function WeighScreen() {
     );
   };
 
-  const days = harvestDays(today, day);
+  const days = harvestWeek(today, day, weeksBack);
   const short = height < 700;
   const packed = container ? `${boxes} × ${container.name}` : 'Loose';
   const summary = `${crop?.name ?? 'No crop'} · ${bed?.name ?? 'No bed'} · ${packed} · ${dayWords(day, today)}`;
@@ -273,6 +282,24 @@ export default function WeighScreen() {
                 value={day}
                 onChange={(d) => setChosenDay(d === today && !editing ? null : d)}
                 choices={days.map((d) => ({ value: d, label: dayWords(d, today) }))}
+                trailing={
+                  <>
+                    <QuietAction
+                      icon="chevronLeft"
+                      label="Earlier"
+                      spoken="Show the week before"
+                      onPress={() => setWeeksBack((w) => w + 1)}
+                    />
+                    {weeksBack > 0 ? (
+                      <QuietAction
+                        icon="chevronRight"
+                        label="Later"
+                        spoken="Show the week after"
+                        onPress={() => setWeeksBack((w) => w - 1)}
+                      />
+                    ) : null}
+                  </>
+                }
               />
             </View>
           </>

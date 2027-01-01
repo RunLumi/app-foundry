@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useTrack } from '@foundry/telemetry';
+import { copyAge, copyAgeWords } from '../domain/copyAge.ts';
 import { pickBackup, shareBackup, shareDispatches, sharePicks } from '../services/files.ts';
 import { clearDelivered, refreshNudge } from '../services/nudges.ts';
-import { setFarm, useFarm } from '../store.ts';
+import { getSnapshot, setFarm, setSettings, useFarm } from '../store.ts';
 import { plural } from '../words.ts';
 import { ColumnHead, Line, Sheet } from './kit.tsx';
 import { notSaved } from './notSaved.ts';
 import { usePaint } from './theme.ts';
-import { Text } from './type.tsx';
+import { Glyph, Text } from './type.tsx';
 
 /**
  * The season's paperwork: the two sheets a buyer, an inspector or a spreadsheet may ask for, and the whole log as
@@ -27,6 +28,9 @@ export function Records() {
       farm.picks.length ===
     0;
 
+  const age = copyAge(settings.lastCopyAt, Date.now());
+  const copyWords = copyAgeWords(age);
+
   const run = async (work: () => Promise<void>): Promise<void> => {
     if (busy) return;
     setBusy(true);
@@ -43,6 +47,13 @@ export function Records() {
     run(async () => {
       await work();
       track('feature_used', { feature: 'csv_sheet_made' });
+    });
+  // Stamped once the file was written and the share sheet opened; a failed write throws before this. The share
+  // sheet does not report a cancel, so the words say a copy was made, not where it went.
+  const keep = (): Promise<void> =>
+    run(async () => {
+      await shareBackup(farm);
+      setSettings({ ...getSnapshot().settings, lastCopyAt: Date.now() });
     });
   const load = (): Promise<void> =>
     run(async () => {
@@ -98,7 +109,7 @@ export function Records() {
           icon="archive"
           title="Keep a copy"
           note="The whole log as one file"
-          onPress={() => void run(() => shareBackup(farm))}
+          onPress={() => void keep()}
           disabled={busy || empty}
           spoken="Keep a copy of the whole log as one file"
         />
@@ -112,6 +123,22 @@ export function Records() {
           last
         />
       </Sheet>
+      {empty ? null : (
+        <View
+          accessible
+          accessibilityLabel={copyWords}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+        >
+          <Glyph
+            name={age.state === 'fresh' ? 'clock' : 'warning'}
+            size={17}
+            color={age.state === 'fresh' ? p.faded : p.tag}
+          />
+          <Text style={{ flex: 1, color: age.state === 'fresh' ? p.faded : p.tag, fontSize: 14 }}>
+            {copyWords}
+          </Text>
+        </View>
+      )}
       <Text style={{ color: p.faded, fontSize: 14 }}>A file goes only where you send it.</Text>
     </View>
   );

@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { dayOf } from '../src/domain/dates.ts';
@@ -8,7 +8,7 @@ import { go } from '../src/nav.ts';
 import { useFarm } from '../src/store.ts';
 import { ColumnHead, Empty, Hint, Line, MainAction, Mark, Sheet } from '../src/ui/kit.tsx';
 import { sides, usePaint } from '../src/ui/theme.ts';
-import { Stamp, Text } from '../src/ui/type.tsx';
+import { Glyph, Stamp, Text } from '../src/ui/type.tsx';
 import { useToday } from '../src/useToday.ts';
 import { KINDS, clockWords, dayInSentence, dayWords, plural } from '../src/words.ts';
 
@@ -48,20 +48,28 @@ export default function LotScreen() {
       <ScrollView
         contentContainerStyle={{ ...sides(inset), paddingTop: 8, paddingBottom: 24, gap: 20 }}
       >
-        <View style={{ gap: 6 }}>
-          <Stamp
-            size={44}
-            color={p.ink}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            accessibilityLabel={`Lot ${code.split('').join(' ')}`}
-          >
-            {code}
-          </Stamp>
+        <Pressable
+          onPress={() =>
+            go({
+              pathname: '/tag',
+              params: { code, crop: crop.name, net: formatWeight(lot.netG, unit) },
+            })
+          }
+          accessibilityRole="button"
+          accessibilityLabel={`Lot ${code.split('').join(' ')}`}
+          accessibilityHint="Shows the code large"
+          style={({ pressed }) => ({ gap: 6, opacity: pressed ? 0.7 : 1 })}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Stamp size={44} color={p.ink} numberOfLines={1} adjustsFontSizeToFit>
+              {code}
+            </Stamp>
+            <Glyph name="zoomIn" size={22} color={p.faded} />
+          </View>
           <Text
             style={{ color: p.faded, fontSize: 17 }}
           >{`${crop.name} · harvested ${dayInSentence(lot.day, today)}`}</Text>
-        </View>
+        </Pressable>
 
         <View
           accessible

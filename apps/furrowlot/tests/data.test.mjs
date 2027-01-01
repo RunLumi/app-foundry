@@ -181,6 +181,18 @@ test('settings survive bad storage', () => {
   );
 });
 
+test('the last copy time loads, and bad values become never', () => {
+  const old = parseSettings(JSON.stringify({ weight: 'lb' }));
+  assert.equal(old.lastCopyAt, null);
+  assert.equal(DEFAULT_SETTINGS.lastCopyAt, null);
+  assert.equal(
+    parseSettings(JSON.stringify({ lastCopyAt: 1_767_000_000_000 })).lastCopyAt,
+    1_767_000_000_000,
+  );
+  assert.equal(parseSettings(JSON.stringify({ lastCopyAt: -5 })).lastCopyAt, null);
+  assert.equal(parseSettings(JSON.stringify({ lastCopyAt: '1767000000000' })).lastCopyAt, null);
+});
+
 function memory() {
   const map = new Map();
   let failing = false;

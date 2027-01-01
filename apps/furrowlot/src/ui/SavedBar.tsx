@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { AccessibilityInfo, Platform, View } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, View } from 'react-native';
 import { act } from '../act.ts';
 import { removePick } from '../domain/farm.ts';
 import { lotCode, pickNet } from '../domain/lots.ts';
 import { savedSentence } from '../domain/spoken.ts';
 import { formatWeight } from '../domain/weight.ts';
+import { go } from '../nav.ts';
 import { markSaved, useFarm } from '../store.ts';
 import { IconButton } from './kit.tsx';
 import { CORNER, usePaint } from './theme.ts';
@@ -46,16 +47,21 @@ export function SavedBar() {
       }}
     >
       <Glyph name="done" size={20} color={p.leaf} weight="semibold" />
-      <View
-        accessible
+      <Pressable
+        onPress={() => go({ pathname: '/tag', params: { code, crop: crop.name, net } })}
+        accessibilityRole="button"
         accessibilityLabel={`Saved ${net} to lot ${code.split('').join(' ')}`}
-        style={{ flex: 1, paddingVertical: 6 }}
+        accessibilityHint="Shows the code large"
+        style={({ pressed }) => ({ flex: 1, paddingVertical: 6, opacity: pressed ? 0.7 : 1 })}
       >
         <Text style={{ color: p.ink, fontSize: 14 }}>{`Saved ${net} · write on the crate`}</Text>
-        <Stamp size={20} color={p.ink}>
-          {code}
-        </Stamp>
-      </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Stamp size={20} color={p.ink}>
+            {code}
+          </Stamp>
+          <Glyph name="zoomIn" size={16} color={p.faded} />
+        </View>
+      </Pressable>
       <IconButton icon="undo" label="Undo this crate" onPress={undo} />
     </View>
   );
