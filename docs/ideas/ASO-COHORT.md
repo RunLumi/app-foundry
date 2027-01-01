@@ -44,9 +44,11 @@ Status: competition was scanned; **search popularity is not yet measured**. Titl
 | 4 | [Stillbell](../../apps/stillbell/) | 2026-12-15 |
 | 5 | [Spendbook](../../apps/spendbook/) | 2026-12-16 |
 | 6 | [Swapscale](../../apps/swapscale/README.md) (unit converter) | 2026-12-19, build cycle `20261219-1307` |
+| 10 | [Clicktick](../../apps/clicktick/README.md) (tally counter) | 2027-01-01, build cycle `20270101-1029` |
 
-Rank 2 (plant watering) is a promotion, not built yet. Next new build in rank order: 8, tape measure (needs AR /
-camera; the cycle may skip it for that), then 10, tally counter.
+Rank 2 (plant watering) is a promotion, not built yet. Rank 8, tape measure, was skipped by the build cycle on
+2027-01-01 (needs AR or camera accuracy it cannot verify; `DECISIONS/2027-01-01-tape-measure.md`). Next new build in
+rank order: 11, dice roller.
 
 ## Build order
 

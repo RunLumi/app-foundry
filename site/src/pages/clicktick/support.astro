@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Clicktick support"
+  description="How to undo a tap, how reset and its undo work, how to set a step or goal, export a CSV, back up and restore, and switch off reminders or statistics."
+  path="/clicktick/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Clicktick · Support</p>
+    <h1>Help for the counting hand</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I undo a tap?</h2>
+        <p>On the counter, tap the curved arrow at the top. It takes back the last tap. Every tap of the running session is logged, so you can keep stepping back. The minus button next to it takes away one step.</p>
+      </section>
+      <section>
+        <h2>How does reset work, and how do I undo it?</h2>
+        <p>
+          Press and hold Reset at the bottom of the counter for about half a second; a plain tap does nothing. The session
+          is filed in the counter's history with its start, end and total, and a banner with Undo stays for six seconds.
+          Tap Undo if the reset was a slip.
+        </p>
+      </section>
+      <section>
+        <h2>How do I set a step or a goal?</h2>
+        <p>On the counter, tap the pencil. Choose a step of +1, +2, +5 or +10, switch off “No goal” to set a goal with the minus and plus buttons, pick a colour, and tap Save.</p>
+      </section>
+      <section>
+        <h2>How do I export a CSV file?</h2>
+        <p>For one counter, open its history (the clock button at the bottom of the counter) and tap the share button at the top. For everything, use Settings, then Export all. The file leaves the phone only when you send it.</p>
+      </section>
+      <section>
+        <h2>How do I back up and restore?</h2>
+        <p>
+          In Settings, Back up makes one file with all counters and history; save it to Files or send it to yourself.
+          Restore (also in Settings) reads that file on any phone. Restoring replaces what is on the phone; a copy of the
+          previous data is kept on the phone first. A damaged or unknown file is refused and nothing changes.
+        </p>
+      </section>
+      <section>
+        <h2>How do I turn off reminders or the tap click?</h2>
+        <p>In Settings, under Nudges, each kind (count left running, goal within reach, usual day) has its own switch, and you can pick morning, midday or evening. Under Counting, Tap click switches off the light vibration on each count.</p>
+      </section>
+      <section>
+        <h2>How do I turn off the usage statistics?</h2>
+        <p>In Settings, switch off "Share anonymous usage statistics". Everything else keeps working.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still counting?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and say which phone you have.</p> : <p>The contact address will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

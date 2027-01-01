@@ -1,0 +1,52 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="clicktick"
+  title="Tally Counter: Clicktick"
+  description="A tally counter with the whole screen as its button. Several counters, steps and goals, undo for every tap, pace and history. Free, no ads, no account."
+>
+  <Fragment slot="lede">One tap, one count. Keep count of what matters, and take back the tap you did not mean.</Fragment>
+
+  <section class="prose-block">
+    <h2>The whole screen is the button</h2>
+    <p>
+      Put the phone down on the bench and tap anywhere. Each touch adds to the count, so you do not have to aim for a small
+      key while you keep hold of the things you are counting. Turn on VoiceOver and swipe up or down to count instead.
+    </p>
+
+    <h2>Several counters, one screen</h2>
+    <p>
+      Give each counter a name and a colour. Choose a step of 1, 2, 5 or 10, and set a goal if you want one.
+    </p>
+
+    <h2>Every tap is logged</h2>
+    <p>
+      Undo takes back the last tap. The session shows your pace, so you can see how the count is going without doing the
+      arithmetic yourself.
+    </p>
+
+    <h2>Reset, and what it keeps</h2>
+    <p>
+      Reset is press and hold. The session is filed in the counter's history, and a six-second undo lets you take the
+      reset back if it was a slip. Each counter keeps its own history.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What stays with you</h2>
+    <p>
+      Counts, names, history and settings stay on your phone. Files leave only when you share a CSV or a backup. Optional
+      reminders are scheduled on the phone itself, with no push server, and the app sends no other data except anonymous
+      usage statistics; see the <a href="/apps/clicktick/privacy/">privacy page</a>.
+    </p>
+    <h2>Export and back up</h2>
+    <p>
+      Export a counter's history as a CSV file, or make a backup file and restore it on another phone. Restoring replaces
+      what is on the phone, and a copy of the previous data is kept on the phone.
+    </p>
+  </section>
+</ProductPage>

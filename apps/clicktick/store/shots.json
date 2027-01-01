@@ -1,0 +1,7 @@
+[
+  { "name": "01-plate", "path": "/count/door", "appearance": "light", "waitMs": 3000, "caption": { "en": "The whole screen is the button" } },
+  { "name": "02-counters", "path": "/", "appearance": "light", "waitMs": 2500, "caption": { "en": "As many counters as you need" } },
+  { "name": "03-history", "path": "/history/door", "appearance": "light", "waitMs": 3000, "caption": { "en": "Reset files it in history" } },
+  { "name": "04-goal", "path": "/count/laps", "appearance": "dark", "waitMs": 3000, "caption": { "en": "Goals, steps and pace" } },
+  { "name": "05-edit", "path": "/edit?id=laps", "appearance": "light", "waitMs": 3000, "caption": { "en": "Your colour, step and goal" } }
+]
