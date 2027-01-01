@@ -26,7 +26,7 @@ const english = {
   description: englishDescription,
 };
 
-module.exports = {
+const listings = {
   'en-GB': {
     ...english,
     keywords: [
@@ -828,3 +828,64 @@ module.exports = {
     ),
   },
 };
+
+// What's New for 1.0.1, one line per locale, written by a model on 2027-01-01 from the English line in store.config.js.
+// Native-speaker review is still pending.
+const whatsNew = {
+  'en-GB':
+    'The clock and battery at the top of the screen are easy to read again on the dark bar in light mode.',
+  'en-AU':
+    'The clock and battery at the top of the screen are easy to read again on the dark bar in light mode.',
+  'en-CA':
+    'The clock and battery at the top of the screen are easy to read again on the dark bar in light mode.',
+  'de-DE':
+    'Uhrzeit und Akku oben am Bildschirm sind im hellen Modus auf der dunklen Leiste wieder gut lesbar.',
+  'fr-FR':
+    "L'heure et la batterie en haut de l'écran sont de nouveau lisibles sur la barre sombre en mode clair.",
+  'fr-CA':
+    "L'heure et la pile en haut de l'écran sont de nouveau lisibles sur la barre foncée en mode clair.",
+  'es-ES':
+    'La hora y la batería en la parte superior vuelven a leerse bien sobre la barra oscura en modo claro.',
+  'es-MX':
+    'La hora y la batería en la parte superior se vuelven a leer bien sobre la barra oscura en modo claro.',
+  'pt-BR':
+    'O relógio e a bateria no alto da tela voltam a ser fáceis de ler sobre a barra escura no modo claro.',
+  'pt-PT':
+    'O relógio e a bateria no topo do ecrã voltam a ler-se bem sobre a barra escura no modo claro.',
+  it: "L'ora e la batteria in alto sullo schermo tornano leggibili sulla barra scura in modalità chiara.",
+  'nl-NL':
+    'De klok en de batterij boven in het scherm zijn in de lichte modus weer goed leesbaar op de donkere balk.',
+  sv: 'Klockan och batteriet högst upp på skärmen syns tydligt igen på det mörka fältet i ljust läge.',
+  da: 'Uret og batteriet øverst på skærmen er igen lette at læse på den mørke bjælke i lys tilstand.',
+  no: 'Klokken og batteriet øverst på skjermen er lette å lese igjen på den mørke linjen i lys modus.',
+  fi: 'Näytön yläreunan kello ja akku näkyvät taas selvästi tummalla palkilla vaaleassa tilassa.',
+  pl: 'Zegar i bateria u góry ekranu znów są czytelne na ciemnym pasku w trybie jasnym.',
+  cs: 'Hodiny a baterie v horní části obrazovky jsou ve světlém režimu na tmavém pruhu opět dobře čitelné.',
+  sk: 'Hodiny a batéria v hornej časti obrazovky sú vo svetlom režime na tmavom pruhu opäť dobre čitateľné.',
+  hu: 'A képernyő tetején az óra és az akkumulátor világos módban ismét jól olvasható a sötét sávon.',
+  ro: 'Ceasul și bateria din partea de sus a ecranului se citesc din nou bine pe bara întunecată în modul luminos.',
+  hr: 'Sat i baterija na vrhu zaslona ponovno su dobro čitljivi na tamnoj traci u svijetlom načinu.',
+  ca: 'El rellotge i la bateria de dalt de la pantalla tornen a llegir-se bé sobre la barra fosca en mode clar.',
+  el: 'Η ώρα και η μπαταρία στο πάνω μέρος της οθόνης διαβάζονται ξανά καθαρά στη σκούρα μπάρα σε φωτεινή λειτουργία.',
+  ru: 'Часы и заряд батареи вверху экрана снова хорошо видны на тёмной полосе в светлой теме.',
+  uk: 'Годинник і заряд батареї вгорі екрана знову добре видно на темній смузі у світлій темі.',
+  tr: 'Ekranın üstündeki saat ve pil, açık modda koyu çubuğun üzerinde yeniden kolayca okunuyor.',
+  'ar-SA': 'أصبحت الساعة والبطارية أعلى الشاشة واضحتين من جديد على الشريط الداكن في الوضع الفاتح.',
+  he: 'השעון והסוללה בראש המסך שוב קריאים היטב על הפס הכהה במצב בהיר.',
+  hi: 'लाइट मोड में स्क्रीन के ऊपर घड़ी और बैटरी अब गहरी पट्टी पर फिर से साफ़ दिखती हैं।',
+  th: 'นาฬิกาและแบตเตอรี่ด้านบนของหน้าจอกลับมาอ่านง่ายบนแถบสีเข้มในโหมดสว่างแล้ว',
+  vi: 'Đồng hồ và pin ở đầu màn hình lại dễ đọc trên thanh tối ở chế độ sáng.',
+  id: 'Jam dan baterai di bagian atas layar kembali mudah dibaca pada bilah gelap dalam mode terang.',
+  ms: 'Jam dan bateri di bahagian atas skrin kembali mudah dibaca pada bar gelap dalam mod cerah.',
+  'zh-Hans': '浅色模式下，屏幕顶部深色栏上的时间和电池图标重新清晰可读。',
+  'zh-Hant': '淺色模式下，螢幕頂端深色列上的時間和電池圖示重新清楚易讀。',
+  ja: 'ライトモードで、画面上部の濃い色のバーに表示される時刻とバッテリーが再び見やすくなりました。',
+  ko: '라이트 모드에서 화면 위쪽 어두운 막대의 시계와 배터리가 다시 잘 보입니다.',
+};
+
+module.exports = Object.fromEntries(
+  Object.entries(listings).map(([locale, listing]) => [
+    locale,
+    { ...listing, releaseNotes: `• ${whatsNew[locale]}` },
+  ]),
+);

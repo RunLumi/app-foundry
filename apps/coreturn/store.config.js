@@ -30,6 +30,8 @@ module.exports = appleMetadata({
     'offline',
     'csv',
   ],
+  releaseNotes:
+    '• The clock and battery at the top of the screen are easy to read again on the dark bar in light mode.',
   tryIt:
     'tap Log core. Under Supplier type "Eastgate Parts" and pick 30 days. Pick Alternator, type 45 as the core charge and tap Save tag. The board shows $45.00 still out. A question about nudges appears above the tag; either answer is fine. Tap In the van on the tag, then Drop-off at the foot, then Hand over 1, then Handed over. Go back to the board: the core now waits under Awaiting credit, and the $45.00 is still counted, because no credit was seen. Pick that bin, tap Credited, change the sum to 40 and tap Save credit. The core leaves the board. The box symbol at the top opens the closed cores with $40.00 credited and $5.00 short. The gear opens Settings with backup, restore, CSV export and the nudges.',
   purpose:
