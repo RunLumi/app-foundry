@@ -6,7 +6,7 @@
 
 - Publisher: Tini Apps
 - Home-screen name: ParentLog
-- App Store name: **ParentLog: Shared Care Log** (26 characters)
+- App Store name: **Co-Parenting Log: ParentLog** (27 characters) from 1.0.1; 1.0.0 was "ParentLog: Shared Care Log". The translated names are unchanged
 - Subtitle: Handovers, incidents, expenses (30 characters)
 - Bundle / package ID: `app.runlumi.tiniapps.parentlog` (availability not checked)
 - Category: Lifestyle (candidate; alternative Productivity)
@@ -14,12 +14,14 @@
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content). Re-check the questionnaire for family content.
 - Privacy policy: <https://runlumi.app/apps/parentlog/privacy/>
 - Support: <https://runlumi.app/apps/parentlog/support/>
-- Keyword hypotheses (unverified volume): co-parenting, handover, parenting, child expenses, shared care, parent log, journal
+- Keyword hypotheses (unverified volume): co-parenting, custody log, parenting expenses, shared care. The submitted keywords are in
+  `store.config.js` and `store-locales.cjs`; they do not repeat title or subtitle words. "Custody" is a search term only: the
+  visible text makes no custody claim
 - Google Play short description: A calm private log of handovers, incidents and shared costs, kept on your phone.
 
 ## Description draft
 
-ParentLog is a private, single-phone log for parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.
+ParentLog is a private co-parenting log on one phone, for separated or divorced parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.
 
 - Log a handover in seconds: scheduled time, actual time, place and outcome. Late minutes are counted for you
 - A week strip shows each day's handovers as a symbol, so a late or missed one stands out
@@ -28,7 +30,7 @@ ParentLog is a private, single-phone log for parents who share care of a child. 
 - Move an expense from owed to requested to settled, disputed or waived
 - Edits are kept as revisions. Entries are never silently changed, and withdrawing one keeps it in the log with your reason
 - Share a dated PDF for a date range, or export every entry as CSV
-- Back up and restore. No account or ads. Your entries stay on your phone and are not included in anonymous usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs. You can turn them off in Settings.
+- Back up and restore. Free, with no account, ads, subscription or in-app purchases. Your entries stay on your phone and are not included in anonymous usage statistics. Anonymous usage statistics (app opens, session length and feature counts) are sent to our server by default to count monthly active installs. You can turn them off in Settings.
 
 ParentLog is a personal record that you write yourself. It is a private log on one phone and is not tamper-proof. It does not give legal advice, does not message the other parent, and does not verify anything. Shares and amounts are the numbers you enter.
 
