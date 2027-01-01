@@ -7,18 +7,18 @@
   "commit": "2d8d1573",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-31T18:02:00+07:00",
+  "updated_at": "2027-01-01T16:40:00+07:00",
   "stores": {
     "app_store": {
       "status": "in_review",
       "published": false,
       "store_id": "6851992339",
       "reason_code": null,
-      "reason": "1.0.0 (1) from main 2d8d1573 was submitted on 2026-12-31 at 18:01 with both App Store banners in the version (submission 4060a46d); read back WAITING_FOR_REVIEW, automatic release. App Privacy was changed and read back the same day: Product Interaction, Device ID, Coarse Location, Analytics, not linked, no tracking. Not checked: any phone, accessibility, a rival comparison.",
-      "next_action": "Read Apple's answer.",
+      "reason": "1.0.0 (1) from main 2d8d1573 was submitted on 2026-12-31 at 18:01 with both App Store banners in the version (submission 4060a46d); read back WAITING_FOR_REVIEW, automatic release. App Privacy was changed and read back the same day: Product Interaction, Device ID, Coarse Location, Analytics, not linked, no tracking. Not checked: any phone, accessibility, a rival comparison. 1.0.1 (2), with the status bar fix, was built from main 5526aa9c and uploaded on 2027-01-01 at 16:35 (processed VALID). It is not submitted: Apple opens no new version while 1.0.0 is in review, and the owner chose to let 1.0.0 keep its place (2027-01-01).",
+      "next_action": "Read Apple's answer on 1.0.0. Once approved: create version 1.0.1, push the listing, attach build 2 and submit it.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-31T18:02:00+07:00"
+      "checked_at": "2027-01-01T16:40:00+07:00"
     },
     "google_play": {
       "status": "blocked",
