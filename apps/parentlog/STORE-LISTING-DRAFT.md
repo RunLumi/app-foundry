@@ -6,8 +6,8 @@
 
 - Publisher: Tini Apps
 - Home-screen name: ParentLog
-- App Store name: **ParentLog: Shared Care Log** (26 characters)
-- Subtitle: Co-parenting handovers & costs (30 characters); from the next version, live until then: Handovers, incidents, expenses
+- App Store name: **Co-Parenting Log: ParentLog** (27 characters) from 1.0.1; 1.0.0 was "ParentLog: Shared Care Log". The translated names are unchanged
+- Subtitle: Handovers, incidents, expenses (30 characters)
 - Bundle / package ID: `app.runlumi.tiniapps.parentlog` (availability not checked)
 - Category: Lifestyle (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.

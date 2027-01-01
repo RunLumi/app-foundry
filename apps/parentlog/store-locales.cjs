@@ -11,6 +11,7 @@ module.exports = {
     subtitle: 'Übergaben, Vorfälle, Ausgaben',
     promoText: 'Ein ruhiges, privates Protokoll für geteilte Betreuung. Übergaben mit Zeiten notieren, Vorfälle als Fakten festhalten, Kosten centgenau teilen, PDF nach Wunsch teilen.',
     keywords: ['wechselmodell', 'umgang', 'getrennt erziehend', 'kinderkosten', 'übergabe', 'erziehung', 'journal', 'trennung'],
+    releaseNotes: "• Wartungsupdate mit neueren Systembibliotheken. Ihre Einträge bleiben unverändert.",
     description: [
       'ParentLog ist ein privates Protokoll auf einem Gerät für Eltern, die die Betreuung eines Kindes teilen. Es hält Übergaben, Vorfälle und gemeinsame Kosten ruhig und übersichtlich fest.',
       '',
@@ -31,6 +32,7 @@ module.exports = {
     subtitle: 'Passages, incidents, dépenses',
     promoText: 'Un carnet privé et serein pour la garde partagée. Notez passages et heures, incidents en faits brefs, partagez les frais au centime, et un PDF si vous voulez.',
     keywords: ['coparentalité', 'résidence alternée', 'séparation', 'divorce', 'frais enfant', 'enfant', 'journal', 'parents'],
+    releaseNotes: "• Mise à jour de maintenance avec des bibliothèques système plus récentes. Vos entrées restent inchangées.",
     description: [
       'ParentLog est un carnet privé, sur un seul téléphone, pour les parents qui partagent la garde d’un enfant. Il garde une trace sereine des passages de relais, des incidents et des frais communs.',
       '',
@@ -51,6 +53,7 @@ module.exports = {
     subtitle: 'Échanges, incidents, dépenses',
     promoText: 'Un carnet privé et calme pour la garde partagée. Notez les échanges et leurs heures, les incidents en faits brefs, divisez les dépenses au sou près, un PDF au besoin.',
     keywords: ['coparentalité', 'résidence alternée', 'séparation', 'divorce', 'frais enfant', 'enfant', 'journal', 'parents'],
+    releaseNotes: "• Mise à jour de maintenance avec des bibliothèques système plus récentes. Vos entrées restent inchangées.",
     description: [
       'ParentLog est un carnet privé, sur un seul téléphone, pour les parents qui se partagent la garde d’un enfant. Il garde une trace calme des échanges d’enfant, des incidents et des dépenses communes.',
       '',
@@ -71,6 +74,7 @@ module.exports = {
     subtitle: 'Entregas, incidentes, gastos',
     promoText: 'Un registro privado y tranquilo para custodia compartida. Anota entregas con su hora, incidentes como hechos breves, reparte gastos al céntimo y comparte un PDF.',
     keywords: ['coparentalidad', 'convivencia', 'separación', 'divorcio', 'gastos hijos', 'hijos', 'diario', 'padres'],
+    releaseNotes: "• Actualización de mantenimiento con bibliotecas del sistema más recientes. Tus entradas no cambian.",
     description: [
       'ParentLog es un registro privado, en un solo móvil, para padres y madres que comparten el cuidado de un hijo. Guarda con calma las entregas, los incidentes y los gastos compartidos.',
       '',
@@ -91,6 +95,7 @@ module.exports = {
     subtitle: 'Entregas, incidentes, gastos',
     promoText: 'Una bitácora privada y tranquila para la custodia compartida. Anota entregas con hora, incidentes como hechos breves, divide gastos al centavo y comparte un PDF.',
     keywords: ['coparentalidad', 'convivencia', 'separación', 'divorcio', 'gastos hijos', 'hijos', 'bitácora', 'padres'],
+    releaseNotes: "• Actualización de mantenimiento con bibliotecas del sistema más recientes. Tus registros no cambian.",
     description: [
       'ParentLog es una bitácora privada, en un solo celular, para madres y padres que comparten el cuidado de un hijo. Lleva con calma el registro de entregas, incidentes y gastos compartidos.',
       '',
@@ -111,6 +116,7 @@ module.exports = {
     subtitle: 'Trocas, ocorrências, despesas',
     promoText: 'Registro privado e tranquilo para a guarda compartilhada. Anote trocas com horários e ocorrências como fatos curtos, divida despesas ao centavo e compartilhe um PDF.',
     keywords: ['guarda compartilhada', 'visitas', 'separação', 'divórcio', 'gastos filhos', 'filhos', 'diário', 'pais'],
+    releaseNotes: "• Atualização de manutenção com bibliotecas do sistema mais recentes. Seus registros continuam iguais.",
     description: [
       'O ParentLog é um registro privado, em um único celular, para pais que dividem os cuidados de um filho. Ele guarda com calma as trocas, as ocorrências e as despesas compartilhadas.',
       '',
@@ -131,6 +137,7 @@ module.exports = {
     subtitle: 'Passaggi, episodi, spese',
     promoText: 'Un diario privato e tranquillo per l’affido condiviso. Annota i passaggi con gli orari, gli episodi come fatti brevi, dividi le spese al centesimo e condividi un PDF.',
     keywords: ['genitori separati', 'affidamento', 'bigenitorialità', 'separazione', 'spese figli', 'figli', 'diario', 'passaggio'],
+    releaseNotes: "• Aggiornamento di manutenzione con librerie di sistema più recenti. Le tue voci restano invariate.",
     description: [
       'ParentLog è un diario privato, su un solo telefono, per i genitori che condividono la cura di un figlio. Tiene con calma traccia di passaggi, episodi e spese condivise.',
       '',
@@ -151,6 +158,7 @@ module.exports = {
     subtitle: 'Overdracht, incident, kosten',
     promoText: 'Een rustig, privé logboek voor gedeelde zorg. Noteer overdrachten met tijden, incidenten als korte feiten, deel kosten tot op de cent en deel een pdf als je dat wilt.',
     keywords: ['co-ouderschap', 'omgangsregeling', 'scheiding', 'gescheiden ouders', 'kinderkosten', 'kind', 'logboek', 'ouders'],
+    releaseNotes: "• Onderhoudsupdate met nieuwere systeembibliotheken. Je notities blijven ongewijzigd.",
     description: [
       'ParentLog is een privé logboek op één telefoon voor ouders die de zorg voor een kind delen. Het houdt rustig bij wat er gebeurt bij overdrachten, incidenten en gedeelde kosten.',
       '',
@@ -171,6 +179,7 @@ module.exports = {
     subtitle: 'Lämningar, händelser, utgifter',
     promoText: 'En lugn, privat logg för delad vårdnad. Anteckna lämningar med tider, händelser som korta fakta, dela kostnader på öret och dela en pdf när du vill.',
     keywords: ['växelvis boende', 'separation', 'skilda föräldrar', 'barnutgifter', 'barn', 'dagbok', 'föräldrar', 'umgänge'],
+    releaseNotes: "• Underhållsuppdatering med nyare systembibliotek. Dina anteckningar är oförändrade.",
     description: [
       'ParentLog är en privat logg på en enda telefon för föräldrar som delar omsorgen om ett barn. Den håller lugnt ordning på lämningar, händelser och delade kostnader.',
       '',
@@ -191,6 +200,7 @@ module.exports = {
     subtitle: 'Aflevering, hændelse, udgift',
     promoText: 'En rolig, privat log til delt omsorg. Notér afleveringer med tider, hændelser som korte fakta, del udgifter til øren og del en pdf, når du vil.',
     keywords: ['samvær', 'delebarn', 'skilsmisse', 'fraskilte forældre', 'børneudgifter', 'barn', 'dagbog', 'børn'],
+    releaseNotes: "• Vedligeholdelsesopdatering med nyere systembiblioteker. Dine notater er uændrede.",
     description: [
       'ParentLog er en privat log på én telefon til forældre, der deler omsorgen for et barn. Den holder roligt styr på afleveringer, hændelser og delte udgifter.',
       '',
@@ -211,6 +221,7 @@ module.exports = {
     subtitle: 'Overlevering, hendelse, utgift',
     promoText: 'En rolig, privat logg for delt omsorg. Noter overleveringer med tider, hendelser som korte fakta, del utgifter på øret og del en pdf når du vil.',
     keywords: ['samvær', 'bosted', 'samlivsbrudd', 'skilte foreldre', 'barneutgifter', 'barn', 'dagbok', 'foreldre'],
+    releaseNotes: "• Vedlikeholdsoppdatering med nyere systembiblioteker. Oppføringene dine er uendret.",
     description: [
       'ParentLog er en privat logg på én telefon for foreldre som deler omsorgen for et barn. Den holder rolig orden på overleveringer, hendelser og delte utgifter.',
       '',
@@ -231,6 +242,7 @@ module.exports = {
     subtitle: '受け渡し・出来事・費用を記録',
     promoText: '共同養育のための、静かで私的な記録。受け渡しを時刻つきで、出来事を短い事実で、費用は1円単位で分担。必要なときにPDFを共有できます。',
     keywords: ['共同養育', '面会交流', '離婚', '別居', '費用分担', '子ども', '日記', '育児', '受け渡し'],
+    releaseNotes: "• システムライブラリを新しくしたメンテナンスアップデートです。記録はそのまま残ります。",
     description: [
       'ParentLogは、子どもの養育を分かち合う親のための、1台のスマートフォンだけで使う私的な記録アプリです。受け渡し、出来事、共有する費用を落ち着いて残せます。',
       '',
@@ -251,6 +263,7 @@ module.exports = {
     subtitle: '인계, 사건, 비용을 기록',
     promoText: '공동 양육을 위한 차분하고 개인적인 기록. 인계는 시간과 함께, 사건은 짧은 사실로 적고, 비용은 원 단위로 나누고, 원할 때 PDF를 공유하세요.',
     keywords: ['공동양육', '면접교섭', '이혼', '별거', '양육비', '아이', '일기', '육아', '인계'],
+    releaseNotes: "• 시스템 라이브러리를 최신으로 바꾼 유지 관리 업데이트입니다. 기록은 그대로 유지됩니다.",
     description: [
       'ParentLog는 아이의 양육을 함께 맡은 부모를 위한, 휴대폰 한 대에서만 쓰는 개인 기록 앱입니다. 인계, 사건, 함께 쓴 비용을 차분하게 남길 수 있습니다.',
       '',
@@ -271,6 +284,7 @@ module.exports = {
     subtitle: '交接、事件、费用分摊',
     promoText: '为共同育儿准备的安静私人记录。交接记下时间，事件写成简短事实，费用精确到分，需要时再分享一份PDF。',
     keywords: ['共同抚养', '离婚', '分居', '探视', '孩子费用', '儿童', '日记', '育儿', '交接'],
+    releaseNotes: "• 维护更新：使用了较新的系统库。您的记录保持不变。",
     description: [
       'ParentLog 是一款只在一部手机上使用的私人记录应用，适合共同照顾孩子的父母。它帮你平静地记下交接、事件和共同承担的费用。',
       '',
@@ -287,10 +301,11 @@ module.exports = {
     ].join('\n'),
   },
   'en-GB': {
-    title: 'ParentLog: Shared Care Log',
-    subtitle: 'Co-parenting handovers & costs',
+    title: 'Co-Parenting Log: ParentLog',
+    subtitle: 'Handovers, incidents, expenses',
     promoText: 'A calm private log for shared care. Note handovers with times, jot incidents as facts, split costs to the penny and share a dated PDF when you choose.',
-    keywords: ['custody', 'expenses', 'coparent', 'divorce', 'separated', 'contact', 'incident', 'diary', 'journal', 'tracker', 'split', 'child'],
+    keywords: ['custody', 'coparent', 'divorce', 'separated', 'contact', 'shared', 'care', 'diary', 'journal', 'tracker', 'split', 'costs', 'child'],
+    releaseNotes: "• New App Store name that says what this is: a co-parenting log. The app on your phone is still called ParentLog, and your entries stay as they are.\n• Newer system libraries.",
     description: [
       'ParentLog is a private co-parenting log on one phone, for separated or divorced parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.',
       '',
@@ -307,10 +322,11 @@ module.exports = {
     ].join('\n'),
   },
   'en-AU': {
-    title: 'ParentLog: Shared Care Log',
-    subtitle: 'Co-parenting handovers & costs',
+    title: 'Co-Parenting Log: ParentLog',
+    subtitle: 'Handovers, incidents, expenses',
     promoText: 'A calm private log for shared care. Note handovers with times, jot incidents as facts, split costs to the cent and share a dated PDF when you choose.',
-    keywords: ['custody', 'expenses', 'coparent', 'divorce', 'separated', 'contact', 'incident', 'diary', 'journal', 'tracker', 'split', 'child'],
+    keywords: ['custody', 'coparent', 'divorce', 'separated', 'contact', 'shared', 'care', 'diary', 'journal', 'tracker', 'split', 'costs', 'child'],
+    releaseNotes: "• New App Store name that says what this is: a co-parenting log. The app on your phone is still called ParentLog, and your entries stay as they are.\n• Newer system libraries.",
     description: [
       'ParentLog is a private co-parenting log on one phone, for separated or divorced parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.',
       '',
@@ -327,10 +343,11 @@ module.exports = {
     ].join('\n'),
   },
   'en-CA': {
-    title: 'ParentLog: Shared Care Log',
-    subtitle: 'Co-parenting handovers & costs',
+    title: 'Co-Parenting Log: ParentLog',
+    subtitle: 'Handovers, incidents, expenses',
     promoText: 'A calm private log for shared parenting. Note handovers with times, jot incidents as facts, split costs to the cent and share a dated PDF when you choose.',
-    keywords: ['custody', 'expenses', 'coparent', 'divorce', 'separated', 'exchange', 'incident', 'journal', 'tracker', 'split', 'child', 'report'],
+    keywords: ['custody', 'coparent', 'divorce', 'separated', 'exchange', 'shared', 'care', 'journal', 'tracker', 'split', 'costs', 'child', 'report'],
+    releaseNotes: "• New App Store name that says what this is: a co-parenting log. The app on your phone is still called ParentLog, and your entries stay as they are.\n• Newer system libraries.",
     description: [
       'ParentLog is a private co-parenting log on one phone, for separated or divorced parents who share care of a child. It keeps a calm record of handovers, incidents and shared costs.',
       '',
@@ -351,6 +368,7 @@ module.exports = {
     subtitle: 'التسليم والحوادث والمصاريف',
     promoText: 'سجل خاص وهادئ للرعاية المشتركة. دوّن مواعيد تسليم الطفل، واكتب الحوادث كوقائع قصيرة، وقسّم التكاليف بدقة، وشارك ملف PDF مؤرخًا عندما تختار.',
     keywords: ['حضانة', 'طلاق', 'انفصال', 'تسليم الأطفال', 'مصاريف الأطفال', 'رؤية', 'تربية', 'يوميات', 'الوالدين', 'أبناء'],
+    releaseNotes: "• تحديث صيانة بمكتبات نظام أحدث. تبقى سجلاتك كما هي.",
     description: [
       'ParentLog سجل خاص على هاتف واحد للآباء والأمهات الذين يتشاركون رعاية طفل. يحفظ بهدوء مواعيد التسليم والحوادث والمصاريف المشتركة.',
       '',
@@ -371,6 +389,7 @@ module.exports = {
     subtitle: 'Entregues, incidents, despeses',
     promoText: 'Un registre privat i serè per a la cura compartida. Anota entregues amb l’hora, incidents com a fets breus, reparteix despeses al cèntim i comparteix un PDF.',
     keywords: ['coparentalitat', 'custòdia', 'separació', 'divorci', 'despeses fills', 'fills', 'diari', 'pares'],
+    releaseNotes: "• Actualització de manteniment amb biblioteques del sistema més recents. Les teves entrades no canvien.",
     description: [
       'ParentLog és un registre privat, en un sol mòbil, per a pares i mares que comparteixen la cura d’un fill. Desa amb calma les entregues, els incidents i les despeses compartides.',
       '',
@@ -391,6 +410,7 @@ module.exports = {
     subtitle: 'Předávky, incidenty, výdaje',
     promoText: 'Klidný soukromý záznamník pro sdílenou péči. Zapisujte předávky s časy, incidenty jako stručná fakta, dělte náklady na haléř a sdílejte PDF, kdy chcete.',
     keywords: ['rozvod', 'rozchod', 'rodiče', 'předání dítěte', 'náklady na dítě', 'styk s dítětem', 'deník', 'dítě'],
+    releaseNotes: "• Údržbová aktualizace s novějšími systémovými knihovnami. Vaše záznamy zůstávají beze změny.",
     description: [
       'ParentLog je soukromý záznamník v jednom telefonu pro rodiče, kteří sdílejí péči o dítě. V klidu uchovává předávky, incidenty a společné výdaje.',
       '',
@@ -411,6 +431,7 @@ module.exports = {
     subtitle: 'Παραδόσεις, συμβάντα, έξοδα',
     promoText: 'Ένα ήρεμο, ιδιωτικό αρχείο για κοινή φροντίδα. Σημειώστε παραδόσεις με ώρες, συμβάντα ως σύντομα γεγονότα, μοιράστε έξοδα και κοινοποιήστε PDF όταν θέλετε.',
     keywords: ['διαζύγιο', 'διάσταση', 'γονείς', 'παράδοση παιδιού', 'έξοδα παιδιού', 'επικοινωνία', 'ημερολόγιο', 'παιδί'],
+    releaseNotes: "• Ενημέρωση συντήρησης με νεότερες βιβλιοθήκες συστήματος. Οι καταχωρίσεις σας παραμένουν ως έχουν.",
     description: [
       'Το ParentLog είναι ένα ιδιωτικό αρχείο σε ένα μόνο κινητό, για γονείς που μοιράζονται τη φροντίδα ενός παιδιού. Κρατά ήρεμα τις παραδόσεις, τα συμβάντα και τα κοινά έξοδα.',
       '',
@@ -431,6 +452,7 @@ module.exports = {
     subtitle: 'Vaihdot, tapahtumat, kulut',
     promoText: 'Rauhallinen, yksityinen loki yhteiseen vanhemmuuteen. Kirjaa vaihdot kellonaikoineen ja tapahtumat lyhyinä faktoina, jaa kulut sentilleen ja jaa PDF halutessasi.',
     keywords: ['ero', 'eroperhe', 'yhteishuoltajuus', 'huoltajuus', 'tapaamiset', 'lapsen kulut', 'päiväkirja', 'lapsi'],
+    releaseNotes: "• Ylläpitopäivitys, jossa on uudemmat järjestelmäkirjastot. Merkintäsi säilyvät ennallaan.",
     description: [
       'ParentLog on yksityinen loki yhdessä puhelimessa vanhemmille, jotka jakavat lapsen hoidon. Se pitää rauhallisesti kirjaa vaihdoista, tapahtumista ja yhteisistä kuluista.',
       '',
@@ -451,6 +473,7 @@ module.exports = {
     subtitle: 'העברות, אירועים, הוצאות',
     promoText: 'יומן פרטי ורגוע להורות משותפת. רשמו העברות עם שעות, תעדו אירועים כעובדות קצרות, חלקו הוצאות בדיוק של אגורה ושתפו PDF מתוארך כשתרצו.',
     keywords: ['משמורת', 'גירושין', 'פרידה', 'העברת ילדים', 'הוצאות ילדים', 'זמני שהות', 'יומן', 'ילדים', 'הורים'],
+    releaseNotes: "• עדכון תחזוקה עם ספריות מערכת חדשות יותר. הרשומות שלך נשארות כפי שהן.",
     description: [
       'ParentLog הוא יומן פרטי בטלפון אחד להורים שחולקים את הטיפול בילד. הוא שומר בנחת על העברות, אירועים והוצאות משותפות.',
       '',
@@ -471,6 +494,7 @@ module.exports = {
     subtitle: 'हैंडओवर, घटनाएँ, खर्च',
     promoText: 'साझा देखभाल के लिए एक शांत, निजी लॉग। हैंडओवर का समय लिखें, घटनाएँ छोटे तथ्यों में दर्ज करें, खर्च पैसे तक बाँटें और चाहें तो तारीख़ वाली PDF साझा करें।',
     keywords: ['को-पेरेंटिंग', 'तलाक', 'अलगाव', 'कस्टडी', 'बच्चे का खर्च', 'माता-पिता', 'डायरी', 'बच्चे'],
+    releaseNotes: "• नई सिस्टम लाइब्रेरी के साथ रखरखाव अपडेट। आपकी प्रविष्टियाँ वैसी ही रहती हैं।",
     description: [
       'ParentLog एक ही फ़ोन पर रहने वाला निजी लॉग है, उन माता-पिता के लिए जो बच्चे की देखभाल बाँटते हैं। यह हैंडओवर, घटनाओं और साझा खर्चों का शांत रिकॉर्ड रखता है।',
       '',
@@ -491,6 +515,7 @@ module.exports = {
     subtitle: 'Predaje, događaji, troškovi',
     promoText: 'Mirna privatna bilježnica za zajedničku skrb. Zapišite primopredaje s vremenima i događaje kao kratke činjenice, podijelite troškove u cent i pošaljite PDF.',
     keywords: ['roditeljstvo', 'razvod', 'skrbništvo', 'rastava', 'primopredaja', 'troškovi djeteta', 'dnevnik', 'dijete'],
+    releaseNotes: "• Ažuriranje održavanja s novijim sistemskim bibliotekama. Vaši zapisi ostaju nepromijenjeni.",
     description: [
       'ParentLog je privatna bilježnica na jednom telefonu za roditelje koji dijele skrb o djetetu. Mirno čuva primopredaje, događaje i zajedničke troškove.',
       '',
@@ -511,6 +536,7 @@ module.exports = {
     subtitle: 'Átadások, események, kiadások',
     promoText: 'Nyugodt, privát napló a közös gondozáshoz. Jegyezze fel az átadások idejét és az eseményeket rövid tényekként, ossza el a költségeket, és küldjön PDF-et.',
     keywords: ['válás', 'különélés', 'váltott elhelyezés', 'láthatás', 'gyerekátadás', 'gyerek költség', 'szülők'],
+    releaseNotes: "• Karbantartási frissítés újabb rendszerkönyvtárakkal. A bejegyzései változatlanok maradnak.",
     description: [
       'A ParentLog egyetlen telefonon tárolt privát napló azoknak a szülőknek, akik megosztják a gyermek gondozását. Nyugodtan rögzíti az átadásokat, eseményeket és közös kiadásokat.',
       '',
@@ -531,6 +557,7 @@ module.exports = {
     subtitle: 'Serah terima, insiden, biaya',
     promoText: 'Catatan pribadi yang tenang untuk pengasuhan bersama. Catat serah terima beserta jamnya, insiden sebagai fakta singkat, bagi biaya, dan kirim PDF saat Anda mau.',
     keywords: ['co-parenting', 'perwalian', 'cerai', 'pisah', 'biaya anak', 'serah terima anak', 'jurnal', 'orang tua', 'anak'],
+    releaseNotes: "• Pembaruan pemeliharaan dengan pustaka sistem yang lebih baru. Catatan Anda tetap sama.",
     description: [
       'ParentLog adalah catatan pribadi di satu ponsel untuk orang tua yang berbagi pengasuhan anak. Aplikasi ini menyimpan serah terima, insiden, dan biaya bersama dengan rapi.',
       '',
@@ -551,6 +578,7 @@ module.exports = {
     subtitle: 'Serahan, insiden, belanja',
     promoText: 'Log peribadi yang tenang untuk jagaan bersama. Catat serahan anak dengan masanya, insiden sebagai fakta ringkas, bahagikan kos dan kongsi PDF apabila anda mahu.',
     keywords: ['keibubapaan', 'hadhanah', 'cerai', 'berpisah', 'serah anak', 'kos anak', 'jurnal', 'ibu bapa'],
+    releaseNotes: "• Kemas kini penyelenggaraan dengan pustaka sistem yang lebih baharu. Catatan anda kekal sama.",
     description: [
       'ParentLog ialah log peribadi pada satu telefon untuk ibu bapa yang berkongsi penjagaan anak. Ia menyimpan rekod serahan, insiden dan perbelanjaan bersama dengan tenang.',
       '',
@@ -571,6 +599,7 @@ module.exports = {
     subtitle: 'Przekazania, zdarzenia, koszty',
     promoText: 'Spokojny, prywatny dziennik opieki nad dzieckiem. Notuj przekazania z godzinami i zdarzenia jako krótkie fakty, dziel koszty co do grosza i udostępnij PDF.',
     keywords: ['piecza naprzemienna', 'rozwód', 'rozstanie', 'przekazanie dziecka', 'wydatki na dziecko', 'kontakty', 'rodzice'],
+    releaseNotes: "• Aktualizacja konserwacyjna z nowszymi bibliotekami systemowymi. Twoje wpisy pozostają bez zmian.",
     description: [
       'ParentLog to prywatny dziennik na jednym telefonie dla rodziców, którzy dzielą się opieką nad dzieckiem. Spokojnie zapisuje przekazania, zdarzenia i wspólne wydatki.',
       '',
@@ -591,6 +620,7 @@ module.exports = {
     subtitle: 'Entregas, episódios, despesas',
     promoText: 'Um registo privado e sereno para a guarda partilhada. Anote entregas com horas e ocorrências como factos breves, divida despesas ao cêntimo e partilhe um PDF.',
     keywords: ['coparentalidade', 'residência alternada', 'divórcio', 'separação', 'entrega dos filhos', 'filhos', 'diário', 'pais'],
+    releaseNotes: "• Atualização de manutenção com bibliotecas do sistema mais recentes. Os seus registos mantêm-se iguais.",
     description: [
       'O ParentLog é um registo privado, num único telemóvel, para pais que partilham os cuidados de um filho. Guarda com calma as entregas, as ocorrências e as despesas comuns.',
       '',
@@ -611,6 +641,7 @@ module.exports = {
     subtitle: 'Predări, incidente, cheltuieli',
     promoText: 'Un jurnal privat și calm pentru îngrijirea comună a copilului. Notează predările cu ore și incidentele ca fapte scurte, împarte costurile și trimite un PDF.',
     keywords: ['coparentalitate', 'divorț', 'separare', 'predarea copilului', 'cheltuieli copil', 'program', 'părinți'],
+    releaseNotes: "• Actualizare de întreținere cu biblioteci de sistem mai noi. Înregistrările dvs. rămân neschimbate.",
     description: [
       'ParentLog este un jurnal privat, pe un singur telefon, pentru părinții care împart îngrijirea unui copil. Păstrează liniștit predările, incidentele și cheltuielile comune.',
       '',
@@ -631,6 +662,7 @@ module.exports = {
     subtitle: 'Передачи, случаи, расходы',
     promoText: 'Спокойный личный журнал для родителей, живущих раздельно. Отмечайте передачи ребёнка и время, случаи — краткими фактами, делите расходы и отправляйте PDF.',
     keywords: ['развод', 'передача ребенка', 'дети', 'родители', 'расходы на ребенка', 'график общения', 'дневник', 'ребенок'],
+    releaseNotes: "• Техническое обновление с более новыми системными библиотеками. Ваши записи остаются без изменений.",
     description: [
       'ParentLog — личный журнал на одном телефоне для родителей, которые вместе заботятся о ребёнке, но живут раздельно. Он спокойно хранит передачи, случаи и общие расходы.',
       '',
@@ -651,6 +683,7 @@ module.exports = {
     subtitle: 'Odovzdania, incidenty, výdavky',
     promoText: 'Pokojný súkromný denník pre spoločnú starostlivosť. Zapisujte odovzdania s časmi a incidenty ako stručné fakty, deľte náklady na cent a zdieľajte PDF.',
     keywords: ['rozvod', 'rozchod', 'rodičia', 'odovzdanie dieťaťa', 'náklady na dieťa', 'styk s dieťaťom', 'denník', 'dieťa'],
+    releaseNotes: "• Údržbová aktualizácia s novšími systémovými knižnicami. Vaše záznamy zostávajú bez zmeny.",
     description: [
       'ParentLog je súkromný denník v jednom telefóne pre rodičov, ktorí sa delia o starostlivosť o dieťa. Pokojne uchováva odovzdania, incidenty a spoločné výdavky.',
       '',
@@ -671,6 +704,7 @@ module.exports = {
     subtitle: 'รับส่งลูก เหตุการณ์ ค่าใช้จ่าย',
     promoText: 'บันทึกส่วนตัวที่เรียบง่ายสำหรับการดูแลลูกร่วมกัน จดเวลารับส่งลูก เขียนเหตุการณ์เป็นข้อเท็จจริงสั้นๆ แบ่งค่าใช้จ่าย และแชร์ PDF เมื่อคุณต้องการ',
     keywords: ['หย่าร้าง', 'แยกทาง', 'พ่อแม่เลี้ยงเดี่ยว', 'รับส่งลูก', 'ค่าใช้จ่ายลูก', 'ไดอารี่', 'ผู้ปกครอง'],
+    releaseNotes: "• อัปเดตเพื่อการบำรุงรักษาด้วยไลบรารีระบบที่ใหม่ขึ้น บันทึกของคุณยังคงเหมือนเดิม",
     description: [
       'ParentLog คือบันทึกส่วนตัวบนโทรศัพท์เครื่องเดียว สำหรับพ่อแม่ที่แบ่งกันดูแลลูก ช่วยเก็บการรับส่งลูก เหตุการณ์ และค่าใช้จ่ายร่วมกันอย่างเป็นระเบียบ',
       '',
@@ -691,6 +725,7 @@ module.exports = {
     subtitle: 'Teslimler, olaylar, giderler',
     promoText: 'Ortak bakım için sakin, özel bir kayıt. Çocuk teslimlerini saatleriyle, olayları kısa gerçekler olarak yazın, giderleri paylaşın, istediğinizde PDF gönderin.',
     keywords: ['boşanma', 'ayrılık', 'çocuk teslimi', 'çocuk masrafı', 'ebeveynlik', 'görüş günü', 'günlük', 'anne baba'],
+    releaseNotes: "• Daha yeni sistem kitaplıkları içeren bakım güncellemesi. Kayıtlarınız olduğu gibi kalır.",
     description: [
       'ParentLog, çocuk bakımını paylaşan anne babalar için tek telefonda tutulan özel bir kayıttır. Teslimleri, olayları ve ortak giderleri sakince saklar.',
       '',
@@ -711,6 +746,7 @@ module.exports = {
     subtitle: 'Передачі, випадки, витрати',
     promoText: 'Спокійний особистий журнал для батьків, які живуть окремо. Занотовуйте передачі дитини й час, випадки — короткими фактами, діліть витрати й надсилайте PDF.',
     keywords: ['розлучення', 'передача дитини', 'діти', 'батьки', 'витрати на дитину', 'графік побачень', 'щоденник', 'дитина'],
+    releaseNotes: "• Технічне оновлення з новішими системними бібліотеками. Ваші записи залишаються без змін.",
     description: [
       'ParentLog — особистий журнал на одному телефоні для батьків, які разом дбають про дитину, але живуть окремо. Він спокійно зберігає передачі, випадки та спільні витрати.',
       '',
@@ -731,6 +767,7 @@ module.exports = {
     subtitle: 'Giao đón, sự việc, chi phí',
     promoText: 'Sổ ghi riêng tư, bình tĩnh cho cha mẹ cùng nuôi con. Ghi giờ giao đón, chép sự việc thành các ý ngắn, chia chi phí và gửi PDF có ghi ngày khi bạn muốn.',
     keywords: ['ly hôn', 'ly thân', 'quyền giám hộ', 'đưa đón con', 'tiền cho bé', 'nhật ký', 'cha mẹ đơn thân'],
+    releaseNotes: "• Bản cập nhật bảo trì với các thư viện hệ thống mới hơn. Các mục bạn đã ghi vẫn giữ nguyên.",
     description: [
       'ParentLog là sổ ghi riêng tư trên một điện thoại, dành cho cha mẹ chia nhau chăm sóc con. Ứng dụng lưu lại việc giao đón, sự việc và chi phí chung một cách gọn gàng.',
       '',
@@ -751,6 +788,7 @@ module.exports = {
     subtitle: '交接、事件、費用分擔',
     promoText: '為共同育兒準備的安靜私人記錄。交接記下時間，事件寫成簡短事實，費用精確到分，需要時再分享一份PDF。',
     keywords: ['共同監護', '離婚', '分居', '探視', '子女費用', '交接紀錄', '親權', '日記', '接送'],
+    releaseNotes: "• 維護更新：使用了較新的系統程式庫。您的紀錄保持不變。",
     description: [
       'ParentLog 是一款只在一支手機上使用的私人記錄 App，適合共同照顧孩子的父母。它幫你平靜地記下交接、事件和共同分擔的費用。',
       '',
