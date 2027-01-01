@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- EAS Metadata reads this file with require(). */
-// Cutweigh's App Store listing, English only. It has not been sent anywhere, and there is no store record yet.
-// App Privacy answers, entered by hand (docs/TELEMETRY.md): Data Not Linked to You: Usage Data (Product Interaction) and
-// Identifiers (Device ID), purpose Analytics. Data Used to Track You: none. Data Linked to You: none.
+// Cutweigh's App Store listing: en-US here, 38 more locales in store-locales.cjs. App Store Connect app 6854800013.
+// App Privacy answers, entered by hand (docs/TELEMETRY.md): Data Not Linked to You: Usage Data (Product Interaction),
+// Identifiers (Device ID) and Location (Coarse Location), purpose Analytics. Data Used to Track You: none. Data Linked to
+// You: none.
 const { appleMetadata } = require('../../scripts/apple-store-metadata.cjs');
 
 const description = `Ten kilos of shoulder came in for 80.00. What does a kilo of roast really cost you? Not 8.00.
@@ -45,6 +46,7 @@ module.exports = appleMetadata({
   subtitle: 'What each cut really costs',
   categories: ['BUSINESS', 'UTILITIES'],
   free: true,
+  locales: require('./store-locales.cjs'),
   reminders: true,
   automaticRelease: true,
   promoText:

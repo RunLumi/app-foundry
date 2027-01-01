@@ -159,3 +159,21 @@ Whether the apps look alike can only be judged on running builds (CW-15).
 - One event, `feature_used`, with the constant names `test_closed`, `test_reused`, `sheet`, `csv`, `backup` and
   `restore`. No telemetry configuration was used here, so nothing was sent.
 - `release:check` was not run; there is no evidence file.
+
+## 2027-01-01, run 20270101-0415: first time on a screen
+
+Release simulator build with `EXPO_PUBLIC_DEMO_SEED=1` (`app-foundry-builds/cutweigh/sim/`, BUILD SUCCEEDED), captured
+with `scripts/store/capture-screenshots.mjs` on its own iPhone 17 Pro Max and iPad Pro 13-inch simulators, removed
+afterwards. The book, Weigh, Ticket, Costs, Item and Settings opened with the sample book, in light and dark, without a
+crash. What the screens showed:
+
+- **Fixed:** in dark mode the clock and battery were black on the slate board. `expo-status-bar` alone does not reach
+  the native stack on iOS; the stack now sets `statusBarStyle` from the colour scheme, as other Foundry apps do. Seen
+  fixed on the Item page (CW-39).
+- The New delivery page with no figures typed and the keyboard up made a poor store picture, so the sixth shot is
+  Settings instead. Not a defect.
+- Seen, not changed: on iPad, Weigh leaves a wide empty band between the names and the pad; on Costs, "Every cut has to
+  sell at" wraps onto two lines beside its price; Settings of the sample book shows lb and $ for new tests (the
+  simulator is set to the United States) while the sample tests are in kg and £.
+- Still not seen: entering a weight, closing a ticket, sharing, backup, notifications, VoiceOver, large text, landscape,
+  right to left, Android, a phone.

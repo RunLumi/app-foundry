@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { AppState } from 'react-native';
+import { AppState, useColorScheme } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { router, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { TelemetryProvider } from '@foundry/telemetry';
+import { useDemoRoute } from '../src/demoRoute.ts';
 import { sweep } from '../src/services/files.ts';
 import { noteVisit } from '../src/services/nudger.ts';
 import { current, open, useLedger } from '../src/state/ledger.ts';
@@ -33,7 +34,9 @@ function follow(tap: Notifications.NotificationResponse | null, path: string): v
 }
 
 export default function Layout() {
+  useDemoRoute();
   const colors = useColors();
+  const scheme = useColorScheme();
   const still = useReducedMotion();
   const { phase } = useLedger();
   const path = usePathname();
@@ -73,6 +76,9 @@ export default function Layout() {
             headerTintColor: colors.ink,
             headerTitleStyle: { color: colors.ink, fontFamily: SLAB.fontFamily, fontSize: 18 },
             headerBackButtonDisplayMode: 'minimal',
+            // The native stack owns the status bar on iOS (view-controller based), so expo-status-bar alone left a
+            // black clock on the slate board in dark mode.
+            statusBarStyle: scheme === 'dark' ? 'light' : 'dark',
           }}
         >
           <Stack.Screen name="index" options={{ headerShown: false, title: BOOK.title }} />
@@ -86,7 +92,7 @@ export default function Layout() {
           <Stack.Screen name="settings" options={{ title: SETTINGS.title }} />
         </Stack>
       )}
-      <StatusBar style="auto" />
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
     </TelemetryProvider>
   );
 }
