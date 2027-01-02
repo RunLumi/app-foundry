@@ -245,6 +245,32 @@ export function recordReading(
   return makeReading({ ...same, tenths: input.tenths, editedAt: nowIso, originalTenths: same.originalTenths ?? same.tenths });
 }
 
+export type EntryChange = 'down' | 'up' | 'same' | 'first';
+
+/** Live check of a reading while it is typed: goal position and change from the previous reading. */
+export type EntryPreview =
+  | { readonly kind: 'none' }
+  | {
+    readonly kind: 'value';
+    readonly vsGoal: 'atGoal' | 'aboveGoal' | 'noGoal';
+    readonly aboveByTenths: number;
+    readonly change: EntryChange;
+    readonly changeTenths: number;
+  };
+
+/** Uses the same "at or below goal" rule as pointStatus. Change is always a non-negative size. */
+export function entryPreview(tenths: number | null, goalTenths: number | null, previousTenths: number | null): EntryPreview {
+  if (tenths === null) return { kind: 'none' };
+  const vsGoal: 'atGoal' | 'aboveGoal' | 'noGoal' = goalTenths === null
+    ? 'noGoal'
+    : tenths <= goalTenths ? 'atGoal' : 'aboveGoal';
+  const aboveByTenths = vsGoal === 'aboveGoal' && goalTenths !== null ? tenths - goalTenths : 0;
+  if (previousTenths === null) return { kind: 'value', vsGoal, aboveByTenths, change: 'first', changeTenths: 0 };
+  if (tenths < previousTenths) return { kind: 'value', vsGoal, aboveByTenths, change: 'down', changeTenths: previousTenths - tenths };
+  if (tenths > previousTenths) return { kind: 'value', vsGoal, aboveByTenths, change: 'up', changeTenths: tenths - previousTenths };
+  return { kind: 'value', vsGoal, aboveByTenths, change: 'same', changeTenths: 0 };
+}
+
 /** Closing with points above goal needs `early: true`, which the UI sets only after the user confirms. */
 export function closeJob(summary: JobSummary, today: DateKey, early: boolean): Job {
   if (summary.job.closedOn !== null) throw new RangeError('This job is already closed');

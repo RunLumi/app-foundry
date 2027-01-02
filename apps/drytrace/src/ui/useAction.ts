@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { localizeError, t } from '../i18n';
 
 /** Runs a save or delete task, keeping the form's values on failure and exposing a readable error. */
 export function useAction(): {
@@ -9,14 +10,14 @@ export function useAction(): {
 } {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const run = useCallback(async (task: () => Promise<void>, fallback = 'This could not be saved. Your entries are still here.') => {
+  const run = useCallback(async (task: () => Promise<void>, fallback = t.saveFailed) => {
     setError(null);
     setBusy(true);
     try {
       await task();
       return true;
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : fallback);
+      setError(e instanceof Error ? localizeError(e.message, t) : fallback);
       return false;
     } finally {
       setBusy(false);

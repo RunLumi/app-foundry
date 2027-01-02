@@ -1,10 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Icon, type IconName } from '@foundry/icons';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useKeyboardVisible } from './useKeyboardVisible';
 import { dateKey, fromDateKey } from '../domain/dates';
-import { STATUS_WORD, type PointStatus } from '../domain/drying';
+import type { PointStatus } from '../domain/drying';
+import { t } from '../i18n';
 import { hapticSelection } from './haptics';
 import { CARD_RADIUS, fonts, MIN_TARGET, space, statusColor, tabular, useDryTheme } from './theme';
 import { KeyboardFill } from './KeyboardFill';
@@ -68,20 +70,33 @@ export function SectionLabel({ children, right }: { children: string; right?: Re
   );
 }
 
-/** Status in words with a solid indicator bar; colour is never the only signal. */
+/** Symbol for each status. Decorative: the word next to it still says the status. */
+const STATUS_ICON: Readonly<Record<PointStatus, IconName>> = {
+  atGoal: 'done',
+  drying: 'drop',
+  notRead: 'overdue',
+  noGoal: 'info',
+};
+
+/** Status in words with a solid indicator bar and symbol; colour is never the only signal. */
 export function StatusTag({ status }: { status: PointStatus }) {
   const { p } = useDryTheme();
   const c = statusColor(p, status);
   return (
     <View style={[styles.tag, { borderColor: c }]}>
       <View style={[styles.tagBar, { backgroundColor: c }]} />
-      <Text style={[styles.tagText, { color: c }]}>{STATUS_WORD[status]}</Text>
+      <View style={styles.tagIcon}>
+        <Icon name={STATUS_ICON[status]} size={14} color={c} weight="semibold" />
+      </View>
+      <Text style={[styles.tagText, { color: c }]}>{t.status[status]}</Text>
     </View>
   );
 }
 
-export function Button({ label, onPress, kind = 'primary', disabled = false, hint }: {
+export function Button({ label, onPress, kind = 'primary', disabled = false, hint, icon }: {
   label: string; onPress: () => void; kind?: 'primary' | 'quiet' | 'danger'; disabled?: boolean; hint?: string;
+  /** Leading symbol. Decorative: the visible label already names the action. */
+  icon?: IconName;
 }) {
   const { p } = useDryTheme();
   const bg = kind === 'primary' ? p.accent : 'transparent';
@@ -90,13 +105,17 @@ export function Button({ label, onPress, kind = 'primary', disabled = false, hin
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityHint={hint}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, borderColor: border, opacity: disabled ? 0.45 : pressed ? 0.8 : 1 }]}
     >
-      <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      <View style={styles.buttonInner}>
+        {icon ? <Icon name={icon} size={20} color={fg} weight="semibold" /> : null}
+        <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -129,7 +148,7 @@ export function Suggestions({ label, options, onPick }: { label: string; options
         <Pressable
           key={o}
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${o}`}
+          accessibilityLabel={t.chipSpoken(label, o)}
           onPress={() => { hapticSelection(); onPick(o); }}
           style={[styles.chip, { borderColor: p.rule, backgroundColor: p.panel }]}
         >
@@ -184,16 +203,16 @@ export function DateField({ label, value, onChange, optional = false, help, maxi
       <View style={styles.dateRow}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${label}: ${value ?? 'not set'}`}
-          accessibilityHint="Opens a date picker"
+          accessibilityLabel={t.fieldValue(label, value ?? t.dateNotSet)}
+          accessibilityHint={t.opensDatePicker}
           onPress={() => setOpen((v) => !v)}
           style={[styles.input, styles.dateButton, { backgroundColor: p.panel, borderColor: p.rule }]}
         >
-          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? 'Choose a date'}</Text>
+          <Text style={[styles.dateText, tabular, { color: value ? p.ink : p.muted }]}>{value ?? t.chooseDate}</Text>
         </Pressable>
         {optional && value ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Clear ${label}`} onPress={() => onChange(null)} style={styles.clear}>
-            <Text style={[styles.chipText, { color: p.accent }]}>Clear</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={t.clearField(label)} onPress={() => onChange(null)} style={styles.clear}>
+            <Text style={[styles.chipText, { color: p.accent }]}>{t.clear}</Text>
           </Pressable>
         ) : null}
       </View>
@@ -219,8 +238,8 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
     <View accessibilityRole="alert" style={[styles.banner, { borderLeftColor: tone === 'error' ? p.danger : p.accent, backgroundColor: p.well }]}>
       <Text style={[styles.bannerText, { color: tone === 'error' ? p.danger : p.ink }]}>{text}</Text>
       {onDismiss ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss message" onPress={onDismiss} style={styles.clear}>
-          <Text style={[styles.chipText, { color: tone === 'error' ? p.danger : p.ink }]}>Dismiss</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.dismissMessage} onPress={onDismiss} style={styles.clear}>
+          <Text style={[styles.chipText, { color: tone === 'error' ? p.danger : p.ink }]}>{t.dismiss}</Text>
         </Pressable>
       ) : null}
     </View>
@@ -230,6 +249,19 @@ export function Banner({ text, tone = 'info', onDismiss }: { text: string; tone?
 export function Body({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
   const { p } = useDryTheme();
   return <Text style={[styles.body, { color: muted ? p.muted : p.ink }]}>{children}</Text>;
+}
+
+/** A designed empty state: a symbol, one headline, one hint and an optional action. */
+export function EmptyState({ icon, title, hint, action }: { icon: IconName; title: string; hint: string; action?: ReactNode }) {
+  const { p } = useDryTheme();
+  return (
+    <View style={[styles.emptyState, { borderColor: p.rule, backgroundColor: p.panel }]}>
+      <Icon name={icon} size={44} color={p.accent} weight="regular" />
+      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>{title}</Text>
+      <Text style={[styles.emptyHint, { color: p.muted }]}>{hint}</Text>
+      {action ? <View style={styles.emptyAction}>{action}</View> : null}
+    </View>
+  );
 }
 
 export function HeaderLink({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
@@ -267,8 +299,10 @@ const styles = StyleSheet.create({
   section: { fontFamily: fonts.display, fontSize: 20, fontWeight: '700' },
   tag: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 4, overflow: 'hidden', alignSelf: 'flex-start' },
   tagBar: { width: 5, alignSelf: 'stretch' },
+  tagIcon: { justifyContent: 'center', paddingStart: 7 },
   tagText: { fontFamily: fonts.display, fontSize: 12, fontWeight: '700', letterSpacing: 0.6, paddingHorizontal: 7, paddingVertical: 3 },
   button: { minHeight: MIN_TARGET + 6, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.l, marginTop: space.s },
+  buttonInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s },
   buttonText: { fontFamily: fonts.display, fontSize: 17, fontWeight: '700' },
   field: { marginBottom: space.l },
   label: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600', marginBottom: space.s },
@@ -289,14 +323,18 @@ const styles = StyleSheet.create({
   headerLink: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, justifyContent: 'center', alignItems: 'flex-end' },
   headerLinkText: { fontFamily: fonts.body, fontSize: 17, fontWeight: '600' },
   card: { borderRadius: CARD_RADIUS, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  emptyState: { borderWidth: 1, borderStyle: 'dashed', borderRadius: CARD_RADIUS, padding: space.l, marginTop: space.s, alignItems: 'flex-start', gap: space.s },
+  emptyTitle: { fontFamily: fonts.display, fontSize: 22, fontWeight: '800' },
+  emptyHint: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23 },
+  emptyAction: { alignSelf: 'stretch' },
 });
 
-/** Shown when a form or detail screen is opened for a record that has been deleted. */
-export function Missing({ what, onClose }: { what: string; onClose: () => void }) {
+/** Shown when a form or detail screen is opened for a record that has been deleted. `message` is one of `t.missing`. */
+export function Missing({ message, onClose }: { message: string; onClose: () => void }) {
   return (
     <Screen>
-      <Body>{`This ${what} is no longer in your records.`}</Body>
-      <Button kind="quiet" label="Close" onPress={onClose} />
+      <Body>{message}</Body>
+      <Button kind="quiet" label={t.close} icon="close" onPress={onClose} />
     </Screen>
   );
 }

@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { JobSummary } from '../src/domain/drying';
+import { t } from '../src/i18n';
 import { useRecords } from '../src/state/AppState';
-import { Banner, Body, Button, Column, FOOTER_SPACE, HeaderLink, ScreenFooter, SectionLabel, TitleBlock } from '../src/ui/components';
+import { Banner, Button, Column, EmptyState, FOOTER_SPACE, HeaderLink, ScreenFooter, SectionLabel, TitleBlock } from '../src/ui/components';
 import { JobCard } from '../src/ui/JobCard';
-import { fonts, space, useDryTheme } from '../src/ui/theme';
+import { space } from '../src/ui/theme';
 
 type Item =
   | { readonly kind: 'title' }
@@ -21,22 +22,13 @@ function buildItems(summaries: readonly JobSummary[], error: string | null): rea
   const items: Item[] = [{ kind: 'title' }];
   if (error) items.push({ kind: 'error', text: error });
   if (summaries.length === 0) items.push({ kind: 'empty' });
-  if (active.length > 0) items.push({ kind: 'section', label: 'Active' }, ...active.map((summary) => ({ kind: 'job' as const, summary })));
-  if (closed.length > 0) items.push({ kind: 'section', label: 'Closed' }, ...closed.map((summary) => ({ kind: 'job' as const, summary })));
+  if (active.length > 0) items.push({ kind: 'section', label: t.sectionActive }, ...active.map((summary) => ({ kind: 'job' as const, summary })));
+  if (closed.length > 0) items.push({ kind: 'section', label: t.sectionClosed }, ...closed.map((summary) => ({ kind: 'job' as const, summary })));
   return items;
 }
 
 function Empty() {
-  const { p } = useDryTheme();
-  return (
-    <View style={[styles.empty, { borderColor: p.rule, backgroundColor: p.panel }]}>
-      <Text accessibilityRole="header" style={[styles.emptyTitle, { color: p.ink }]}>Start a job</Text>
-      <Body muted>
-        Add the loss address and date, then mark each moisture point with its dry goal. Take readings every day and
-        watch each point fall toward its goal.
-      </Body>
-    </View>
-  );
+  return <EmptyState icon="drop" title={t.emptyJobsTitle} hint={t.emptyJobsHint} />;
 }
 
 export default function Home() {
@@ -50,9 +42,9 @@ export default function Home() {
         return (
           <TitleBlock
             eyebrow={today}
-            title="Drying jobs"
-            note="Which jobs still have points above their dry goal today."
-            right={<HeaderLink label="Settings" onPress={() => router.push('/settings')} />}
+            title={t.jobsTitle}
+            note={t.jobsNote}
+            right={<HeaderLink label={t.settingsLink} onPress={() => router.push('/settings')} />}
           />
         );
       case 'error': return <Banner tone="error" text={item.text} />;
@@ -64,7 +56,7 @@ export default function Home() {
 
   return (
     <View style={styles.flex}>
-      {loading ? <ActivityIndicator accessibilityLabel="Loading jobs" style={styles.loading} /> : (
+      {loading ? <ActivityIndicator accessibilityLabel={t.loadingJobs} style={styles.loading} /> : (
         <FlashList
           data={items}
           renderItem={({ item }) => <Column>{render({ item })}</Column>}
@@ -74,7 +66,7 @@ export default function Home() {
           keyboardShouldPersistTaps="handled"
         />
       )}
-      <ScreenFooter footer={<Button label={summaries.length ? 'Start a job' : 'Start your first job'} onPress={() => router.push('/job-form')} />} />
+      <ScreenFooter footer={<Button label={summaries.length ? t.startJob : t.startFirstJob} icon="add" onPress={() => router.push('/job-form')} />} />
     </View>
   );
 }
@@ -82,6 +74,4 @@ export default function Home() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   loading: { marginTop: 120 },
-  empty: { borderWidth: 1, borderRadius: 14, padding: space.l, marginTop: space.s },
-  emptyTitle: { fontFamily: fonts.display, fontSize: 24, fontWeight: '800', marginBottom: space.s },
 });

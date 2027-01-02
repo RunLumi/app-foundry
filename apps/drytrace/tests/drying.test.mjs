@@ -4,7 +4,7 @@ import { addDays, assertDateKey, daysBetween, newId } from '../src/domain/dates.
 import {
   aboveGoalFormula, closeJob, describeDay, describeEquipment, describePoint, describeProgress, equipmentDays, equipmentFormula,
   equipmentTotals, orderedPoints, pointStatus, readingDays, recordReading, reopenJob, sparkline, summarizeJob, summarizeJobs,
-  summarizePoint, trendOf,
+  entryPreview, summarizePoint, trendOf,
 } from '../src/domain/drying.ts';
 import {
   cleanText, formatTenths, makeEquipment, makeJob, makePoint, makeReading, makeRoom, nextPosition, parseTenths,
@@ -206,4 +206,19 @@ test('reading days number from the first reading date', () => {
     { date: '2026-12-02', day: 1 }, { date: '2026-12-03', day: 2 }, { date: '2026-12-04', day: 3 }, { date: '2026-12-05', day: 4 },
   ]);
   assert.deepEqual(readingDays([], 'j1'), []);
+});
+
+test('entry preview: no value, at or below goal, above goal and no goal', () => {
+  assert.deepEqual(entryPreview(null, 120, 200), { kind: 'none' });
+  assert.deepEqual(entryPreview(120, 120, null), { kind: 'value', vsGoal: 'atGoal', aboveByTenths: 0, change: 'first', changeTenths: 0 });
+  assert.deepEqual(entryPreview(95, 120, null), { kind: 'value', vsGoal: 'atGoal', aboveByTenths: 0, change: 'first', changeTenths: 0 });
+  assert.deepEqual(entryPreview(137, 120, null), { kind: 'value', vsGoal: 'aboveGoal', aboveByTenths: 17, change: 'first', changeTenths: 0 });
+  assert.deepEqual(entryPreview(130, null, null), { kind: 'value', vsGoal: 'noGoal', aboveByTenths: 0, change: 'first', changeTenths: 0 });
+});
+
+test('entry preview: change from the previous reading is a non-negative size', () => {
+  assert.deepEqual(entryPreview(130, 120, 180), { kind: 'value', vsGoal: 'aboveGoal', aboveByTenths: 10, change: 'down', changeTenths: 50 });
+  assert.deepEqual(entryPreview(310, 120, 240), { kind: 'value', vsGoal: 'aboveGoal', aboveByTenths: 190, change: 'up', changeTenths: 70 });
+  assert.deepEqual(entryPreview(240, 120, 240), { kind: 'value', vsGoal: 'aboveGoal', aboveByTenths: 120, change: 'same', changeTenths: 0 });
+  assert.deepEqual(entryPreview(120, 120, 120), { kind: 'value', vsGoal: 'atGoal', aboveByTenths: 0, change: 'same', changeTenths: 0 });
 });

@@ -55,13 +55,25 @@ dependency. The icon is an original droplet over descending steps (SVG in-repo).
 is an instant swap.
 
 **First run, empty, loading, success, offline, error and recovery states:** The empty state is "Start a job". A room
-without points prompts "Add a moisture point". Daily entry lets the user skip a point, which stays "NOT READ TODAY".
+without points prompts "Add a point". Daily entry lets the user skip a point, which stays "NOT READ TODAY".
 A save failure keeps the entered values in the form.
 
 **Platform differences and native components:** Native stack, modal sheets, the OS date picker, the share sheet and
 local notifications (permission requested only when the reminder is turned on).
 
 **Localization / RTL / dynamic-type checks:** Point rows reflow so the sparkline sits under the text at large sizes.
+Since 1.0.1 (2027-01-02) the screens are in 34 languages (`src/i18n/`, typed per-locale table; a missing string is a type
+error; iOS `CFBundleLocalizations` lists the same set). Text the user types (jobs, rooms, materials, modes, the category
+and class chips) is never translated, and the drying log PDF and CSV stay in English. Domain validation messages are
+mapped to the app language by `localizeError`; unknown messages fall back to English. Arabic and Hebrew use the
+native right-to-left layout; numbers, dates and the reading field stay left to right.
+
+**Icons and empty states (1.0.1):** every button carries a `@foundry/icons` symbol (decorative; the label is the
+accessible name), status tags add a symbol before the word (done, drop, overdue, info), and first-run Jobs, a job
+without rooms and a room without points use one `EmptyState` panel (44pt accent symbol, headline, hint, action).
+
+**Live goal check (1.0.1):** while a reading is typed, one line under the field says at or below goal / N above goal
+/ no goal set, and the change from the previous reading (down, up, same, first reading), in words with a symbol.
 
 **Usability targets:** A tech records daily readings for 15 points in under 2 minutes. An adjuster understands the
 PDF without explanation.

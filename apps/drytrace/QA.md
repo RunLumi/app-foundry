@@ -14,17 +14,17 @@ have been run yet.
 ## Device checklist (iOS + Android, light + dark)
 
 ### First run and empty
-- [ ] Clean install opens Jobs with "Start a job" and the button "Start your first job". Settings opens.
+- [ ] Clean install opens Jobs with "Start a job" and the button "Start first job". Settings opens.
 - [ ] Start a job with only a name: saved; loss date defaults to today; the job opens with "Add your first room".
-- [ ] A room with no points shows "No points yet" and "Add a moisture point". The footer button reads
-      "Add a moisture point to start" and is disabled.
+- [ ] A room with no points shows "No points yet" and "Add a point". The footer button reads
+      "Add point first" and is disabled.
 - [ ] Job name empty: error "Job name is required" and the form keeps its values.
 
 ### Populated and daily readings
 - [ ] Add 3 rooms and 15 points with goals. Each point row shows material, location, latest value, goal, status
       word and sparkline.
 - [ ] Take today's readings: steps through every point in room order with a large field, the previous value and the
-      goal; "Save and next point" advances; the next point slides in (instant with Reduce Motion on).
+      goal; "Save and next" advances; the next point slides in (instant with Reduce Motion on).
 - [ ] Skip a point: it stays NOT READ TODAY. Previous point returns without losing the earlier entry.
 - [ ] Time to record 15 points is under 2 minutes.
 - [ ] Reading field rejects 14.25, -1, 1e2, 10000 and letters; accepts 0, 12, 14.2 and 14,2.

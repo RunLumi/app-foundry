@@ -1,5 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { describeDay, describeProgress, type JobSummary } from '../domain/drying';
+import type { JobSummary } from '../domain/drying';
+import { t } from '../i18n';
+import { dayLine, progressLine } from '../i18n/describe';
 import { CARD_RADIUS, fonts, space, tabular, useDryTheme } from './theme';
 
 const MAX_DOTS = 24;
@@ -25,25 +27,25 @@ export function JobCard({ summary, onPress }: { summary: JobSummary; onPress: ()
   const { p } = useDryTheme();
   const { job } = summary;
   const closed = job.closedOn !== null;
-  const attention = !closed && summary.notReadToday > 0 ? `${summary.notReadToday} not read today` : null;
-  const state = closed ? `Closed ${job.closedOn}${job.closedEarly ? ', early' : ''}` : null;
-  const label = [
-    job.name, job.address, describeProgress(summary), describeDay(summary), state ?? attention ?? '',
-  ].filter(Boolean).join('. ');
+  const attention = !closed && summary.notReadToday > 0 ? t.notReadToday(summary.notReadToday) : null;
+  const state = closed ? t.closedOnCard(job.closedOn ?? '', job.closedEarly) : null;
+  const label = t.joinSentences([
+    job.name, job.address, progressLine(summary, t), dayLine(summary, t), state ?? attention ?? '',
+  ]);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityHint="Opens the job"
+      accessibilityHint={t.opensJob}
       onPress={onPress}
       style={({ pressed }) => [styles.card, { backgroundColor: p.panel, borderColor: pressed ? p.accent : p.rule }]}
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <Text style={[styles.name, { color: p.ink }]} numberOfLines={2}>{job.name}</Text>
         {job.address ? <Text style={[styles.meta, { color: p.muted }]} numberOfLines={1}>{job.address}</Text> : null}
-        <Text style={[styles.progress, tabular, { color: p.ink }]}>{describeProgress(summary)}</Text>
+        <Text style={[styles.progress, tabular, { color: p.ink }]}>{progressLine(summary, t)}</Text>
         <PointDots summary={summary} />
-        <Text style={[styles.meta, tabular, { color: p.muted }]}>{describeDay(summary)}</Text>
+        <Text style={[styles.meta, tabular, { color: p.muted }]}>{dayLine(summary, t)}</Text>
         {attention ? <Text style={[styles.flag, { color: p.stale }]}>{attention}</Text> : null}
         {state ? <Text style={[styles.flag, { color: p.muted }]}>{state}</Text> : null}
       </View>
