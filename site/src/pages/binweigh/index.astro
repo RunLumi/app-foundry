@@ -1,0 +1,60 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="binweigh"
+  title="Binweigh: Kitchen Food Waste Log for Cafés and Kitchens"
+  description="Weigh what goes in the bin, give it a reason and a price, and see the week's waste and its cost. Works offline. Not available to download yet."
+>
+  <Fragment slot="lede">Every tray that goes in the bin is a weight, a reason and a number. Binweigh keeps all three in one place, offline.</Fragment>
+
+  <section class="prose-block">
+    <p><strong>Binweigh is not available to download yet.</strong> This page describes the app as it is being built.</p>
+
+    <h2>Weigh it at the bin</h2>
+    <p>
+      Tap a recent item or search for one, tap a weight, and save. The reason you used last time for that item is already
+      chosen, so a regular entry takes little more than a tap on the item and a tap on Save.
+    </p>
+
+    <h2>The day in one number</h2>
+    <p>
+      Today shows what has gone in the bin so far, in weight and in the estimated cost. Past discards from this week are one
+      tap away on the week screen, where a wrong entry can be deleted.
+    </p>
+
+    <h2>The week as one bar</h2>
+    <p>
+      The week screen stacks the week's discards by reason into a single bar. Under each part are its weight, its cost and
+      its share, and below that the three items that cost the most. Last week sits next to it.
+    </p>
+
+    <h2>Prices are estimates</h2>
+    <p>
+      Each item can have a price per kilogram. A discard keeps the price it had when it was logged, so a price changed later
+      does not rewrite the past. A discard without a price is shown as having no price, never as zero.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What it does not do</h2>
+    <p>
+      It does not read a scale, print labels, check food safety, keep compliance records or work out tax. It has no account
+      and no advertising. The log stays on your phone, and a backup file carries it to another one.
+    </p>
+    <h2>Nudges</h2>
+    <p>
+      Local reminders can mention a weight or a cost total from your own log. They never name an item. There is at most one
+      a day, none in quiet hours, and each kind has its own switch in Settings.
+    </p>
+    <h2>What we receive</h2>
+    <p>
+      Your log is stored on your device. Anonymous usage statistics are sent to our own server unless you turn them off in
+      Settings. They never include item names, weights, costs or notes. The
+      <a href="/apps/binweigh/privacy/">privacy page</a> lists them.
+    </p>
+  </section>
+</ProductPage>

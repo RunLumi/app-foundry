@@ -1,0 +1,59 @@
+{
+  "id": "binweigh",
+  "primaryQuery": "kitchen food waste log",
+  "h1": "Binweigh: a kitchen food waste log for the bin",
+  "answer": "Binweigh is a free food waste log for café, bakery and restaurant kitchens on iPhone, iPad and Android, still being built and not available to download yet. You weigh what goes in the bin, give it a reason and an estimated price, and the week shows the weight and cost by reason. It works offline and needs no account.",
+  "facts": {
+    "price": "Free. No ads and no purchases",
+    "highlight": "Weight and estimated cost by reason, for the day and the week",
+    "export": "All discards as CSV, backup file",
+    "reminders": "Rare local nudges, asked for after the first saved discard"
+  },
+  "bestFor": [
+    "Café and bakery managers who weigh the bin at the end of a shift",
+    "Restaurant kitchens that want the week's waste by reason before the next order",
+    "Small teams that share a backup file from one phone to another"
+  ],
+  "notFor": [
+    "Reading a scale or sending weights to a till or a till report",
+    "Food-safety, temperature or compliance records",
+    "Accounting: the cost is an estimate from the prices you type"
+  ],
+  "steps": [
+    {
+      "title": "Weigh it",
+      "text": "Tap a recent item or search for one, tap a weight and save the discard."
+    },
+    {
+      "title": "Give it a reason",
+      "text": "Choose overmade, spoiled, trim, expired, dropped or plate. The reason you used last is already chosen."
+    },
+    {
+      "title": "Read the week",
+      "text": "The week shows one bar of reasons, the weight and the cost of each, and the items that cost the most."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Binweigh be free?",
+      "a": "Yes. It is planned as a free app with no purchases and no ads. It is not available to download yet."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes. Logging, the week totals, the CSV export and the backup all work without a connection. Only anonymous usage statistics wait until a connection is available, and you can turn them off."
+    },
+    {
+      "q": "Does it need Wi-Fi or an account?",
+      "a": "No. The log stays on your phone, and the app makes no network requests. There is no account to create."
+    },
+    {
+      "q": "Where does the cost come from?",
+      "a": "From the price per kilogram you type for an item, times the weight. It is an estimate for comparing weeks, not an accounting figure."
+    },
+    {
+      "q": "Can I see what the log says about each reason?",
+      "a": "Yes. The week screen shows each reason with its weight, its cost and its share of the week."
+    }
+  ],
+  "related": ["cutweigh", "coldhold"]
+}

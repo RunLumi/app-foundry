@@ -139,6 +139,31 @@
     "color": "#EFF2EC"
   },
   {
+    "id": "binweigh",
+    "name": "Binweigh",
+    "title": "Binweigh: Food Waste Log",
+    "tagline": "Weigh kitchen discards",
+    "descriptionShort": "Weigh it before the bag is tied. See the week by reason, item and cost.",
+    "description": "Binweigh is a kitchen food waste log for cafés, bakeries and restaurants. Weigh what goes in the bin, give it a reason, and read the week in weight and money.\n\nAT THE BIN\nPick the item, tap a weight or type it in grams or ounces, choose why: overmade, spoiled, trim, expired, dropped or plate.\n\nTHE WEEK\nTotal weight and estimated cost, one bar split by reason, a table of reasons and the three costliest items. Compare with last week.\n\nYOUR RECORDS\nThe log stays on your device and works offline, with no account. Export CSV, make a backup and restore it. Costs are estimates from the price per kilogram you type; they are not accounting figures.\n\nWe receive anonymous usage statistics: app opens, session length and feature counts. They go to our own server, are not linked to you and never include what you enter. You can turn them off in Settings.",
+    "keywords": [
+      "kitchen",
+      "waste",
+      "cafe",
+      "bakery",
+      "restaurant",
+      "bin",
+      "offline",
+      "tracker",
+      "cost"
+    ],
+    "category": "Business",
+    "descriptor": "Food Waste Log",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.binweigh",
+    "live": false,
+    "color": "#F6F4EF"
+  },
+  {
     "id": "boltrun",
     "name": "Boltrun",
     "title": "Boltrun: Upholstery Fabric",

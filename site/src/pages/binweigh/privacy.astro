@@ -1,0 +1,78 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Binweigh privacy"
+  description="What Binweigh stores about your discards, which files can leave the phone, what the nudges show, and the anonymous usage statistics we receive."
+  path="/binweigh/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Binweigh · Privacy</p>
+    <h1>Your bin log stays with you</h1>
+    <p class="updated-line">Effective January 2, 2027</p>
+    <p>Binweigh is not available to download yet. This page describes how it is built to work.</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Not final</strong>
+        <p>A contact address is still missing, so this page cannot serve as the store privacy policy yet.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <h2>The short version</h2>
+      <p>
+        What you weigh, the reason you give and the prices you type are stored on your phone. There is no account, and we
+        hold no copy. The app makes no network requests for your log. We receive anonymous usage statistics, which you can
+        turn off.
+      </p>
+
+      <h2>On your phone</h2>
+      <p>The app stores your items and their prices per kilogram, your discards with their weight, reason, time and the cost they had when logged, and your settings. It also notes:</p>
+      <ul>
+        <li>which reminders were shown and when, so that it does not repeat itself;</li>
+        <li>how many days you saved a discard, so that it asks for a rating rarely;</li>
+        <li>your choice about usage statistics, a random install ID, and statistics that are waiting to be sent.</li>
+      </ul>
+      <p>
+        A discard you delete leaves the week at once. A log the app cannot read is kept as it is, and the app does not
+        overwrite it. Backups that your phone makes of itself may contain all of the above.
+      </p>
+
+      <h2>What you can hand to others</h2>
+      <dl>
+        <dt><strong>CSV</strong></dt>
+        <dd>All discards, one row each, with a spreadsheet-safe text column for item names.</dd>
+        <dt><strong>Backup</strong></dt>
+        <dd>All items, discards and settings in one file. It is not encrypted, so treat it like your stock book.</dd>
+      </dl>
+      <p>
+        These go only where you send them. For files the app writes a temporary copy first, which it removes once the share
+        sheet closes or at the next start of the app.
+      </p>
+
+      <h2>On the lock screen</h2>
+      <p>
+        If you say yes to reminders, they can show a weight or a cost total from your own log to anybody who sees your phone.
+        They never show an item name. The phone schedules them itself; no server is involved. Each kind has a switch in
+        Settings.
+      </p>
+
+      <UsageStatistics appName="Binweigh" />
+
+      <h2>Removing everything</h2>
+      <p>Delete the app, and what it stored on the phone goes with it. Files you have sent remain where they are.</p>
+
+      <h2>Children</h2>
+      <p>Binweigh is a tool for people who run kitchens. It is not directed at children.</p>
+
+      <h2>Contact</h2>
+      {supportEmail ? <p><a href={`mailto:${supportEmail}`}>{supportEmail}</a></p> : <p>An address will be here before release.</p>}
+    </div>
+  </article>
+</SiteLayout>
