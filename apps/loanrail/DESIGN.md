@@ -111,11 +111,19 @@ Against the closest Foundry apps (SpendBook: expense ledger; Swapscale and AmpBe
 Ads, lead forms, "get pre-approved", affiliate links, bank or credit connections, accounts, push notifications,
 fake urgency, rate "deals", claims of accuracy beyond the arithmetic, advice on which loan to take.
 
-## Budgets (to measure on signed builds)
+## Performance budgets
 
-Cold launch to the payment on screen < 1.5 s on the slowest supported device; recalculation < 16 ms for a 600-payment
-loan (measured in tests at well under 1 ms in Node); schedule of 600 rows scrolls without dropped frames; download
-< 30 MB; no network use except the anonymous usage statistics.
+Devices (assumed): iPhone SE (3rd gen) on iOS 26 and Pixel 6a on Android 16. Dataset: 50 saved loans, a 600-payment
+schedule. Flow: cold start to the payment on screen, type a new rate, open the schedule and scroll it. Recalculation
+measured in headless tests at well under 1 ms in Node; nothing measured on a device yet (founder waiver 2026-12-12).
+No network use except the anonymous usage statistics.
+
+```json
+{
+  "ios": { "coldStartP90Ms": 1500, "feedbackP95Ms": 100, "slowFramesPercent": 2, "peakMemoryMiB": 200, "downloadMiB": 30 },
+  "android": { "coldStartP90Ms": 2200, "feedbackP95Ms": 150, "slowFramesPercent": 4, "peakMemoryMiB": 240, "downloadMiB": 30 }
+}
+```
 
 ## Review request
 
