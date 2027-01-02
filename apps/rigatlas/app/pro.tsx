@@ -44,6 +44,17 @@ export default function ProScreen() {
       />
       {pro.error ? <Banner tone="error" text={pro.error} onDismiss={pro.clearError} /> : null}
 
+      {!pro.isPro ? (
+        <>
+          <Body>Free plan: one rig with unlimited service logs.</Body>
+          <Button
+            kind="quiet"
+            label="Continue for free"
+            onPress={() => router.canGoBack() ? router.back() : router.replace('/')}
+          />
+        </>
+      ) : null}
+
       {PERKS.map(([icon, title, text]) => (
         <View key={title} style={[styles.perk, { borderColor: p.rule }]}>
           <Icon name={icon} size={24} color={p.accent} weight="semibold" />
