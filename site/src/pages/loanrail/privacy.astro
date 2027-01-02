@@ -1,0 +1,56 @@
+---
+import UsageStatistics from '../../components/ui/UsageStatistics.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Loanrail privacy"
+  description="What Loanrail keeps on your phone, which files can leave it and only when you send them, and the usage statistics we receive."
+  path="/loanrail/privacy/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Loanrail · Privacy</p>
+    <h1>Your loans are nobody else's business</h1>
+    <p class="updated-line">Effective January 2, 2027</p>
+
+    {!supportEmail && (
+      <aside class="draft-notice" aria-label="Publication status">
+        <strong>Pre-release notice</strong>
+        <p>No privacy contact has been set, so this page cannot serve as the policy for a store yet.</p>
+      </aside>
+    )}
+
+    <div class="prose-block">
+      <p>
+        Saved loans, the figures you enter and settings are kept in the app on your phone. We do not receive them. What we do
+        receive are anonymous usage statistics, until you switch them off.
+      </p>
+
+      <h2>In the app's own storage</h2>
+      <ul>
+        <li>saved loans, with their names;</li>
+        <li>the figures last entered in the calculator;</li>
+        <li>settings, including your choice about statistics.</li>
+      </ul>
+      <p>The app keeps this in SQLite storage on the phone. If you let your phone back itself up, that backup may contain all of it.</p>
+
+      <h2>Files that you send yourself</h2>
+      <ul>
+        <li><strong>CSV files:</strong> the payment schedule or your saved loans, as you export them.</li>
+        <li><strong>Backup:</strong> your saved loans, as a JSON file you save or share. It is not encrypted.</li>
+      </ul>
+      <p>A file is shared only when you choose to share it.</p>
+
+      <UsageStatistics appName="Loanrail" />
+
+      <h2>Children</h2>
+      <p>Loanrail is not directed to children and does not knowingly collect anything from them.</p>
+
+      <h2>Questions</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p> : <p>The contact address will be published before release.</p>}
+    </div>
+  </article>
+</SiteLayout>

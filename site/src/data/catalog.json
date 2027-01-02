@@ -1369,5 +1369,32 @@
     "bundleId": "app.runlumi.tiniapps.zoneflag",
     "live": false,
     "color": "#EDF0EA"
+  },
+  {
+    "id": "loanrail",
+    "name": "Loanrail",
+    "title": "Loan Calculator: Loanrail",
+    "tagline": "Enter the loan. See the payment and the total interest.",
+    "descriptionShort": "A loan calculator for fixed-rate loans: monthly payment, total interest, the last payment month and a full schedule. Extra payments show the savings. Saved loans stay on your phone.",
+    "description": "A loan calculator for fixed-rate loans, for your phone.\n\nEnter the amount, the yearly rate and the term. Loanrail shows the monthly payment, the total interest, the total paid and the month of the last payment, with a bar that shows principal against interest.\n\nEXTRA PAYMENTS\nAdd an extra payment each month, or a one-time extra, and see how much interest and how many months it saves.\n\nFULL SCHEDULE\nThe schedule is grouped by year, month by month. Share it as a CSV file.\n\nSAVE AND COMPARE\nName a loan and save it. Compare two saved loans side by side, and export the saved loans as a CSV file.\n\nBACK UP AND RESTORE\nSave everything to a backup file and restore it on another phone.\n\nESTIMATES ONLY\nThe results are estimates. A lender's figures can differ because of fees, insurance, day counts and rounding. Loanrail is not financial advice.\n\nFree, with no ads, no account and no subscription. No bank login. It works offline and uses any currency, with the number format of your phone. In 34 languages, light and dark.\n\nSaved loans stay on your phone. Anonymous usage statistics go to our own server unless you turn them off in Settings.",
+    "keywords": [
+      "loan calculator",
+      "loan",
+      "mortgage",
+      "monthly payment",
+      "amortization",
+      "interest",
+      "loan schedule",
+      "extra payment",
+      "offline",
+      "fixed rate",
+      "payment calculator"
+    ],
+    "category": "Finance",
+    "descriptor": "Loan Calculator",
+    "ascAppId": null,
+    "bundleId": "app.runlumi.tiniapps.loancalculator",
+    "live": false,
+    "color": "#E4EEE9"
   }
 ]

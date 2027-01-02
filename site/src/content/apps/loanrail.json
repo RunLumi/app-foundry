@@ -1,0 +1,60 @@
+{
+  "id": "loanrail",
+  "primaryQuery": "loan calculator app",
+  "h1": "Loanrail: a loan calculator with a full schedule and no account",
+  "answer": "Loanrail is a free loan calculator for your phone. Enter the amount, the yearly rate and the term of a fixed-rate loan, and see the monthly payment, the total interest, the total paid and the month of the last payment. Extra payments show the savings, the full schedule is grouped by year, and saved loans stay on the phone, with no ads, no account and no subscription.",
+  "facts": {
+    "price": "Free, with no ads, no account and no subscription",
+    "highlight": "Monthly payment, total interest and a full schedule",
+    "export": "CSV export and a backup file you can restore"
+  },
+  "bestFor": [
+    "Anyone comparing a fixed-rate loan offer before they sign",
+    "People who want to see what an extra payment saves",
+    "Borrowers who want saved loans and a schedule they can share as a CSV file"
+  ],
+  "notFor": [
+    "A binding quote. Loanrail gives estimates, and a lender's figures can differ because of fees, insurance, day counts and rounding.",
+    "Financial advice. Loanrail does not recommend a loan, a lender or a repayment plan."
+  ],
+  "steps": [
+    {
+      "title": "Enter the loan",
+      "text": "Type the amount, the yearly rate and the term. The monthly payment, total interest and last payment month appear at once."
+    },
+    {
+      "title": "Try an extra payment",
+      "text": "Add an extra payment each month or a one-time extra, and see the interest and months it saves."
+    },
+    {
+      "title": "Save and compare",
+      "text": "Name a loan to save it, compare two saved loans side by side, and export them as a CSV file."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Loanrail free, and does it work offline?",
+      "a": "Yes to both. Loanrail is free, with no ads, no account and no subscription, and no bank login. It works offline, because saved loans are kept on the phone."
+    },
+    {
+      "q": "How is the monthly payment calculated?",
+      "a": "Loanrail uses the standard fixed-rate formula. The monthly rate is the yearly rate divided by 12, the payment is rounded to the cent, and the last payment clears the remaining balance."
+    },
+    {
+      "q": "Why does my lender's figure differ from Loanrail?",
+      "a": "Lenders can add fees, insurance, different day counts and their own rounding. Loanrail shows an estimate from the figures you enter, so check the lender's own statement before you decide."
+    },
+    {
+      "q": "Can I back up, restore and export my loans?",
+      "a": "Yes. Back up saves one backup file, and restore reads that file on another phone, checking the whole file first. Export saves the schedule or your saved loans as a CSV file. Nothing leaves the phone unless you send it."
+    },
+    {
+      "q": "Does Loanrail give financial advice?",
+      "a": "No. Loanrail calculates figures from what you enter. It does not recommend a loan, a lender or a repayment plan, and it is not financial advice."
+    }
+  ],
+  "related": [
+    "spendbook",
+    "sololedger"
+  ]
+}

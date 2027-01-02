@@ -1,0 +1,7 @@
+[
+  { "name": "01-calculator", "path": "/", "appearance": "light", "waitMs": 3500, "caption": { "en": "The payment and the real cost, as you type" } },
+  { "name": "02-schedule", "path": "/schedule", "appearance": "light", "waitMs": 3000, "caption": { "en": "Every payment, grouped by year" } },
+  { "name": "03-dark", "path": "/", "appearance": "dark", "waitMs": 3500, "caption": { "en": "See what paying extra saves" } },
+  { "name": "04-compare", "path": "/compare?a=a&b=b", "appearance": "light", "waitMs": 3000, "caption": { "en": "Compare two offers in plain words" } },
+  { "name": "05-loans", "path": "/loans", "appearance": "light", "waitMs": 3000, "caption": { "en": "Save loans, no account" } }
+]
