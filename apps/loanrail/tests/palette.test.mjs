@@ -15,7 +15,7 @@ for (const [name, ink] of Object.entries({ light, dark })) {
   test(`${name}: text pairs reach 4.5:1`, () => {
     const pairs = [
       ['ink', 'ground'], ['ink', 'card'], ['muted', 'ground'], ['muted', 'card'], ['onAccent', 'accent'], ['warn', 'ground'], ['warn', 'card'],
-      ['ok', 'card'], ['onRail', 'rail'], ['onRailMuted', 'rail'], ['interestText', 'card'], ['ink', 'cardPressed'], ['accent', 'card'],
+      ['ok', 'card'], ['ok', 'ground'], ['interestText', 'ground'], ['onRail', 'rail'], ['onRailMuted', 'rail'], ['interestText', 'card'], ['ink', 'cardPressed'], ['accent', 'card'],
     ];
     for (const [fg, bg] of pairs) assert.ok(ratio(ink[fg], ink[bg]) >= 4.5, `${fg} on ${bg}: ${ratio(ink[fg], ink[bg]).toFixed(2)}`);
   });

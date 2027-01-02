@@ -39,9 +39,10 @@ function PaymentRow({ ink, r }: { ink: Ink; r: Row }) {
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text numberOfLines={1} style={[numberText, { color: ink.ink, fontSize: 16, fontWeight: '700' }]}>{money(r.paid)}</Text>
-        <Text numberOfLines={1} style={[numberText, { color: ink.muted, fontSize: 12 }]}>
-          {`${t.interest} ${money(r.interest)} · ${t.principal} ${money(r.principal)}${r.extra > 0 ? ` · ${t.extra} ${money(r.extra)}` : ''}`}
+        <Text style={[numberText, { color: ink.muted, fontSize: 12 }]}>
+          {`${t.interest} ${money(r.interest)} · ${t.principal} ${money(r.principal)}`}
         </Text>
+        {r.extra > 0 ? <Text style={[numberText, { color: ink.ok, fontSize: 12, fontWeight: '600' }]}>{`+ ${t.extra} ${money(r.extra)}`}</Text> : null}
       </View>
       <View style={{ alignItems: 'flex-end' }}>
         <Text style={{ color: ink.muted, fontSize: 11 }}>{t.balance}</Text>
