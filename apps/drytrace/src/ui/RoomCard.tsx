@@ -1,7 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { describePoint, sparkline, type PointSummary, type RoomSummary } from '../domain/drying';
+import { sparkline, type PointSummary, type RoomSummary } from '../domain/drying';
+import { t } from '../i18n';
+import { pointSpoken } from '../i18n/describe';
 import { Sparkline } from './Spark';
-import { StatusTag } from './components';
+import { Icon } from '@foundry/icons';
+import { EmptyState, StatusTag } from './components';
 import { CARD_RADIUS, fonts, MIN_TARGET, ROW_HEIGHT, space, tabular, useDryTheme } from './theme';
 import { displayTenths } from './numbers';
 
@@ -9,12 +12,12 @@ import { displayTenths } from './numbers';
 export function PointRow({ summary, onPress }: { summary: PointSummary; onPress: () => void }) {
   const { p } = useDryTheme();
   const { point, latest } = summary;
-  const goal = point.goalTenths === null ? 'no goal' : `goal ${displayTenths(point.goalTenths)}`;
+  const goal = point.goalTenths === null ? t.noGoalShort : t.goalValue(displayTenths(point.goalTenths));
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={describePoint(summary)}
-      accessibilityHint="Opens the reading history"
+      accessibilityLabel={pointSpoken(summary, t)}
+      accessibilityHint={t.opensHistory}
       onPress={onPress}
       style={({ pressed }) => [styles.row, { borderTopColor: p.rule, backgroundColor: pressed ? p.well : 'transparent' }]}
     >
@@ -23,7 +26,7 @@ export function PointRow({ summary, onPress }: { summary: PointSummary; onPress:
           {point.location ? `${point.material} · ${point.location}` : point.material}
         </Text>
         <Text style={[styles.figure, tabular, { color: p.muted }]}>
-          {latest ? `${displayTenths(latest.tenths)} ${point.mode}` : `No reading · ${point.mode}`} · {goal}
+          {latest ? t.latestFigure(displayTenths(latest.tenths), point.mode, goal) : t.noReadingFigure(point.mode, goal)}
         </Text>
       </View>
       <View style={styles.trail} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -40,28 +43,38 @@ export function RoomCard({ summary, onOpenPoint, onEditRoom, onAddPoint }: {
   const { p } = useDryTheme();
   const { room, points } = summary;
   const atGoal = points.filter((s) => s.status === 'atGoal').length;
+  const addPoint = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t.addPointTo(room.name)}
+      onPress={onAddPoint}
+      style={[styles.add, { borderTopColor: p.rule }]}
+    >
+      <View style={styles.addRow}>
+        <Icon name="add" size={18} color={p.accent} weight="semibold" />
+        <Text style={[styles.linkText, { color: p.accent }]}>{points.length === 0 ? t.addPointInRoom : t.addAnotherPoint}</Text>
+      </View>
+    </Pressable>
+  );
   return (
     <View style={[styles.card, { backgroundColor: p.panel, borderColor: p.rule }]}>
       <View style={styles.header}>
         <View style={styles.text}>
           <Text accessibilityRole="header" style={[styles.room, { color: p.ink }]}>{room.name}</Text>
-          <Text style={[styles.figure, tabular, { color: p.muted }]}>
-            {points.length === 0 ? 'No points yet' : `${atGoal} of ${points.length} at goal`}
-          </Text>
+          {points.length > 0 ? (
+            <Text style={[styles.figure, tabular, { color: p.muted }]}>{t.atGoalCount(atGoal, points.length)}</Text>
+          ) : null}
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Edit room ${room.name}`} onPress={onEditRoom} style={styles.link}>
-          <Text style={[styles.linkText, { color: p.accent }]}>Edit</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={t.editRoomSpoken(room.name)} onPress={onEditRoom} style={styles.link}>
+          <Text style={[styles.linkText, { color: p.accent }]}>{t.edit}</Text>
         </Pressable>
       </View>
       {points.map((s) => <PointRow key={s.point.id} summary={s} onPress={() => onOpenPoint(s.point.id)} />)}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`Add a moisture point to ${room.name}`}
-        onPress={onAddPoint}
-        style={[styles.add, { borderTopColor: p.rule }]}
-      >
-        <Text style={[styles.linkText, { color: p.accent }]}>{points.length === 0 ? 'Add a moisture point' : 'Add another point'}</Text>
-      </Pressable>
+      {points.length === 0 ? (
+        <View style={styles.emptyWrap}>
+          <EmptyState icon="gauge" title={t.noPointsInRoom} hint={t.noPointsInRoomHint} action={addPoint} />
+        </View>
+      ) : addPoint}
     </View>
   );
 }
@@ -78,4 +91,6 @@ const styles = StyleSheet.create({
   link: { minHeight: MIN_TARGET, minWidth: MIN_TARGET, alignItems: 'center', justifyContent: 'center' },
   linkText: { fontFamily: fonts.body, fontSize: 16, fontWeight: '600' },
   add: { minHeight: MIN_TARGET, alignItems: 'center', justifyContent: 'center', borderTopWidth: StyleSheet.hairlineWidth },
+  addRow: { flexDirection: 'row', alignItems: 'center', gap: space.s },
+  emptyWrap: { paddingHorizontal: space.l, paddingTop: space.s, paddingBottom: space.l, borderTopWidth: StyleSheet.hairlineWidth },
 });

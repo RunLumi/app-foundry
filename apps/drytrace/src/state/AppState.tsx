@@ -7,6 +7,7 @@ import { dateKey, type DateKey } from '../domain/dates';
 import { summarizeJobs, type JobSummary } from '../domain/drying';
 import type { Equipment, Job, Point, Reading, Room } from '../domain/model';
 import { syncReminders } from '../services/reminders';
+import { localizeError, t } from '../i18n';
 
 interface Records {
   readonly loading: boolean;
@@ -43,7 +44,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       setEquipment(e);
       setError(null);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Your records could not be opened.');
+      setError(e instanceof Error ? localizeError(e.message, t) : t.recordsCouldNotOpen);
     } finally {
       setLoading(false);
       setToday(dateKey(new Date()));

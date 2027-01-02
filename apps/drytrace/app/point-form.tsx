@@ -5,7 +5,7 @@ import { deletePoint, savePoint } from '../src/data/repository';
 import { newId } from '../src/domain/dates';
 import { DEFAULT_MODE, formatTenths, makePoint, MODE_PRESETS, nextPosition, parseTenths } from '../src/domain/model';
 import { deviceDecimalSeparator, localizeNumberText } from '../src/domain/decimalInput';
-
+import { t } from '../src/i18n';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Choice, Field, Missing, Screen, Suggestions } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -26,7 +26,7 @@ export default function PointForm() {
   const { error, setError, busy, run } = useAction();
 
   const current = rooms.find((r) => r.id === room);
-  if (!current || (id && !existing)) return <Missing what="room or point" onClose={() => router.back()} />;
+  if (!current || (id && !existing)) return <Missing message={t.missing.roomOrPoint} onClose={() => router.back()} />;
   const jobRooms = rooms.filter((r) => r.jobId === current.jobId).sort((a, b) => a.position - b.position);
   const readingCount = existing ? readings.filter((r) => r.pointId === existing.id).length : 0;
 
@@ -47,16 +47,16 @@ export default function PointForm() {
   const remove = () => {
     if (!existing) return;
     Alert.alert(
-      'Delete this moisture point?',
-      `“${existing.material}” and its ${readingCount} ${readingCount === 1 ? 'reading' : 'readings'} will be removed. This cannot be undone.`,
+      t.deletePointTitle,
+      t.deletePointBody(existing.material, readingCount),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Delete point', style: 'destructive', onPress: () => void run(async () => {
+          text: t.deletePointConfirm, style: 'destructive', onPress: () => void run(async () => {
             await deletePoint(existing.id);
             await refresh();
             router.dismissAll();
-          }, 'This point could not be deleted.'),
+          }, t.pointNotDeleted),
         },
       ],
     );
@@ -64,19 +64,19 @@ export default function PointForm() {
 
   const roomLabels = Object.fromEntries(jobRooms.map((r) => [r.id, r.name]));
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add point'} onPress={() => void save()} disabled={busy} />}>
+    <Screen footer={<Button label={existing ? t.savePointChanges : t.addPointButton} icon={existing ? 'save' : 'add'} onPress={() => void save()} disabled={busy} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       {jobRooms.length > 1
-        ? <Choice label="Room" options={jobRooms.map((r) => r.id)} labels={roomLabels} value={current.id} onChange={setRoom} />
+        ? <Choice label={t.labelRoom} options={jobRooms.map((r) => r.id)} labels={roomLabels} value={current.id} onChange={setRoom} />
         : <Body muted>{current.name}</Body>}
-      <Field label="Material" value={material} onChangeText={setMaterial} placeholder="e.g. Drywall, subfloor, stud" maxLength={80} autoFocus={!existing} />
-      <Field label="Location" value={location} onChangeText={setLocation} placeholder="e.g. North wall, 12 in. above floor" maxLength={80} />
-      <Field label="Meter mode" value={mode} onChangeText={setMode} maxLength={12} autoCapitalize="characters"
-        help={existing ? 'Changing the label does not convert earlier readings. Modes are never compared between points.' : 'The mode your meter shows for this point. Modes are never compared between points.'} />
-      <Suggestions label="Meter mode" options={MODE_PRESETS} onPick={setMode} />
-      <Field label="Dry goal" value={goal} onChangeText={setGoal} keyboardType="decimal-pad" placeholder={localizeNumberText('e.g. 12.0', SEP)} maxLength={7}
-        help="A reading taken from an unaffected reference of the same material, in this point's mode. Leave empty if not taken yet." />
-      {existing ? <Button kind="danger" label="Delete this point" onPress={remove} disabled={busy} /> : null}
+      <Field label={t.labelMaterial} value={material} onChangeText={setMaterial} placeholder={t.placeholderMaterial} maxLength={80} autoFocus={!existing} />
+      <Field label={t.labelLocation} value={location} onChangeText={setLocation} placeholder={t.placeholderLocation} maxLength={80} />
+      <Field label={t.labelMeterMode} value={mode} onChangeText={setMode} maxLength={12} autoCapitalize="characters"
+        help={existing ? t.helpMeterModeEdit : t.helpMeterModeNew} />
+      <Suggestions label={t.suggestionMeterMode} options={MODE_PRESETS} onPick={setMode} />
+      <Field label={t.labelDryGoal} value={goal} onChangeText={setGoal} keyboardType="decimal-pad" placeholder={t.goalExample(localizeNumberText('12.0', SEP))} maxLength={7}
+        help={t.helpDryGoal} />
+      {existing ? <Button kind="danger" label={t.deleteThisPoint} icon="delete" onPress={remove} disabled={busy} /> : null}
     </Screen>
   );
 }

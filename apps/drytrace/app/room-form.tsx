@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { deleteRoom, saveRoom } from '../src/data/repository';
 import { newId } from '../src/domain/dates';
 import { makeRoom, nextPosition } from '../src/domain/model';
+import { t } from '../src/i18n';
 import { useRecords } from '../src/state/AppState';
 import { Banner, Body, Button, Field, Missing, Screen } from '../src/ui/components';
 import { hapticSuccess } from '../src/ui/haptics';
@@ -17,7 +18,7 @@ export default function RoomForm() {
   const [name, setName] = useState(existing?.name ?? '');
   const { error, setError, busy, run } = useAction();
 
-  if (!job || (id && !existing)) return <Missing what="room" onClose={() => router.back()} />;
+  if (!job || (id && !existing)) return <Missing message={t.missing.room} onClose={() => router.back()} />;
   const pointCount = existing ? points.filter((p) => p.roomId === existing.id).length : 0;
 
   const save = async () => {
@@ -33,27 +34,27 @@ export default function RoomForm() {
   const remove = () => {
     if (!existing) return;
     Alert.alert(
-      'Delete this room?',
-      `“${existing.name}” and its ${pointCount} moisture ${pointCount === 1 ? 'point' : 'points'} with all their readings will be removed. Equipment placed here stays on the job with no room. This cannot be undone.`,
+      t.deleteRoomTitle,
+      t.deleteRoomBody(existing.name, pointCount),
       [
-        { text: 'Cancel', style: 'cancel' },
+        { text: t.cancel, style: 'cancel' },
         {
-          text: 'Delete room', style: 'destructive', onPress: () => void run(async () => {
+          text: t.deleteRoomConfirm, style: 'destructive', onPress: () => void run(async () => {
             await deleteRoom(existing.id);
             await refresh();
             router.back();
-          }, 'This room could not be deleted.'),
+          }, t.roomNotDeleted),
         },
       ],
     );
   };
 
   return (
-    <Screen footer={<Button label={existing ? 'Save changes' : 'Add room'} onPress={() => void save()} disabled={busy} />}>
+    <Screen footer={<Button label={existing ? t.saveChanges : t.addRoomButton} icon={existing ? 'save' : 'add'} onPress={() => void save()} disabled={busy} />}>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
       <Body muted>{job.name}</Body>
-      <Field label="Room name" value={name} onChangeText={setName} placeholder="e.g. Kitchen" maxLength={80} autoFocus={!existing} />
-      {existing ? <Button kind="danger" label="Delete this room" onPress={remove} disabled={busy} /> : null}
+      <Field label={t.labelRoomName} value={name} onChangeText={setName} placeholder={t.placeholderRoomName} maxLength={80} autoFocus={!existing} />
+      {existing ? <Button kind="danger" label={t.deleteThisRoom} icon="delete" onPress={remove} disabled={busy} /> : null}
     </Screen>
   );
 }

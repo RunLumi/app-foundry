@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon, type IconName } from '@foundry/icons';
 import { AccessibilityInfo, Animated, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { saveReading } from '../src/data/repository';
 import { newId } from '../src/domain/dates';
-import { orderedPoints, recordReading } from '../src/domain/drying';
+import { entryPreview, orderedPoints, recordReading, type EntryPreview } from '../src/domain/drying';
 import { formatTenths, parseTenths } from '../src/domain/model';
 import { deviceDecimalSeparator, localizeNumberText } from '../src/domain/decimalInput';
 
@@ -13,6 +14,7 @@ import { hapticSuccess } from '../src/ui/haptics';
 import { fonts, MIN_TARGET, space, tabular, useDryTheme } from '../src/ui/theme';
 import { useAction } from '../src/ui/useAction';
 import { displayTenths } from '../src/ui/numbers';
+import { t } from '../src/i18n';
 
 const SEP = deviceDecimalSeparator();
 
@@ -38,6 +40,46 @@ function useStepMotion(step: number): { opacity: Animated.Value; translateX: Ani
   return { opacity, translateX };
 }
 
+type ValuePreview = Extract<EntryPreview, { kind: 'value' }>;
+
+/** Parses the field while it is typed: an incomplete entry has no preview yet rather than an error. */
+function safeParse(text: string): number | null {
+  try {
+    return parseTenths(text, SEP);
+  } catch (e: unknown) {
+    if (e instanceof RangeError) return null;
+    throw e;
+  }
+}
+
+function changeWords(preview: ValuePreview, previousDate: string | null): string {
+  const since = previousDate ?? '';
+  switch (preview.change) {
+    case 'down': return t.changeDown(displayTenths(preview.changeTenths), since);
+    case 'up': return t.changeUp(displayTenths(preview.changeTenths), since);
+    case 'same': return t.changeSame(since);
+    case 'first': return t.changeFirst;
+  }
+}
+
+/** Live goal check under the entry field. Words carry the meaning; the symbol and colour support them. */
+function EntryStatus({ preview, previousDate }: { preview: ValuePreview; previousDate: string | null }) {
+  const { p } = useDryTheme();
+  const goal: { icon: IconName; color: string; text: string } = preview.vsGoal === 'atGoal'
+    ? { icon: 'done', color: p.dry, text: t.entryAtGoal }
+    : preview.vsGoal === 'aboveGoal'
+      ? { icon: 'drop', color: p.wet, text: t.entryAboveGoal(displayTenths(preview.aboveByTenths)) }
+      : { icon: 'info', color: p.muted, text: t.entryNoGoal };
+  return (
+    <View style={styles.entryStatus}>
+      <Icon name={goal.icon} size={18} color={goal.color} weight="semibold" />
+      <Text accessibilityLiveRegion="polite" style={[styles.entryStatusText, { color: p.ink }]}>
+        {t.entryStatusLine(goal.text, changeWords(preview, previousDate))}
+      </Text>
+    </View>
+  );
+}
+
 export default function Readings() {
   const { jobId } = useLocalSearchParams<{ jobId: string }>();
   const { summaries, readings, today, refresh } = useRecords();
@@ -50,12 +92,13 @@ export default function Readings() {
   const motion = useStepMotion(step);
 
   const point = order[step];
-  if (!summary || !point) return <Missing what="job or point" onClose={() => router.back()} />;
+  if (!summary || !point) return <Missing message={t.missing.jobOrPoint} onClose={() => router.back()} />;
   const room = summary.rooms.find((r) => r.room.id === point.roomId)?.room.name ?? '';
   const own = readings.filter((r) => r.pointId === point.id).sort((a, b) => a.date.localeCompare(b.date));
   const todays = own.find((r) => r.date === today);
   const previous = [...own].reverse().find((r) => r.date !== today);
   const text = value ?? (todays ? formatTenths(todays.tenths, SEP) : '');
+  const preview = entryPreview(safeParse(text), point.goalTenths, previous?.tenths ?? null);
   const last = step === order.length - 1;
 
   const advance = () => {
@@ -68,7 +111,7 @@ export default function Readings() {
   const saveAndNext = async () => {
     const ok = await run(async () => {
       const tenths = parseTenths(text, SEP);
-      if (tenths === null) throw new RangeError('Enter the meter reading, or skip this point.');
+      if (tenths === null) throw new RangeError(t.errorMessages.enterReadingOrSkip);
       await saveReading(recordReading(readings, { jobId: point.jobId, pointId: point.id, date: today, tenths }, today, new Date().toISOString(), newId('rd')));
       await refresh();
     });
@@ -77,17 +120,17 @@ export default function Readings() {
     advance();
   };
 
-  const goal = point.goalTenths === null ? 'no goal set' : `goal ${displayTenths(point.goalTenths)}`;
+  const goal = point.goalTenths === null ? t.noGoalSet : t.goalValue(displayTenths(point.goalTenths));
   return (
     <Screen>
-      <Text accessibilityRole="header" style={[styles.count, tabular, { color: p.accent }]}>{`Point ${step + 1} of ${order.length} · ${today}`}</Text>
+      <Text accessibilityRole="header" style={[styles.count, tabular, { color: p.accent }]}>{t.pointOf(step + 1, order.length, today)}</Text>
       <Animated.View style={{ opacity: motion.opacity, transform: [{ translateX: motion.translateX }] }}>
         <Text style={[styles.room, { color: p.muted }]}>{room}</Text>
         <Text style={[styles.name, { color: p.ink }]}>{point.location ? `${point.material} · ${point.location}` : point.material}</Text>
         <View style={[styles.entry, { backgroundColor: p.well }]}>
           <TextInput
             key={point.id}
-            accessibilityLabel={`Reading for ${point.material}, mode ${point.mode}`}
+            accessibilityLabel={t.readingFor(point.material, point.mode)}
             value={text}
             onChangeText={setValue}
             keyboardType="decimal-pad"
@@ -100,16 +143,16 @@ export default function Readings() {
           />
           <Text style={[styles.mode, { color: p.muted }]}>{point.mode}</Text>
         </View>
+        {preview.kind === 'value' ? <EntryStatus preview={preview} previousDate={previous?.date ?? null} /> : null}
         <Body muted>
-          {previous ? `Previous ${displayTenths(previous.tenths)} on ${previous.date}` : 'No earlier reading'} · {goal}
-          {todays ? '. Already read today: saving changes it and keeps the first value.' : ''}
+          {t.entryNote(previous ? t.previousReading(displayTenths(previous.tenths), previous.date) : t.noEarlierReading, goal, todays ? t.alreadyReadToday : null)}
         </Body>
       </Animated.View>
       {error ? <Banner tone="error" text={error} onDismiss={() => setError(null)} /> : null}
-      <Button label={last ? 'Save and finish' : 'Save and next point'} onPress={() => void saveAndNext()} disabled={busy} />
-      <Button kind="quiet" label={last ? 'Skip and finish' : 'Skip this point'} onPress={advance} disabled={busy}
-        hint="Leaves this point as not read today" />
-      {step > 0 ? <Button kind="quiet" label="Previous point" onPress={() => { setValue(null); setError(null); setStep(step - 1); }} disabled={busy} /> : null}
+      <Button label={last ? t.saveAndFinish : t.saveAndNext} icon={last ? 'done' : 'chevronRight'} onPress={() => void saveAndNext()} disabled={busy} />
+      <Button kind="quiet" label={last ? t.skipAndFinish : t.skipPoint} icon="skip" onPress={advance} disabled={busy}
+        hint={t.skipHint} />
+      {step > 0 ? <Button kind="quiet" label={t.previousPoint} icon="chevronLeft" onPress={() => { setValue(null); setError(null); setStep(step - 1); }} disabled={busy} /> : null}
     </Screen>
   );
 }
@@ -121,4 +164,6 @@ const styles = StyleSheet.create({
   entry: { flexDirection: 'row', alignItems: 'center', borderRadius: 14, paddingHorizontal: space.l, marginBottom: space.m, minHeight: 96 },
   input: { flex: 1, minHeight: MIN_TARGET + 40, fontFamily: fonts.display, fontSize: 56, fontWeight: '700' },
   mode: { fontFamily: fonts.display, fontSize: 20, fontWeight: '700' },
+  entryStatus: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginBottom: space.m },
+  entryStatusText: { flex: 1, fontFamily: fonts.body, fontSize: 16, fontWeight: '600', lineHeight: 22 },
 });

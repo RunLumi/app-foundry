@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { TelemetryProvider } from '@foundry/telemetry';
 import { AppStateProvider } from '../src/state/AppState';
+import { t } from '../src/i18n';
 import { fonts, useDryTheme } from '../src/ui/theme';
 
 export default function RootLayout() {
@@ -19,16 +20,16 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: p.canvas },
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false, title: 'Jobs' }} />
+        <Stack.Screen name="index" options={{ headerShown: false, title: t.titleJobs }} />
         <Stack.Screen name="job/[id]" options={{ title: '' }} />
-        <Stack.Screen name="point/[id]" options={{ title: 'Moisture point' }} />
-        <Stack.Screen name="job-form" options={{ title: 'Job', presentation: 'modal' }} />
-        <Stack.Screen name="room-form" options={{ title: 'Room', presentation: 'modal' }} />
-        <Stack.Screen name="point-form" options={{ title: 'Moisture point', presentation: 'modal' }} />
-        <Stack.Screen name="readings" options={{ title: "Today's readings", presentation: 'modal' }} />
-        <Stack.Screen name="reading-form" options={{ title: 'Reading', presentation: 'modal' }} />
-        <Stack.Screen name="equipment-form" options={{ title: 'Equipment', presentation: 'modal' }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="point/[id]" options={{ title: t.titlePoint }} />
+        <Stack.Screen name="job-form" options={{ title: t.titleJob, presentation: 'modal' }} />
+        <Stack.Screen name="room-form" options={{ title: t.titleRoom, presentation: 'modal' }} />
+        <Stack.Screen name="point-form" options={{ title: t.titlePoint, presentation: 'modal' }} />
+        <Stack.Screen name="readings" options={{ title: t.titleReadings, presentation: 'modal' }} />
+        <Stack.Screen name="reading-form" options={{ title: t.titleReading, presentation: 'modal' }} />
+        <Stack.Screen name="equipment-form" options={{ title: t.titleEquipment, presentation: 'modal' }} />
+        <Stack.Screen name="settings" options={{ title: t.titleSettings }} />
       </Stack>
       <StatusBar style={dark ? 'light' : 'dark'} />
     </AppStateProvider>

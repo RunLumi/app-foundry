@@ -2,8 +2,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { aboveGoalFormula, describePoint, readingDays, sparkline, summarizePoint, TREND_WORD } from '../../src/domain/drying';
+import { readingDays, sparkline, summarizePoint } from '../../src/domain/drying';
 import { type Reading } from '../../src/domain/model';
+import { t } from '../../src/i18n';
+import { aboveGoalFormula, pointSpoken } from '../../src/i18n/describe';
 import { useRecords } from '../../src/state/AppState';
 import { Body, Button, Column, FOOTER_SPACE, HeaderLink, Missing, ScreenFooter, SectionLabel, StatusTag, TitleBlock } from '../../src/ui/components';
 import { Sparkline } from '../../src/ui/Spark';
@@ -14,21 +16,21 @@ function HistoryRow({ reading, day, mode, goalTenths, onPress }: {
   reading: Reading; day: number; mode: string; goalTenths: number | null; onPress: () => void;
 }) {
   const { p } = useDryTheme();
-  const verdict = goalTenths === null ? '' : reading.tenths <= goalTenths ? 'At or below goal' : 'Above goal';
+  const verdict = goalTenths === null ? null : reading.tenths <= goalTenths ? t.atOrBelowGoal : t.aboveGoalWord;
   const edit = reading.editedAt && reading.originalTenths !== null
-    ? `Edited ${reading.editedAt.slice(0, 16).replace('T', ' ')} UTC, first value ${displayTenths(reading.originalTenths)}`
+    ? t.editedNote(reading.editedAt.slice(0, 16).replace('T', ' '), displayTenths(reading.originalTenths))
     : null;
-  const label = `Day ${day}, ${reading.date}. ${displayTenths(reading.tenths)} ${mode}. ${verdict}.${edit ? ` ${edit}.` : ''}`;
+  const label = t.readingSpoken(day, reading.date, `${displayTenths(reading.tenths)} ${mode}`, verdict, edit);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityHint="Edit or delete this reading"
+      accessibilityHint={t.editReadingHint}
       onPress={onPress}
       style={[styles.row, { borderBottomColor: p.rule }]}
     >
       <View style={styles.day} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Text style={[styles.dayText, tabular, { color: p.ink }]}>Day {day}</Text>
+        <Text style={[styles.dayText, tabular, { color: p.ink }]}>{t.dayNumber(day)}</Text>
         <Text style={[styles.meta, tabular, { color: p.muted }]}>{reading.date}</Text>
       </View>
       <View style={styles.flex} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -45,12 +47,12 @@ export default function PointScreen() {
   const { points, rooms, readings, today } = useRecords();
   const insets = useSafeAreaInsets();
   const point = points.find((p) => p.id === id);
-  if (!point) return <Missing what="moisture point" onClose={() => router.back()} />;
+  if (!point) return <Missing message={t.missing.point} onClose={() => router.back()} />;
 
   const summary = summarizePoint(point, readings, today);
   const days = new Map(readingDays(readings, point.jobId).map((d) => [d.date, d.day]));
   const room = rooms.find((r) => r.id === point.roomId);
-  const formula = aboveGoalFormula(summary);
+  const formula = aboveGoalFormula(summary, t);
   const history = [...summary.readings].reverse();
 
   const header = (
@@ -59,18 +61,18 @@ export default function PointScreen() {
         eyebrow={room?.name}
         title={point.material}
         note={point.location || undefined}
-        right={<HeaderLink label="Edit" accessibilityLabel="Edit point and goal" onPress={() => router.push({ pathname: '/point-form', params: { id: point.id, roomId: point.roomId } })} />}
+        right={<HeaderLink label={t.edit} accessibilityLabel={t.editPointSpoken} onPress={() => router.push({ pathname: '/point-form', params: { id: point.id, roomId: point.roomId } })} />}
       />
-      <View accessible accessibilityLabel={describePoint(summary)} style={styles.summary}>
+      <View accessible accessibilityLabel={pointSpoken(summary, t)} style={styles.summary}>
         <StatusTag status={summary.status} />
         <Sparkline spark={sparkline(summary.readings, point.goalTenths)} goalTenths={point.goalTenths} />
       </View>
       <Body>
-        {point.goalTenths === null ? `No dry goal set yet. Mode ${point.mode}.` : `Dry goal ${displayTenths(point.goalTenths)} ${point.mode}, from your own reference reading.`}
+        {point.goalTenths === null ? t.noGoalYet(point.mode) : t.dryGoalFrom(displayTenths(point.goalTenths), point.mode)}
       </Body>
-      <Body muted>{`Trend: ${TREND_WORD[summary.trend]}.${formula ? ` ${formula}.` : ''}`}</Body>
-      <SectionLabel>Reading history</SectionLabel>
-      {history.length === 0 ? <Body muted>No readings yet. Add the first one below.</Body> : null}
+      <Body muted>{t.trendLine(t.trend[summary.trend], formula)}</Body>
+      <SectionLabel>{t.readingHistory}</SectionLabel>
+      {history.length === 0 ? <Body muted>{t.noReadingsHistory}</Body> : null}
     </Column>
   );
 
@@ -93,7 +95,7 @@ export default function PointScreen() {
         keyExtractor={(r) => r.id}
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: space.l, paddingBottom: FOOTER_SPACE + insets.bottom }}
       />
-      <ScreenFooter footer={<Button label="Add a reading" onPress={() => router.push({ pathname: '/reading-form', params: { pointId: point.id } })} />} />
+      <ScreenFooter footer={<Button label={t.addReading} icon="gauge" onPress={() => router.push({ pathname: '/reading-form', params: { pointId: point.id } })} />} />
     </>
   );
 }

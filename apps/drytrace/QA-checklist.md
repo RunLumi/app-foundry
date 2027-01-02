@@ -47,6 +47,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] UX-05 First run, empty, loading, offline, success, and error states give a clear next action. Pending operations show progress and failures explain recovery.
 - [ ] UX-06 Back, cancel, dismiss, undo, and confirmation behave predictably. A person can recover from an accidental action without losing unrelated work.
 - [ ] UX-90 A technician takes today's readings for 15 points in room order using the large field, previous value and goal, finishing in under 2 minutes, with Skip and Previous not losing earlier entries.
+- [ ] UX-91 While typing a reading, the line under the field states at or below goal / N above goal / no goal set and the change since the previous reading in words (14 typed for a 1.4 point reads clearly above goal before Save).
 
 ## DSN — Design and visual craft
 
@@ -67,6 +68,7 @@ Link the actual results for each rubric in its evidence cell. Keep an evidence i
 - [ ] A11Y-05 Large system text, reduced motion, and system accessibility settings preserve access to every core action and result.
 - [ ] A11Y-06 Test each shipping locale for missing strings, long text, pluralization, formats, and keyboard behavior. Test right-to-left layout wherever supported.
 - [ ] A11Y-07 (If the app supports keyboard, pointer, or switch navigation) Complete the key workflows with the supported input methods and verify focus and activation.
+- [ ] A11Y-90 Each of the 34 app languages shows no English UI string except user-entered text, the PDF/CSV and unknown system errors; Finnish, Hungarian and German button labels fit on a 320pt-wide screen; Arabic and Hebrew mirror rows, tags and footers while numbers and the reading field stay left to right.
 
 ## FUNC — Function and reliability
 

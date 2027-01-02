@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { formatReminderTime, type ReminderTime } from '../domain/reminder';
+import { localizeError, t } from '../i18n';
 import { disableReminders, enableReminders, remindersEnabled, reminderTime, setReminderTime } from '../services/reminders';
 import { fonts, MIN_TARGET, space, tabular, useDryTheme } from './theme';
 
@@ -24,14 +25,14 @@ export function ReminderRow({ hasActiveJob, onMessage }: { hasActiveJob: boolean
       if (!next) {
         await disableReminders();
         setOn(false);
-        onMessage('Daily reminder is off.', 'info');
+        onMessage(t.reminderOff, 'info');
       } else {
         const ok = await enableReminders(hasActiveJob);
         setOn(ok);
-        onMessage(ok ? `You will be reminded every day at ${formatReminderTime(time)} while a job is active.` : 'Notifications are turned off for DryTrace in system settings. Readings still work without a reminder.', ok ? 'info' : 'error');
+        onMessage(ok ? t.reminderOn(formatReminderTime(time)) : t.notificationsOff, ok ? 'info' : 'error');
       }
     } catch (e: unknown) {
-      onMessage(e instanceof Error ? e.message : 'The reminder could not be changed.', 'error');
+      onMessage(e instanceof Error ? localizeError(e.message, t) : t.reminderFailed, 'error');
     } finally {
       setBusy(false);
     }
@@ -42,7 +43,7 @@ export function ReminderRow({ hasActiveJob, onMessage }: { hasActiveJob: boolean
     if (event.type !== 'set' || !picked) return;
     const next = { hour: picked.getHours(), minute: picked.getMinutes() };
     setTime(next);
-    setReminderTime(next, hasActiveJob).catch((e: unknown) => onMessage(e instanceof Error ? e.message : 'The time could not be saved.', 'error'));
+    setReminderTime(next, hasActiveJob).catch((e: unknown) => onMessage(e instanceof Error ? localizeError(e.message, t) : t.reminderTimeFailed, 'error'));
   };
 
   const at = new Date();
@@ -50,9 +51,9 @@ export function ReminderRow({ hasActiveJob, onMessage }: { hasActiveJob: boolean
   return (
     <View>
       <View style={[styles.row, { borderColor: p.rule }]}>
-        <Text style={[styles.text, { color: p.ink }]}>Daily reading reminder</Text>
+        <Text style={[styles.text, { color: p.ink }]}>{t.dailyReminder}</Text>
         <Switch
-          accessibilityLabel="Daily reading reminder"
+          accessibilityLabel={t.dailyReminder}
           value={on}
           onValueChange={(v) => void toggle(v)}
           disabled={busy}
@@ -62,12 +63,12 @@ export function ReminderRow({ hasActiveJob, onMessage }: { hasActiveJob: boolean
       {on ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Reminder time ${formatReminderTime(time)}`}
-          accessibilityHint="Opens a time picker"
+          accessibilityLabel={t.reminderTimeSpoken(formatReminderTime(time))}
+          accessibilityHint={t.opensTimePicker}
           onPress={() => setPicking((v) => !v)}
           style={[styles.row, { borderColor: p.rule }]}
         >
-          <Text style={[styles.text, { color: p.ink }]}>Reminder time</Text>
+          <Text style={[styles.text, { color: p.ink }]}>{t.reminderTime}</Text>
           <Text style={[styles.time, tabular, { color: p.accent }]}>{formatReminderTime(time)}</Text>
         </Pressable>
       ) : null}
