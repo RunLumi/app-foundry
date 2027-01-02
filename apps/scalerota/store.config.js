@@ -11,7 +11,7 @@ module.exports = appleMetadata({
   "slug": "scalerota",
   "name": "ScaleRota",
   "title": "Reptile Tracker: ScaleRota",
-  "subtitle": "Feeding, sheds & weight log",
+  "subtitle": "Snake feeding, shed & weights",
   "locales": fs.existsSync(localesFile) ? require(localesFile) : undefined,
   "categories": [
     "LIFESTYLE",
@@ -20,8 +20,8 @@ module.exports = appleMetadata({
   "assetNoun": "animal",
   "promoText": "One-tap Fed, Refused, Shed and Weigh buttons for every animal, with days since the last meal and the next feeding day.",
   "keywords": [
-    "snake",
     "gecko",
+    "ball",
     "python",
     "lizard",
     "bearded dragon",
