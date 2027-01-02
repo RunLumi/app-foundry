@@ -15,7 +15,7 @@
     "react-native": "*"
   },
   "dependencies": {
-    "expo-iap": "6.6.0"
+    "expo-iap": "6.8.5"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
