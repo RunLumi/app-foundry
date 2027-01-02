@@ -1,0 +1,56 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="loanrail"
+  title="Loan Calculator: Loanrail"
+  description="A free loan calculator: monthly payment, total interest, the full schedule and what extra payments save. Saved loans stay on your phone. No ads, no account."
+>
+  <Fragment slot="lede">Enter the amount, the rate and the term, and see the monthly payment, the total interest and the month the loan ends.</Fragment>
+
+  <section class="prose-block">
+    <h2>The payment and the totals</h2>
+    <p>
+      Loanrail calculates a fixed-rate loan with monthly payments. It shows the monthly payment, the total interest, the total
+      paid and the month of the last payment, with a bar that shows principal against interest.
+    </p>
+
+    <h2>Extra payments and the savings</h2>
+    <p>
+      Add an extra payment each month, or a one-time extra, and see how much interest it saves and how many months come off
+      the loan.
+    </p>
+
+    <h2>The full schedule</h2>
+    <p>
+      The schedule is grouped by year, month by month, so you can find any payment. Share it as a CSV file when you need it in
+      a spreadsheet.
+    </p>
+
+    <h2>Save and compare loans</h2>
+    <p>
+      Name a loan and save it. Compare two saved loans side by side, and export the saved loans as a CSV file.
+    </p>
+
+    <p>
+      The results are estimates. A lender's figures can differ because of fees, insurance, day counts and rounding. Loanrail
+      is not financial advice.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What stays with you</h2>
+    <p>
+      Saved loans and your figures stay on your phone. Files leave only when you export a CSV or save a backup, and the app
+      sends no other data except anonymous usage statistics; see the <a href="/apps/loanrail/privacy/">privacy page</a>.
+    </p>
+    <h2>Back up and restore</h2>
+    <p>
+      Save your saved loans to a backup file and restore it on another phone. A restore checks the whole file before it changes
+      anything, and a copy of the current data is kept on the phone.
+    </p>
+  </section>
+</ProductPage>

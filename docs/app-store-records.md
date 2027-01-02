@@ -68,6 +68,7 @@ owner's request, read in App Store Connect in the browser.
 | `labtrend`                        | LabTrend: Lab Result Tracker   | `app.runlumi.tiniapps.labtrend`                | 6848671701 | `tiniapps-labtrend`                  |
 | `leafcue`                         | Leafcue: Plant Watering        | `app.runlumi.tiniapps.leafcue`                 | 6846710496 | `tini-leafcue`                       |
 | `liftsheet`                       | LiftSheet: Car Inspection      | `app.runlumi.tiniapps.liftsheet`               | 6843527369 | `EX1796520738468`                    |
+| `loanrail`                        | Loan Calculator: Loanrail      | `app.runlumi.tiniapps.loancalculator`          | 6855358954 | `tiniapps-loan-calculator`           |
 | `neckease` (new)                  | NeckEase: Neck Stretch         | `app.runlumi.tiniapps.neckease`                | 6854801242 | `tiniapps-neckease`                  |
 | `offline-voice-transcriber` (new) | Offline Voice Transcriber      | `app.runlumi.tiniapps.offlinevoicetranscriber` | 6854801388 | `tiniapps-offline-voice-transcriber` |
 | `paintbid`                        | PaintBid: Painting Quotes      | `app.runlumi.tiniapps.paintbid`                | 6848756679 | `tiniapps-paintbid`                  |
@@ -102,5 +103,9 @@ The ideas in `apps/ideas/` have no records. They are unvalidated and use numbere
   `mileage-log`, `pet-medication`, `plant-watering` and `warranty-tracker` still have a development bundle ID
   (`com.streamentry.foundry.<name>.dev`) and a name ending in "Preview" in `app.json`. Change both to the values above before the first
   build for the store.
+- **Loanrail** uses the owner's placeholder record 6855358954, created as "Loan Calculator: Payline" for the research idea
+  `loan-calculator` (one of the owner's later placeholders, not listed above). Its bundle ID (`loancalculator`) differs from the folder
+  name so that no second record is made; build cycle run `20270102-1516` renames the record to the store title before the first
+  submission ("Payline" is a US payments company's name).
 - "Companion Pet Care" and "Canopy Plant Care" are in use by other developers, so those records carry a longer name.
 - `plant-watering` covers the same need as the released Leafcue: Plant Watering. Settle that overlap before any submission.

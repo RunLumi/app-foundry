@@ -57,6 +57,7 @@ export const collections: Collection[] = [
       'patchyard',
       'clicktick',
       'rollstone',
+      'loanrail',
     ],
   },
   {

@@ -1,0 +1,69 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Loanrail support"
+  description="How the monthly payment is calculated, why a lender's figure can differ, how extra payments, saved loans, backup, restore and export work, and how to switch off statistics."
+  path="/loanrail/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Loanrail · Support</p>
+    <h1>Help with the figures</h1>
+
+    <div class="faq-list">
+      <section>
+        <h2>How is the monthly payment worked out?</h2>
+        <p>
+          Loanrail uses the standard fixed-rate formula. The monthly rate is the yearly rate divided by 12, and the payment is
+          rounded to the cent. Each month's interest is charged on the balance left, and the last payment clears the remaining
+          balance, so the final amount can differ by a few cents.
+        </p>
+      </section>
+      <section>
+        <h2>Why does my lender's figure differ?</h2>
+        <p>
+          Lenders can add fees, insurance, different day counts and their own rounding. Loanrail shows an estimate from the figures you enter, so check the lender's own statement
+          before you decide.
+        </p>
+      </section>
+      <section>
+        <h2>How do I see what an extra payment saves?</h2>
+        <p>
+          Add an extra payment each month, or a one-time extra, in the calculator. The savings in interest and the number of
+          months that come off the loan are shown next to the schedule.
+        </p>
+      </section>
+      <section>
+        <h2>How do saved loans and comparison work?</h2>
+        <p>Name a loan when you save it, and it is kept in the saved list. Choose two saved loans to compare them side by side. Export saved loans writes them to a CSV file.</p>
+      </section>
+      <section>
+        <h2>How do I back up, restore and export?</h2>
+        <p>
+          In Settings, Back up makes one JSON file with your saved loans; save it to Files or send it to yourself. Restore, also in
+          Settings, replaces the saved loans on the phone with those in a backup file. Loanrail checks the whole file first, and a
+          damaged or unknown file is refused with nothing changed. A copy of the saved loans on the phone is kept before a restore
+          replaces them. For a spreadsheet, Export loans writes every saved loan as a CSV file, and Share CSV on a schedule writes
+          that schedule. A file leaves the phone only when you send it.
+        </p>
+      </section>
+      <section>
+        <h2>Is Loanrail financial advice?</h2>
+        <p>No. Loanrail calculates figures from what you enter. It does not recommend a loan, a lender or a repayment plan, and it is not financial advice.</p>
+      </section>
+      <section>
+        <h2>How do I turn off the usage statistics?</h2>
+        <p>In Settings, switch off "Share anonymous usage statistics". Everything else keeps working, and Loanrail still works offline.</p>
+      </section>
+    </div>
+
+    <section class="contact-block">
+      <h2>Still calculating?</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a> and say which phone you have.</p> : <p>The contact address will be published before release.</p>}
+    </section>
+  </article>
+</SiteLayout>
