@@ -92,15 +92,15 @@
     "market:test": "node --test scripts/tests/competitor-scan.test.mjs"
   },
   "devDependencies": {
-    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/cloudflare": "15.0.1",
     "@eslint/js": "^9.0.0",
-    "astro": "7.5.3",
+    "astro": "7.5.5",
     "cf": "1.4.0",
     "eslint": "^9.0.0",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "wrangler": "4.177.0"
   }
 }
