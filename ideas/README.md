@@ -5,6 +5,10 @@ This folder records incoming product hypotheses in a shared format used across A
 - [registry.json](registry.json) contains this Foundry's routed ideas.
 - [schema.json](schema.json) defines the required record fields and allowed states.
 
+## Free mobile alternatives · 2 January 2027
+
+[100 free workflows](free-100.md) · [Build list and store evidence](free-100.csv). Use FREE IDs when comparing paid alternatives. Check linked projects and queue matches before starting a new app. The shortlist leaves the existing 250 ranks intact. Run `python3 ideas/check_free_100.py` to validate the list and cross-references.
+
 ## Mobile search catalog · 17 December 2026
 
 [mobile-500.csv](mobile-500.csv) records 500 founder-submitted iOS and Android concepts in source order. Search the CSV by query, task or ID. Working titles and tasks are condensed. The search phrases are hypotheses for research, including when they contain absolute claims or brand names. Neither subscription fatigue nor demand for a particular query has been established here.
