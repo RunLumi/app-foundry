@@ -1,0 +1,35 @@
+{
+  "product": "Binweigh",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.binweigh",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "211e751c",
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T15:21:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "signin_required",
+      "reason": "No App Store Connect app record exists for app.runlumi.tiniapps.binweigh. The signed build 1.0.0 (1) from commit 211e751c was archived and its IPA was written to the build folder, but the export stopped with: App record with bundle identifier app.runlumi.tiniapps.binweigh not found on App Store Connect. At 15:12 the built-in browser opened App Store Connect in an account whose apps are not in the RunLumi registry (for example Geocache Field Notes and Trail Marker Journal), so no record was created there. Also missing: the screenshot set (the simulator tool refuses unattended sessions), both App Store banners (not made yet), the App Privacy answers, and the privacy and support pages, which are in the branch but not deployed (site deploy needs a cf login). The store state itself was not read.",
+      "next_action": "Owner: sign the built-in browser in to the RunLumi App Store Connect account, or name the account to use. Then create the app record (name Binweigh: Food Waste Log, SKU tiniapps-binweigh, English U.S., bundle ID above), upload the IPA, and capture screenshots in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2027-01-02T15:12:00+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "No Play Console record exists. Google Play new-app slots are shared, and finished products that already wait for a Play record come first (for example Goodnight Row, Every Field Once and Half Turn). The 12:59 store-publisher run created five empty Play records and recorded the limit, so Binweigh did not take a slot. Play Console was not opened in this run, so the current limit is not checked. Store pictures need an emulator or a phone, which an unattended session cannot use.",
+      "next_action": "After the products already waiting for a Play record have theirs, create the Play app, upload the signed AAB in the build folder, answer Data safety from docs/TELEMETRY.md, and add pictures in an attended session.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
