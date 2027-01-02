@@ -2,6 +2,10 @@
 
 This contract applies to AI coding agents and human contributors.
 
+## Older adults and free access
+
+Apply the [portfolio experiment](strategy.md#older-adults-and-free-access) when choosing a consumer workflow or changing billing. Preserve queue order. Test the free path from a clean install in airplane mode and after relaunch. Show the free allowance and a visible way back before purchase options, even if the store is offline. Keep paid rights and existing data intact. Record untested paths as unknown.
+
 ## Submit after the automated tests (owner, 2026-12-25)
 
 The owner's words, in chat on 2026-12-25: "submit all games", then "update agents.md files to submit apps/games into store after automation test, after apps are reviewed by app/android to check for complaint we will continue upgrade and test the app in testflight".
