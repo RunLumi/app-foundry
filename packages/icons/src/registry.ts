@@ -228,6 +228,10 @@ export const ICONS = {
   award: { ios: 'trophy', android: 'trophy' },
   announce: { ios: 'megaphone', android: 'campaign' },
   finishFlag: { ios: 'flag.checkered', android: 'sports_score' },
+  // Dice rolls (Rollstone)
+  dice: { ios: 'dice', android: 'casino' },
+  keepHigh: { ios: 'arrow.up.to.line', android: 'vertical_align_top' },
+  keepLow: { ios: 'arrow.down.to.line', android: 'vertical_align_bottom' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof ICONS;

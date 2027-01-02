@@ -4,7 +4,8 @@ Every app here that already has an app record at Apple. **Look here before creat
 the bundle ID and Apple ID from this table, and do not create a second record.
 
 Read back from the App Store Connect API on 2027-01-01: 54 records, 10 of them created that day as empty placeholders
-(marked "new") on the owner's request. Clicktick (6854968401) was added the same day by build cycle run `20270101-1029`.
+(marked "new") on the owner's request. Clicktick (6854968401) was added the same day by build cycle run `20270101-1029`; Rollstone (6855245626) on
+2027-01-02 by build cycle run `20270102-0405`.
 
 ## What a placeholder is
 
@@ -37,6 +38,7 @@ Read back from the App Store Connect API on 2027-01-01: 54 records, 10 of them c
 | `chairflow` (new)                 | ChairFlow: Seated Exercises    | `app.runlumi.tiniapps.chairflow`               | 6854800999 | `tiniapps-chairflow`                 |
 | `changeslip`                      | ChangeSlip: Change Order Log   | `app.runlumi.tiniapps.changeslip`              | 6843360536 | `EX1796481606187`                    |
 | `clicktick`                       | Tally Counter: Clicktick       | `app.runlumi.tiniapps.clicktick`               | 6854968401 | `tiniapps-clicktick`                 |
+| `rollstone`                       | Dice Roller: Rollstone         | `app.runlumi.tiniapps.rollstone`               | 6855245626 | `tiniapps-rollstone`                 |
 | `coilnote`                        | CoilNote: HVAC Superheat Log   | `app.runlumi.tiniapps.coilnote`                | 6843296352 | `EX1796463529534`                    |
 | `coldhold`                        | ColdHold: Food Temperature Log | `app.runlumi.tiniapps.coldhold`                | 6843360735 | `EX1796481650309`                    |
 | `coreturn`                        | Coreturn: Core Return Tracker  | `app.runlumi.tiniapps.coreturn`                | 6851992339 | `tiniapps-coreturn`                  |

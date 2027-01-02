@@ -1,0 +1,52 @@
+---
+import ProductPage from '../../components/product/ProductPage.astro';
+
+export const prerender = true;
+---
+
+<ProductPage
+  id="rollstone"
+  title="Dice Roller: Rollstone"
+  description="A free dice roller for d4 to d100, with advantage, bonuses and notation such as 4d6kh3. Every die is shown, and saved rolls and history stay on your phone. No ads, no account."
+>
+  <Fragment slot="lede">Tap your dice, roll Advantage or type the notation, and see every die that made the total.</Fragment>
+
+  <section class="prose-block">
+    <h2>A tray for the dice you need</h2>
+    <p>
+      Tap d4, d6, d8, d10, d12, d20 or d100 into the tray, set a bonus with the stepper, and roll. For a single d20 you can
+      roll Advantage or Disadvantage.
+    </p>
+
+    <h2>Type the notation when it is faster</h2>
+    <p>
+      Type 4d6kh3, 2d20kl1, 1d12+1d6-1 or d%. kh keeps the highest dice, kl keeps the lowest and dl drops the lowest.
+    </p>
+
+    <h2>Every die is shown</h2>
+    <p>
+      The total comes with each die. Dropped dice appear as dashed outlines marked dropped. A natural 20 and a natural 1 are
+      marked, and the range and average of the roll are shown.
+    </p>
+
+    <h2>Saved rolls and history</h2>
+    <p>
+      Name a roll and save it, then roll it again in one tap. The history keeps the last 500 rolls. Tap one to roll it again,
+      or clear it after a confirmation.
+    </p>
+  </section>
+
+  <section class="prose-block" slot="details">
+    <h2>What stays with you</h2>
+    <p>
+      Saved rolls and history stay on your phone. Files leave only when you export a CSV or save a backup. Optional nudges
+      are scheduled on the phone itself, with no push server, and the app sends no other data except anonymous usage
+      statistics; see the <a href="/apps/rollstone/privacy/">privacy page</a>.
+    </p>
+    <h2>Back up, restore and export</h2>
+    <p>
+      Export everything as a CSV file, or back up to a JSON file and restore it on another phone. A restore checks the whole
+      file before it changes anything, and a copy of the current data is kept on the phone.
+    </p>
+  </section>
+</ProductPage>

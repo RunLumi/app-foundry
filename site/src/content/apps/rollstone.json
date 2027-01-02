@@ -1,0 +1,61 @@
+{
+  "id": "rollstone",
+  "primaryQuery": "dice roller app",
+  "h1": "Rollstone: a dice roller with notation, history and no account",
+  "answer": "Rollstone is a free dice roller for your phone. Tap d4 to d100 into a tray, add a bonus, roll Advantage or Disadvantage, or type notation like 4d6kh3. Every die is shown with the total, range and average. Saved rolls and the last 500 rolls stay on the phone, with no ads, no account and no subscription.",
+  "facts": {
+    "price": "Free, with no ads, no account and no subscription",
+    "highlight": "A dice tray, Advantage and notation, with every die shown",
+    "export": "CSV export of history and a backup file you can restore",
+    "reminders": "Optional, local, at most every few days"
+  },
+  "bestFor": [
+    "Tabletop players rolling for a game night or a campaign",
+    "Anyone who wants Advantage rolls and notation like 2d20kl1 at hand",
+    "Players who want saved rolls and a history of every roll"
+  ],
+  "notFor": [
+    "Gambling or real-money games. Rollstone has no stakes, prizes or payments.",
+    "Events that need certified or audited randomness. Rollstone does not claim either."
+  ],
+  "steps": [
+    {
+      "title": "Tap your dice",
+      "text": "Tap d4, d6, d8, d10, d12, d20 or d100 into the tray, then set a bonus with the stepper."
+    },
+    {
+      "title": "Roll or type it",
+      "text": "Roll Advantage or Disadvantage on one d20, or type notation such as 1d12+1d6-1 or d%."
+    },
+    {
+      "title": "Save and repeat",
+      "text": "Name a roll to save it and roll it again in one tap. Tap any history entry to roll it again."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Rollstone free, and does it work offline?",
+      "a": "Yes to both. Rollstone is free, with no ads, no account and no subscription. It works offline, because saved rolls and history are kept on the phone."
+    },
+    {
+      "q": "How do I roll with Advantage?",
+      "a": "Tap Advantage or Disadvantage and Rollstone rolls a single d20 twice. Advantage keeps the higher die and Disadvantage keeps the lower; the other is shown as a dashed, dropped die."
+    },
+    {
+      "q": "What do kh, kl and dl mean in notation?",
+      "a": "kh keeps the highest dice, kl keeps the lowest and dl drops the lowest. So 4d6kh3 rolls four d6 and keeps the three highest, and 2d20kl1 keeps the lower of two d20s."
+    },
+    {
+      "q": "Why is a natural 20 marked only sometimes?",
+      "a": "A natural 20 is marked when one d20 counts toward the result. When several d20s are rolled and more than one is kept, the mark is not applied, because no single die decides the roll."
+    },
+    {
+      "q": "Can I back up, restore and export my rolls?",
+      "a": "Yes. Back up saves one JSON file in Settings. Restore checks the whole file first and keeps a copy of your current data. Export all writes your history as a CSV file. Nothing leaves the phone unless you send it."
+    }
+  ],
+  "related": [
+    "clicktick",
+    "flipdeck"
+  ]
+}

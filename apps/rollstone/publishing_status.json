@@ -1,0 +1,43 @@
+{
+  "product": "Rollstone",
+  "type": "app",
+  "bundle_id": "app.runlumi.tiniapps.rollstone",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "2a97b609",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T06:50:00+07:00",
+  "checks_not_run": [
+    "screen check on a simulator or device: not checked",
+    "physical-device QA: not checked (founder waiver 2026-12-12; owner rule 2026-12-25)",
+    "rubric scores: not checked",
+    "user tests: not checked",
+    "native review of translations: not checked",
+    "side-by-side run against rivals: not checked"
+  ],
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6855245626",
+      "reason_code": null,
+      "reason": "1.0.0 (1) WAITING_FOR_REVIEW with both banners (submitted 2027-01-02, submission b5976581).",
+      "next_action": "Read the App Review answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T06:16:00+07:00"
+    },
+    "google_play": {
+      "status": "ready_not_submitted",
+      "published": false,
+      "store_id": "4975683632877725305",
+      "reason_code": null,
+      "reason": "Production release 1 (1.0.0) for 178 countries saved; Play's pre-review check still reports the privacy URL as 404 from a fetch before the site deploy (it returns 200).",
+      "next_action": "Submit the 49 changes in Publishing overview once the check refreshes.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T06:45:00+07:00"
+    }
+  }
+}
