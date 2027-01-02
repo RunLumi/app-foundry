@@ -155,23 +155,23 @@ Record one row per observed result or link to a report that lists the check IDs 
 
 | ID | Case | How to check | Result |
 | -- | ---- | ------------ | ------ |
-| L1 | Payment matches the annuity formula: 20,000 at 7 % for 60 months = 396.02; 200,000 at 6.5 % for 360 = 1,264.14; 0 % = principal / months (T) | `tests/loan.test.mjs` | |
-| L2 | A plain loan takes exactly its term, repays exactly the principal, and the last payment clears the balance to the cent (T) | tests | |
-| L3 | Extra each month and a one-time extra end the loan early; interest and payments saved equal the difference from the same loan without extras (T) | tests; type 100 in Extra each month | |
-| L4 | An extra larger than the balance pays it off and no more; a one-time extra after the term is ignored (T) | tests | |
-| L5 | Number fields read "20000", "20,000", "20.000", "20 000", "6,5" and "6.5" on point and comma phones; bad text shows a warning symbol and reason and keeps the last good figures (T for reading) | `tests/input.test.mjs`; type "abc" and "1.234" in Amount | |
-| L6 | Typing "0.0" on the way to 0.05 is never rewritten under the cursor | Type 0.05 in Extra each month | |
-| L7 | Term in years or months; a term that is not whole years is shown in months; switching to Years rounds to the nearest year | Type 18 months, tap Years | |
-| L8 | Split bar: principal and interest differ by pattern (hatching) and labels, not colour alone; spoken as percentages | Light and dark; VoiceOver on the bar | |
-| L9 | Schedule: grouped by year with year totals, every row spoken in full, Share CSV opens the share sheet | Schedule screen, 30-year loan (360 rows) scrolls smoothly | |
-| L10 | Saved loans: save with a name, "Saved as" shows when figures match, open puts it on the calculator, delete asks first, 50-loan cap explained (T for logic) | tests; Saved loans screen | |
-| L11 | Compare: tick two loans, the verdict names the cheaper loan and the lower payment with the amounts; lower values carry a check mark, not colour alone (T for logic) | tests; Compare screen | |
-| L12 | State survives relaunch; damaged saved loans are dropped and counted; unreadable text is kept aside (T) | `tests/state.test.mjs`; force-quit and relaunch | |
-| L13 | Backup round-trips; one bad saved loan refuses the restore; a backup from another app is refused (T) | tests; Back up then Restore on a device | |
-| L14 | CSV: plain decimal money with a point, ISO months, formula injection neutralised (T) | tests; open the file in Numbers/Sheets | |
-| L15 | RTL: Arabic and Hebrew mirror the layout, while amounts, the split bar and number fields stay left to right | Run in ar and he | |
-| L16 | 34 languages: every string present, plurals with digits, buttons three words at most (T) | `tests/i18n.test.mjs`; screens in de, ja, ar | |
-| L17 | Contrast ≥ 4.5:1 for every text pair in both themes; bar segments ≥ 3:1 on the panel (T) | `tests/palette.test.mjs` | |
-| L18 | No claim beyond estimates: the calculator, compare screen, store text and support page say a lender's figures can differ and it is not financial advice | Read screens and listing | |
-| L19 | Usage statistics switch present in Settings, on by default; no other network use | Settings; `npm run telemetry:check` | |
-| L20 | Review request only after saving a loan or leaving the schedule or a comparison, at rest on the calculator | Code review of `app/save.tsx`, `app/schedule.tsx`, `app/compare.tsx`, `app/index.tsx` | |
+| L1 | Payment matches the annuity formula: 20,000 at 7 % for 60 months = 396.02; 200,000 at 6.5 % for 360 = 1,264.14; 0 % = principal / months (T) | `tests/loan.test.mjs` || tests pass |
+| L2 | A plain loan takes exactly its term, repays exactly the principal, and the last payment clears the balance to the cent (T) | tests || tests pass |
+| L3 | Extra each month and a one-time extra end the loan early; interest and payments saved equal the difference from the same loan without extras (T) | tests; type 100 in Extra each month || tests pass; savings line seen in simulator captures |
+| L4 | An extra larger than the balance pays it off and no more; a one-time extra after the term is ignored (T) | tests || tests pass |
+| L5 | Number fields read "20000", "20,000", "20.000", "20 000", "6,5" and "6.5" on point and comma phones; bad text shows a warning symbol and reason and keeps the last good figures (T for reading) | `tests/input.test.mjs`; type "abc" and "1.234" in Amount || tests pass; screen not checked |
+| L6 | Typing "0.0" on the way to 0.05 is never rewritten under the cursor | Type 0.05 in Extra each month || not checked on a device |
+| L7 | Term in years or months; a term that is not whole years is shown in months; switching to Years rounds to the nearest year | Type 18 months, tap Years || not checked |
+| L8 | Split bar: principal and interest differ by pattern (hatching) and labels, not colour alone; spoken as percentages | Light and dark; VoiceOver on the bar || hatching and labels seen in light and dark captures; VoiceOver not run |
+| L9 | Schedule: grouped by year with year totals, every row spoken in full, Share CSV opens the share sheet | Schedule screen, 30-year loan (360 rows) scrolls smoothly || year grouping seen in captures; 360-row scroll not measured |
+| L10 | Saved loans: save with a name, "Saved as" shows when figures match, open puts it on the calculator, delete asks first, 50-loan cap explained (T for logic) | tests; Saved loans screen || tests pass; saved list seen in captures |
+| L11 | Compare: tick two loans, the verdict names the cheaper loan and the lower payment with the amounts; lower values carry a check mark, not colour alone (T for logic) | tests; Compare screen || tests pass; compare screen seen in captures |
+| L12 | State survives relaunch; damaged saved loans are dropped and counted; unreadable text is kept aside (T) | `tests/state.test.mjs`; force-quit and relaunch || tests pass; device not checked |
+| L13 | Backup round-trips; one bad saved loan refuses the restore; a backup from another app is refused (T) | tests; Back up then Restore on a device || tests pass; device not checked |
+| L14 | CSV: plain decimal money with a point, ISO months, formula injection neutralised (T) | tests; open the file in Numbers/Sheets || tests pass; file not opened |
+| L15 | RTL: Arabic and Hebrew mirror the layout, while amounts, the split bar and number fields stay left to right | Run in ar and he || not checked |
+| L16 | 34 languages: every string present, plurals with digits, buttons three words at most (T) | `tests/i18n.test.mjs`; screens in de, ja, ar || tests pass; screens not checked |
+| L17 | Contrast ≥ 4.5:1 for every text pair in both themes; bar segments ≥ 3:1 on the panel (T) | `tests/palette.test.mjs` || tests pass |
+| L18 | No claim beyond estimates: the calculator, compare screen, store text and support page say a lender's figures can differ and it is not financial advice | Read screens and listing || reviewed in code and listing |
+| L19 | Usage statistics switch present in Settings, on by default; no other network use | Settings; `npm run telemetry:check` || telemetry:check in npm run check |
+| L20 | Review request only after saving a loan or leaving the schedule or a comparison, at rest on the calculator | Code review of `app/save.tsx`, `app/schedule.tsx`, `app/compare.tsx`, `app/index.tsx` || reviewed in code |
