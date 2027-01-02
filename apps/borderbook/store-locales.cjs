@@ -405,9 +405,9 @@ module.exports = {
   },
   'en-GB': {
     title: 'BorderBook: Day Counter',
-    subtitle: 'Days per place, your rules',
+    subtitle: 'Days abroad tracker by country',
     promoText: 'Type your trips, set your own limits, and see days used and days left for each rule. Preview a planned trip before you book. Stays on your device.',
-    keywords: ['day counter', 'travel days', 'trip log', 'days abroad', 'nomad', 'expat', 'rolling window', 'balance log', 'planner', 'holiday'],
+    keywords: ['travel', 'trip', 'log', 'nomad', 'expat', 'stay', 'outside', 'overseas', 'limit', 'planner', 'rolling', 'window', 'calculator', 'holiday'],
     description: [
       'BorderBook counts the days you spend in each place, against limits that you set.',
       '',

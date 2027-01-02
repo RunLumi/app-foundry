@@ -7,14 +7,19 @@
 - Publisher: Tini Apps
 - Home-screen name: BorderBook
 - App Store name: **BorderBook: Day Counter** (23 characters)
-- Subtitle: Days per place, your rules (26 characters)
+- Subtitle: Days abroad tracker by country (30 characters)
 - Bundle / package ID: `app.runlumi.tiniapps.borderbook` (availability not checked)
 - Category: Travel (candidate; alternative Productivity)
 - Price: Free. No in-app purchases, no advertising.
 - Age rating: 4+ / Everyone (no user-generated sharing, no web content)
 - Privacy policy: <https://runlumi.app/apps/borderbook/privacy/>
 - Support: <https://runlumi.app/apps/borderbook/support/>
-- Keyword hypotheses (unverified volume): day counter, travel days, trip log, days abroad, nomad, expat, rolling window
+- Keyword hypotheses (unverified volume): travel, trip, log, nomad, expat, stay, outside, overseas, limit, planner,
+  rolling, window, calculator, snowbird (en-GB: holiday in place of snowbird). Words of the name and subtitle are not
+  repeated. "snowbird" is a hidden search word only, not a claim: drop it if it reads as tax or residency use.
+- Search text change (2027-01-02): on that day the live listing was found in the US and UK for its own name, not for
+  "days abroad", "travel days counter", "days in country tracker" or "nomad tracker" (Apple's public search, first
+  200 apps, one reading). Goes live only with a new version. Read the same searches two weeks after it is live.
 - Google Play short description: Count days per place against limits you set. Plan a trip first.
 
 ## Description draft
