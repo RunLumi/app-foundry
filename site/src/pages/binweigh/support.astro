@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { supportEmail } from '../../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout
+  title="Binweigh support"
+  description="Help with Binweigh: logging a discard, reasons, estimated costs, changing or deleting an entry, units, backups and moving to a new phone."
+  path="/binweigh/support/"
+>
+  <article class="page-width document-page">
+    <p class="eyebrow">Binweigh · Help</p>
+    <h1>When the bin log does not add up</h1>
+    <p>Binweigh is not available to download yet. These answers describe the app as it is being built.</p>
+
+    <div class="faq-list">
+      <section>
+        <h2>How do I log a discard?</h2>
+        <p>Tap Log discard on the Today screen, or tap a recent item. Choose the item, tap a weight, check the reason and tap Save discard.</p>
+      </section>
+      <section>
+        <h2>Which reasons are there?</h2>
+        <p>Overmade, spoiled, trim, expired, dropped and plate. Each has its own symbol as well as its colour, so the week reads the same in black and white.</p>
+      </section>
+      <section>
+        <h2>How is the cost worked out?</h2>
+        <p>From the price per kilogram you type for the item, times the weight. It is an estimate for comparing weeks, not an accounting figure.</p>
+      </section>
+      <section>
+        <h2>Why does a discard say no price?</h2>
+        <p>The item had no price per kilogram when it was logged. Prices typed later apply to new discards only, so past entries keep what they had.</p>
+      </section>
+      <section>
+        <h2>How do I change or delete an entry?</h2>
+        <p>Open the week screen, tap the discard and confirm the deletion. Then log it again with the right weight or reason. Entries are not edited in place.</p>
+      </section>
+      <section>
+        <h2>Can I change units or currency?</h2>
+        <p>Yes, in Settings. Weights can be shown in grams or ounces. Amounts are shown in the currency you choose and are never converted between currencies.</p>
+      </section>
+      <section>
+        <h2>Which day does the week start on?</h2>
+        <p>Monday or Sunday, as you choose in Settings. The week screen shows this week and last week.</p>
+      </section>
+    </div>
+
+    <div class="prose-block">
+      <h2>To another phone</h2>
+      <p>
+        On the old phone, open Settings and choose Back up to make a file, then send it to yourself. On the new one, choose
+        Restore and pick that file. The app tells you how many items and discards it will replace and asks first. If the file
+        is damaged or comes from a newer version, it is refused and nothing changes.
+      </p>
+
+      <h2>A log that cannot be read</h2>
+      <p>
+        The app does not overwrite it. Today shows a recovery screen with Try again and Restore backup. Your last backup file
+        is the way back if the log cannot be opened.
+      </p>
+
+      <h2>Turning things off</h2>
+      <p>
+        Settings has a switch for each kind of reminder and one for Share anonymous usage statistics. The log works the same
+        without them.
+      </p>
+    </div>
+
+    <section class="contact-block">
+      <h2>Something else</h2>
+      {supportEmail ? <p>Write to <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. The version is at the end of Settings.</p> : <p>An address will be here before release.</p>}
+    </section>
+  </article>
+</SiteLayout>

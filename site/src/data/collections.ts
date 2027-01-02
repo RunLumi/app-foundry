@@ -150,6 +150,7 @@ export const collections: Collection[] = [
       'crateback',
       'coreturn',
       'cutweigh',
+      'binweigh',
       'beadmark',
       'coilnote',
       'coldhold',
